@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>速度攀登運動科學與 8 週打底互動儀表板</title>
+  <title>速度攀登運動科學研究與訓練互動儀表板</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -63,7 +63,6 @@
     }
   </style>
   <script>
-    // Respect saved theme or system preference before first paint
     (function () {
       try {
         const saved = localStorage.getItem('sc_theme');
@@ -83,11 +82,11 @@
         <div class="space-y-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">速度攀登運動科學</span>
-            <span class="text-xs text-[var(--muted-foreground)]">SIJ 友善分腿蹲版 · 9–11 個月備賽</span>
+            <span class="text-xs text-[var(--muted-foreground)]">12 篇同儕審查文獻 · SIJ 友善分腿蹲版 · 9–11 個月備賽</span>
           </div>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">個人體能診斷與近兩個月打底儀表板</h1>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">個人體能診斷、運動科學研究與訓練儀表板</h1>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-            目標：先用 8 週修好活動度、鎖穩薦髂關節（SIJ）、補齊下肢與指力、練穩 Tomoa Skip，再重返 15m 全段推進 One-Arm 與 Chinese Top。
+            策略：先用近 8 週修好活動度、鎖穩薦髂關節（SIJ）、補齊下肢與指力、練穩 Tomoa Skip，再重返 15m 全段推進 One-Arm Dyno 與 Chinese Top。
           </p>
         </div>
         <div class="no-print flex items-center gap-2 shrink-0">
@@ -103,7 +102,7 @@
       <!-- Athlete KPI Strip -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
         <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
-          <div class="text-xs text-[var(--muted-foreground)]">身高 / 臂展比</div>
+          <div class="text-xs text-[var(--muted-foreground)]">身高 / 臂展比 (Ape Index)</div>
           <div class="text-base sm:text-lg font-bold mt-0.5 tabular-nums">171 cm · <span class="text-[var(--success)]">1.047</span></div>
           <div class="text-xs text-[var(--muted-foreground)] mt-0.5">臂展 179 cm (+8 cm 優勢)</div>
         </div>
@@ -125,39 +124,46 @@
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
-    <nav class="no-print flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
-      <button class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer" role="tab" aria-selected="true" data-tab="weekly">
-        近兩個月課表 (W1–W8)
+    <!-- Navigation Tabs (7 Focused Tabs) -->
+    <nav class="no-print flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button class="tab-btn text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer shrink-0" role="tab" aria-selected="true" data-tab="weekly">
+        近 2 月課表 (W1–W8)
       </button>
-      <button class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer" role="tab" aria-selected="false" data-tab="testing">
-        7 項檢測與畢業門檻
+      <button class="tab-btn text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer shrink-0" role="tab" aria-selected="false" data-tab="testing">
+        7 項檢測 & 疲勞監控
       </button>
-      <button class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer" role="tab" aria-selected="false" data-tab="benchmarks">
-        科學數據與短板對照
+      <button class="tab-btn text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer shrink-0" role="tab" aria-selected="false" data-tab="benchmarks">
+        科學數據 & 基準對照
       </button>
-      <button class="tab-btn text-xs sm:text-sm font-medium px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer" role="tab" aria-selected="false" data-tab="mobility">
-        每日 10 分活動度 & 42 週藍圖
+      <button class="tab-btn text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer shrink-0" role="tab" aria-selected="false" data-tab="beta">
+        三大現代 Beta 拆解
+      </button>
+      <button class="tab-btn text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer shrink-0" role="tab" aria-selected="false" data-tab="sij">
+        能量系統 & SIJ 護腰
+      </button>
+      <button class="tab-btn text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer shrink-0" role="tab" aria-selected="false" data-tab="mobility">
+        活動度計時 & 42 週藍圖
+      </button>
+      <button class="tab-btn text-xs sm:text-sm font-medium px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer shrink-0" role="tab" aria-selected="false" data-tab="refs">
+        參考文獻 (12 篇)
       </button>
     </nav>
 
-    <!-- TAB 1: 8-Week Interactive Schedule -->
+    <!-- ==================== TAB 1: 8-Week Interactive Schedule ==================== -->
     <section id="tab-weekly" class="tab-panel space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold">點選週次查看當週精準課表</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">3 週累進 ＋ 第 4 週減量與檢測；週四純下肢、週五純上肢、週六全休。</p>
+            <h2 class="text-base font-bold">點選週次查看當週精準課表（W1–W8 打底專項期）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">3 週累進 ＋ 第 4 週減量與檢測；週一固定抱石、週二有氧、週四純下肢、週五純上肢、週六全休。</p>
           </div>
           <span id="week-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">W1 · 基線檢測＋適應期</span>
         </div>
 
         <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1" id="week-selector"></div>
-
         <div id="week-summary" class="text-xs sm:text-sm p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]"></div>
       </div>
 
-      <!-- SIJ Red-Light Reminder -->
       <div class="rounded-xl border border-[var(--warning)] bg-[var(--card)] p-3.5 text-xs sm:text-sm flex flex-wrap items-start gap-2.5 shadow-sm">
         <span class="font-bold text-[var(--warning)] shrink-0">SIJ 保護紅綠燈：</span>
         <span class="text-[var(--foreground)]">
@@ -165,24 +171,22 @@
         </span>
       </div>
 
-      <!-- 7-Day Schedule Grid -->
       <div id="schedule-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
     </section>
 
-    <!-- TAB 2: 7-Item Testing Tracker -->
+    <!-- ==================== TAB 2: 7-Item Testing + Fatigue Monitor ==================== -->
     <section id="tab-testing" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold">W1 / W4 / W8 個人儀表板自測紀錄（自動存檔）</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">輸入你的實測數據會自動儲存在瀏覽器本機，並即時計算 EUR 比值與推估 1RM。</p>
+            <p class="text-xs text-[var(--muted-foreground)]">輸入實測數據會自動存在手機／電腦瀏覽器，並即時計算 EUR 比值與推估 1RM。</p>
           </div>
           <button id="reset-tests" class="no-print text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-[var(--muted-foreground)] cursor-pointer">
             清空重填
           </button>
         </div>
 
-        <!-- Auto Calculators Banner -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
             <div class="text-xs text-[var(--muted-foreground)]">跳躍 EUR 比值 (CMJ ÷ SJ)</div>
@@ -201,7 +205,6 @@
           </div>
         </div>
 
-        <!-- Responsive Test Table -->
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[640px]">
             <thead>
@@ -217,10 +220,61 @@
           </table>
         </div>
       </div>
+
+      <!-- 2-Min Fatigue Monitor (2026 MDPI sRPE × CMJ) -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <div>
+          <h2 class="text-base font-bold">兩分鐘疲勞與減量監控器（2026 MDPI sRPE × CMJ 模型）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">研究證實將「主觀負荷 sRPE」與「訓練前 CMJ 跳高」合併監控，能精準抓出過度疲勞與賽前最佳減量巔峰。</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">今日訓練時間 (分鐘)</span>
+            <input id="srpe-min" type="number" value="65" class="w-full px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono tabular-nums" />
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">主觀費力 RPE (1–10)</span>
+            <input id="srpe-rpe" type="number" min="1" max="10" value="7" class="w-full px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono tabular-nums" />
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">平常 CMJ 基線 (cm)</span>
+            <input id="cmj-base" type="number" step="0.1" value="48" class="w-full px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono tabular-nums" />
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">今日熱身後 CMJ (cm)</span>
+            <input id="cmj-today" type="number" step="0.1" value="47" class="w-full px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono tabular-nums" />
+          </label>
+        </div>
+        <div id="fatigue-verdict" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm"></div>
+      </div>
     </section>
 
-    <!-- TAB 3: Sports Science Benchmarks -->
+    <!-- ==================== TAB 3: Sports Science Benchmarks & Stats ==================== -->
     <section id="tab-benchmarks" class="tab-panel hidden space-y-4">
+      <!-- 4 Statistical Cheat Sheet -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <h2 class="text-base font-bold">1 分鐘看懂論文裡的 4 個統計數字</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--foreground)]">① 平均值 ± 標準差（例如 68.7 ± 5.2）</div>
+            <p class="text-[var(--muted-foreground)] mt-1">平均是 68.7，大多數選手落在 63.5～73.9 之間。加減號後面越小，代表頂尖選手的體型／能力越一致。</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--foreground)]">② p 值（例如 p = 0.003）</div>
+            <p class="text-[var(--muted-foreground)] mt-1">「只是巧合的機率」。p = 0.003 代表只有 0.3% 可能是運氣，有 <strong>99.7% 把握</strong>兩組人真的有本質差距。</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--foreground)]">③ 相關係數 r（例如 r = -0.74）</div>
+            <p class="text-[var(--muted-foreground)] mt-1">負號代表「數值越高、爬牆秒數越短」。0.5–0.7 是高度相關，<strong>0.7 以上是非常強的相關</strong>。</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--foreground)]">④ 解釋力 R²（例如 R² = 81%）</div>
+            <p class="text-[var(--muted-foreground)] mt-1">光看單一指標（如垂直跳高度），就能預測出選手之間 <strong>81%</strong> 的成績落差。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Comparison Bars -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 shadow-sm">
         <div>
           <h2 class="text-base font-bold">你的體能現況 vs. 國家級 vs. 國際級男子速度選手</h2>
@@ -236,41 +290,288 @@
         <div id="benchmark-bars" class="space-y-4"></div>
       </div>
 
+      <!-- Full F-V-P & Morphology Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <h2 class="text-base font-bold">論文實測基準全表（體型＋力－速－功率曲線 F-V-P）</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs min-w-[640px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">指標與文獻來源</th>
+                <th class="py-2 px-2">國際級男子</th>
+                <th class="py-2 px-2">國家級男子</th>
+                <th class="py-2 px-2">你的現況</th>
+                <th class="py-2 pl-2">白話解讀</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2 pr-3 font-medium">肌肉結實度 Mesomorphy<br><span class="text-[var(--muted-foreground)]">Draga 2025 (p=0.003)</span></td>
+                <td class="py-2 px-2 font-mono font-bold">6.08 ± 0.81</td>
+                <td class="py-2 px-2 font-mono">4.63 ± 0.94</td>
+                <td class="py-2 px-2 text-[var(--muted-foreground)]">偏瘦輕</td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">速度選手像短跑選手（高肌肉量、低脂），非越瘦越好。</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">去脂體重 LBM / 體脂%<br><span class="text-[var(--muted-foreground)]">Draga 2025 (p=0.037)</span></td>
+                <td class="py-2 px-2 font-mono font-bold">68.7 kg (6.5%)</td>
+                <td class="py-2 px-2 font-mono">64.0 kg (9.4%)</td>
+                <td class="py-2 px-2 font-mono">~51.9 kg (13.5%)</td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">按 171cm 比例推算，你應增肌 2–3kg、體脂自然壓至 10–11%。</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">負重引體 1RM & F0<br><span class="text-[var(--muted-foreground)]">Muñoz 2024 (r=-0.74)</span></td>
+                <td class="py-2 px-2 font-mono font-bold">+47.8 kg (0.68×)<br>F0: 19.5 N/kg</td>
+                <td class="py-2 px-2 font-mono">+27.0 kg (0.43×)<br>F0: 16.2 N/kg</td>
+                <td class="py-2 px-2 font-mono">+24 kg (0.40×)</td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">已摸到國家級門檻；先衝大重量提高 F0，自重就會變輕快。</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">引體峰值功率出現點<br><span class="text-[var(--muted-foreground)]">Muñoz 2024 (p&lt;0.05)</span></td>
+                <td class="py-2 px-2 font-mono font-bold">59.7% 1RM</td>
+                <td class="py-2 px-2 font-mono">70.6% 1RM</td>
+                <td class="py-2 px-2 font-mono text-[var(--warning)]">71.4% 1RM</td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">當你把 1RM 推到 +36–40kg，自重 60kg 剛好落進 60% 黃金爆發區！</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">下肢深蹲 1RM<br><span class="text-[var(--muted-foreground)]">Muñoz 2024 (r=-0.50)</span></td>
+                <td class="py-2 px-2 font-mono font-bold">111 kg (1.60×)</td>
+                <td class="py-2 px-2 font-mono">89.8 kg (1.40×)</td>
+                <td class="py-2 px-2 font-mono text-[var(--error)]">60 kg (1.00×)</td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">最大短板；用高位六角槓＋SIJ 分腿蹲安全追上 1.4–1.6× BW。</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-medium">CMJ 垂直跳高度<br><span class="text-[var(--muted-foreground)]">MDPI 2026 / Krawczyk 2020</span></td>
+                <td class="py-2 px-2 font-mono font-bold">67.9 ± 3.2 cm<br><span class="font-normal">(4.85–5.37s 選手)</span></td>
+                <td class="py-2 px-2 font-mono">~48–58 cm</td>
+                <td class="py-2 px-2 text-[var(--muted-foreground)]">待實測</td>
+                <td class="py-2 pl-2 text-[var(--muted-foreground)]">與成績相關 r=-0.75～-0.89（R² 最高 81%）；臀大肌厚度驅動 RFD！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PAPE & Nutrition Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 shadow-sm">
-          <h3 class="text-sm font-bold text-[var(--foreground)]">為什麼 10–15m 後段會掉速？</h3>
+          <h3 class="text-sm font-bold text-[var(--foreground)]">上肢爆發神器：PAPE 活化後增益實證</h3>
           <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-            人體最強的無乳酸燃料（磷酸肌酸 ATP-PCr）只能撐約 <strong>5 秒</strong>。你目前 PB 為 <strong>10.291 秒</strong>，後半段有 5 秒以上處於乳酸狂飆的無氧糖解區，加上下肢肌力僅 1.0× BW，每一步推蹬都接近極限。<strong>解法</strong>：把下肢推上 1.5× BW ＋ 改用現代 Beta 縮短總時間 ＋ 專項後段耐力。
+            <strong>Sas-Nowosielski &amp; Kandzia (2022)</strong> 測試 24 名進階攀岩者發現：先做一組 <strong>5RM 負重引體向上</strong>、休息 3–4 分鐘後再做爆發拍高（Power Slap），拍高距離顯著增加 <strong>+7.4 cm (p &lt; 0.001)</strong>、輸出功率暴增 <strong>+84 W (501 → 585 W)</strong>，效果遠勝單手引體！這將在 Phase 3 排入你的複合課表。
           </p>
         </div>
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 shadow-sm">
-          <h3 class="text-sm font-bold text-[var(--foreground)]">三大現代 Beta 關鍵門檻</h3>
-          <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-disc pl-4">
-            <li><strong class="text-[var(--foreground)]">Tomoa Skip（起跑）</strong>：統計平均提速 <strong>~14.5%</strong>（不增墜落率），門檻是<strong>踝背屈 ≥ 10 cm</strong> 與單腳啟動爆發。</li>
-            <li><strong class="text-[var(--foreground)]">One-Arm Dyno（中段）</strong>：左手 H8 ＋ 右腳 H6 對角起跳，門檻是<strong>核心抗旋轉（護 SIJ）</strong>與肩胛穩定。</li>
-            <li><strong class="text-[var(--foreground)]">Chinese Top（頂段）</strong>：全程靠左直上、跳過右側最後一點，門檻是<strong>後段不滑腳與最後一步推力</strong>。</li>
-          </ul>
-        </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 shadow-sm">
-          <h3 class="text-sm font-bold text-[var(--foreground)]">關鍵體能指標與 15m 秒數相關性</h3>
-          <div class="space-y-1.5 text-xs">
-            <div class="flex justify-between py-1 border-b border-[var(--border)]"><span>CMJ 垂直跳高度 / 相對功率</span><span class="font-mono font-semibold text-[var(--success)]">r = -0.75 ~ -0.89</span></div>
-            <div class="flex justify-between py-1 border-b border-[var(--border)]"><span>負重引體向上 1RM</span><span class="font-mono font-semibold text-[var(--success)]">r = -0.74</span></div>
-            <div class="flex justify-between py-1 border-b border-[var(--border)]"><span>引體向上最大力量端 (F0)</span><span class="font-mono font-semibold text-[var(--chart-2)]">r = -0.70</span></div>
-            <div class="flex justify-between py-1 border-b border-[var(--border)]"><span>單／雙腳起跳發力率 (RFD)</span><span class="font-mono font-semibold text-[var(--chart-2)]">r = 0.62</span></div>
-            <div class="flex justify-between py-1"><span>深蹲 1RM（基礎腿力門檻）</span><span class="font-mono font-semibold text-[var(--chart-4)]">r = -0.50</span></div>
-          </div>
-        </div>
-        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 shadow-sm">
-          <h3 class="text-sm font-bold text-[var(--foreground)]">體態重組與補劑建議</h3>
+          <h3 class="text-sm font-bold text-[var(--foreground)]">體態重組與實證補劑（肌酸）</h3>
           <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-            <strong>不要節食變瘦！</strong>世界頂尖選手身材像短跑選手（高肌肉量、低體脂）。維持每日蛋白質 <strong>110–130 g</strong>（1.8–2.2 g/kg），目標 9 個月內增加 2–3 kg 下肢與上背純肌肉、體脂自然壓到 10–11%。建議每日固定補充 <strong>肌酸（Creatine）3–5 g</strong>，直接提升 ATP-PCr 爆發與延緩 5–12 秒酸化。
+            <strong>切忌節食壓體重</strong>（Tan &amp; Schöffl 2025 警示過度節食引發 RED-S 反而讓肌腱韌帶恢復受損）。每日蛋白質吃足 <strong>110–130 g</strong>（1.8–2.2 g/kg），搭配每日 <strong>3–5 g 肌酸（Creatine Monohydrate）</strong>，直接增加 ATP-PCr 存量、延緩 5–12 秒酸化（初期保水 +0.5–1 kg 屬正常現象）。
           </p>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: Daily Mobility Timer & 42-Week Macrocycle -->
+    <!-- ==================== TAB 4: Modern Beta Breakdown ==================== -->
+    <section id="tab-beta" class="tab-panel hidden space-y-4">
+      <!-- 3 Modern Beta Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 shadow-sm" style="border-top: 3px solid var(--primary)">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">起跑段 · Start</span>
+            <span class="text-xs font-mono font-bold text-[var(--success)]">平均快 ~14.5%</span>
+          </div>
+          <h3 class="text-base font-bold">1. Tomoa Skip</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            正面朝牆、右腳趾踩第 1 腳點，左腳上踩 H1 執行 <strong>Step-up Dyno</strong>，直接跳過 H2 與 H4 抓 H5，大幅縮減重心橫向擺動。
+          </p>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1 list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">統計實證（Chou &amp; Kaplan 2025, 952人）</strong>：時間乘數 0.8549，且<strong>不會顯著提高墜落率</strong>，但剛切換前 3 個月波動會變大。</li>
+            <li><strong class="text-[var(--foreground)]">你的門檻</strong>：踝背屈 ≥ 10 cm（否則重心外彈滑腳）＋ 單腳靜止爆發力。你的 +8 cm 臂展是極大優勢！</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 shadow-sm" style="border-top: 3px solid var(--chart-3)">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">中段 · The Dyno</span>
+            <span class="text-xs font-mono font-bold text-[var(--chart-3)]">左手 H8 ＋ 右腳 H6</span>
+          </div>
+          <h3 class="text-base font-bold">2. One-Arm Dyno</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            跟傳統雙手停頓蓄力不同，<strong>左手單手抓第 8 號手點、右腳踩第 6 號點</strong>，右手不碰過渡點，直接靠對角線爆發拉蹬起跳，維持向上動量。
+          </p>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1 list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">生物力學</strong>：單手接點時不可被動垂吊傷肩囊，須主動下壓肩胛、整合核心與下肢動力鏈。</li>
+            <li><strong class="text-[var(--foreground)]">SIJ 保護關鍵</strong>：左手拉＋右腳蹬產生強烈對側扭力，必須靠 <strong>Pallof Press 抗旋轉＋肩 I/Y/T</strong> 鎖穩骨盆。</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 shadow-sm" style="border-top: 3px solid var(--chart-4)">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">頂段 · Top</span>
+            <span class="text-xs font-mono font-bold text-[var(--chart-4)]">靠左直上拍板</span>
+          </div>
+          <h3 class="text-base font-bold">3. Chinese Beta (Chinese Top)</h3>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            傳統頂段會往右抓最右側最後一顆大手點再往左上跳拍；<strong>Chinese Top 全程留在最左側手點直線往上推、直接跳過最右側最後一點</strong>拍計時板。
+          </p>
+          <ul class="text-xs text-[var(--muted-foreground)] space-y-1 list-disc pl-4">
+            <li><strong class="text-[var(--foreground)]">省時關鍵</strong>：消滅頂段往右再折返的橫向位移，讓重心沿最短直線衝頂。</li>
+            <li><strong class="text-[var(--foreground)]">你的門檻</strong>：剛好落在你最易疲勞的 10–15m 區間，要求微酸狀態下依然踩點精準不滑腳並爆出最後推力。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 900 Runs Biomechanics & Error Stats -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div>
+          <h2 class="text-base font-bold">900 趟世界盃影片的生物力學與失誤密碼</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">來源：Pandurevic et al. (2025, Bioengineering, PMC12467755) 與 Askari Hosseini &amp; Wolf (2023, PMC10766694)。</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-lg font-bold font-mono text-[var(--error)]">56.3%</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">失誤源自「腳步失誤」<br>(手滑僅佔 31%)</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-lg font-bold font-mono text-[var(--chart-1)]">56%</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">攀爬時間處於「兩點接觸」<br>(非三點固定)</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-lg font-bold font-mono text-[var(--chart-2)]">2.8 / 2.9</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">菁英男子手／腳頻率<br>(次 / 秒)</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-lg font-bold font-mono text-[var(--warning)]">0.39 → 0.45s</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5">越近頂端單點時間拉長<br>(連世界頂尖也會掉速)</div>
+          </div>
+        </div>
+
+        <!-- 4-Section Velocity Profile -->
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--foreground)]">東京奧運男子決賽四段平均垂直速度（中段加速最快，Dyno 接點後考驗「再加速能力」）：</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono">
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]">起跑 (地板→H5)<br><strong class="text-sm text-[var(--chart-1)]">1.68 m/s</strong></div>
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]">中下 (H5→H11)<br><strong class="text-sm text-[var(--chart-2)]">1.92 m/s</strong></div>
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]">中上 (H11→H18)<br><strong class="text-sm text-[var(--success)]">2.07 m/s</strong></div>
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]">終點 (H18→拍板)<br><strong class="text-sm text-[var(--chart-4)]">1.86 m/s</strong></div>
+          </div>
+        </div>
+
+        <!-- Modular Learning Rule -->
+        <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1.5">
+          <div class="font-bold text-[var(--foreground)]">改動作防挫敗鐵則（四模組拆解法）：</div>
+          <p class="text-[var(--muted-foreground)]">
+            先忘掉全段秒數，拆成 <strong>M1 起跑 Tomoa (地板→H5)</strong>、<strong>M2 中段 One-Arm Dyno</strong>、<strong>M3 中上銜接</strong>、<strong>M4 頂段 Chinese Top</strong>。每段單獨練到<strong>成功率 ≥ 85%、零猶豫</strong>後，再兩兩串聯，最後拼全段。前 3 個月全段跑出 11–12 秒完全正常，請只看分段 Split Times 進步！
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: Energy System & SIJ Safe S&C ==================== -->
+    <section id="tab-sij" class="tab-panel hidden space-y-4">
+      <!-- Energy System 5-Second Cliff -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <h2 class="text-base font-bold">能量系統真相：為什麼 5 秒是分水嶺、組間必須休 3–5 分鐘？</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5" style="border-left: 4px solid var(--success)">
+            <div class="font-bold text-sm">0 – 5 秒：磷酸原系統（ATP-PCr 主導）</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              肌肉內即開即用的超高能燃料，爆發力最強、<strong>完全不產生乳酸</strong>。頂尖 5 秒內選手幾乎靠這套系統就能拍板。
+            </p>
+          </div>
+          <div class="p-3.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1.5" style="border-left: 4px solid var(--warning)">
+            <div class="font-bold text-sm">5 – 12 秒：無氧糖解接手（你目前的 10–15m 掉速區）</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              PCr 耗盡後被迫大量分解肝醣，<strong>乳酸與氫離子瞬間堆積</strong>抑制快縮肌收縮。你 PB 10.291s 等於有 5 秒以上在酸化區硬撐！
+            </p>
+          </div>
+        </div>
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+          <strong class="text-[var(--foreground)]">組間休息陷阱（Fuss et al., 2020）</strong>：全力爬完 15m，心率約 <strong>59 秒</strong>就回落，會讓你誤以為休夠了；但肌肉內磷酸肌酸回補到 95%+ 需要 <strong>3–5 分鐘</strong>！沒休夠就硬衝只會練出一堆疲勞變形的壞動作。
+        </div>
+      </div>
+
+      <!-- SIJ Force Closure Chain -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <h2 class="text-base font-bold">為什麼薦髂關節（SIJ）反覆拉傷？「交叉安全帶（力閉合）」原理</h2>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          SIJ 靠<strong>「後側斜向肌筋膜鏈」</strong>鎖穩：<strong>一側臀大肌 → 透過胸腰筋膜 → 連到對側闊背肌</strong>，下方由股二頭肌拉緊韌帶。你的連鎖問題是：
+        </p>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs font-medium">
+          <span class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">腳踝＋腿後側緊</span>
+          <span class="text-[var(--muted-foreground)]">→</span>
+          <span class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">深蹲／硬舉底部圓背</span>
+          <span class="text-[var(--muted-foreground)]">→</span>
+          <span class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">臀大肌失能、SIJ 韌帶硬扛剪力</span>
+          <span class="text-[var(--muted-foreground)]">→</span>
+          <span class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--warning)] text-[var(--warning)]">反覆拉傷、下肢卡在 1.0× BW</span>
+        </div>
+        <p class="text-xs text-[var(--success)] font-medium">
+          好消息：保護 SIJ 最核心的「臀大肌」，剛好也是速度攀登起跳發力率（RFD）的頭號引擎（r = 0.62）！把臀大肌練強＝同時治傷＋提速。
+        </p>
+      </div>
+
+      <!-- Exercise Substitution Matrix -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <h2 class="text-base font-bold">SIJ／下背友善重訓安全替換總表（無需腿推機／腰帶深蹲）</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs min-w-[600px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">高風險傳統動作</th>
+                <th class="py-2 px-2">你的安全升級替代動作</th>
+                <th class="py-2 pl-2">為什麼反而更適合速度攀登？</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2.5 pr-3 text-[var(--error)] font-medium">地面傳統直槓硬舉</td>
+                <td class="py-2.5 px-2 font-bold">高位六角槓硬舉 ＋ 槓鈴臀推 ＋ 架上無痛 RDL</td>
+                <td class="py-2.5 pl-2 text-[var(--muted-foreground)]">腰椎剪力大幅降低，把手高、站姿直立，發力角度最貼近垂直跳；臀推零腰椎屈曲把臀大肌練到極致。</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 text-[var(--error)] font-medium">大重量背蹲舉 / 高椅保加利亞分腿蹲</td>
+                <td class="py-2.5 px-2 font-bold">SIJ 友善版分腿蹲（B-Stance → 前腳墊高短步距 → 手扶深蹲架分腿蹲）</td>
+                <td class="py-2.5 pl-2 text-[var(--muted-foreground)]">步距短不扯骨盆剪力、雙手垂拿啞鈴好加重；前腳墊高直接繞過踝背屈限制並複製 Tomoa Skip 踩高點發力！</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 text-[var(--error)] font-medium">仰臥起坐 / 大角度捲腹</td>
+                <td class="py-2.5 px-2 font-bold">死蟲式、Pallof Press 抗旋轉、側棒式、鳥狗式</td>
+                <td class="py-2.5 pl-2 text-[var(--muted-foreground)]">零腰椎反覆彎折，練出核心鎖死抗旋轉力，直接保護 One-Arm 單手承重不扭傷 SIJ。</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-3 text-[var(--error)] font-medium">俯身槓鈴划船</td>
+                <td class="py-2.5 px-2 font-bold">胸靠式划船、負重引體向上</td>
+                <td class="py-2.5 pl-2 text-[var(--muted-foreground)]">徹底釋放下背疲勞，集中強化後斜向安全帶上端（闊背肌）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4 SIJ-Safe Split Squat Ladder -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3 shadow-sm">
+        <h2 class="text-base font-bold">4 個 SIJ 友善版分腿蹲進階階梯</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--foreground)]">① B-Stance 蹲（W1–W4 最穩起手）</div>
+            <p class="text-[var(--muted-foreground)] mt-1">後腳只退半步點地當支架（分擔 15–20% 體重），80% 重心壓前腳、雙手垂拿啞鈴。骨盆幾乎完全水平，零剪刀扭轉。</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--foreground)]">② 前腳墊高（5–10 cm）短步距分腿蹲（超推！）</div>
+            <p class="text-[var(--muted-foreground)] mt-1">前腳踩槓片或矮箱、後腳踩地、步距偏短（下蹲時後膝落於屁股正下方）。解放腳踝與髖限制，完美複製 Tomoa Skip！</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--foreground)]">③ 手扶深蹲架分腿蹲（W5–W8 衝重量）</div>
+            <p class="text-[var(--muted-foreground)] mt-1">一手扶深蹲架立柱、對側手拿重啞鈴，拿掉左右平衡晃動，讓骨盆鎖死不歪斜，安心把單邊腿力推重。</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-bold text-[var(--foreground)]">④ 低高度保加利亞分腿蹲（W5–W8 無痛選配）</div>
+            <p class="text-[var(--muted-foreground)] mt-1">絕不用高重訓椅！後腳只架 <strong>15–20 cm 矮盒／槓片堆</strong>、步距偏短、軀幹微前傾 15°、核心鎖緊。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: Daily Mobility Timer & 42-Week Macrocycle ==================== -->
     <section id="tab-mobility" class="tab-panel hidden space-y-4">
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -286,7 +587,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="mobility-list">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label class="flex items-start gap-3 p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer">
             <input type="checkbox" class="mt-1 accent-[var(--primary)] w-4 h-4 shrink-0" />
             <div class="space-y-1">
@@ -318,10 +619,11 @@
         </div>
       </div>
 
+      <!-- 42-Week Macrocycle -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 shadow-sm">
         <div>
           <h2 class="text-base font-bold">9–11 個月（42 週）五大階段長程藍圖</h2>
-          <p class="text-xs text-[var(--muted-foreground)]">你目前正在執行 Phase 1（近兩個月打底計畫），達標後依序銜接 Phase 2–5。</p>
+          <p class="text-xs text-[var(--muted-foreground)]">內建 3:1 安全節奏（3 週累進＋第 4 週減量 40%）；賽前最後 2 週才是真正減量期 Taper（不可拉長到 4–6 週以免退訓）。</p>
         </div>
         <div class="space-y-2.5">
           <div class="p-3 rounded-lg border-l-4 border-[var(--primary)] bg-[var(--background)] border border-[var(--border)]">
@@ -333,26 +635,37 @@
           </div>
           <div class="p-3 rounded-lg border-l-4 border-[var(--chart-2)] bg-[var(--background)] border border-[var(--border)]">
             <div class="text-sm font-bold">Phase 2（W9–W18，10 週）· 最大肌力補課＋全段新 Beta 串聯</div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1">重返週三／週日 15m 速度牆，兩兩串聯 Tomoa + One-Arm + Chinese Top；下肢等效推向 1.5× BW、引體 ≥ +30 kg。</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">重返週三／週日 15m 速度牆（隔 3 天／隔 4 天黃金對稱間距），兩兩串聯 Tomoa + One-Arm + Chinese Top；下肢等效推向 1.5× BW、引體 ≥ +30 kg。</p>
           </div>
           <div class="p-3 rounded-lg border-l-4 border-[var(--chart-3)] bg-[var(--background)] border border-[var(--border)]">
             <div class="text-sm font-bold">Phase 3（W19–W28，10 週）· 爆發力轉換（PAPE）＋ 10–15m 耐力特訓</div>
             <p class="text-xs text-[var(--muted-foreground)] mt-1">導入 5RM 負重引體＋爆發拉 PAPE 複合組、六角槓＋靜蹲跳複合組；週日專練中後段連續衝刺，根治 10–15m 掉速。</p>
           </div>
           <div class="p-3 rounded-lg border-l-4 border-[var(--chart-4)] bg-[var(--background)] border border-[var(--border)]">
-            <div class="text-sm font-bold">Phase 4（W29–W40，8–12 週彈性伸縮）· 專項極速與比賽抗壓</div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1">模擬資格賽＋1v1 淘汰賽聽音起跑，記錄失誤熱圖微調滑腳點；重訓轉低量維持、抱石降強度。</p>
+            <div class="text-sm font-bold">Phase 4（W29–W40，8–12 週依實際賽期彈性伸縮）· 專項極速與比賽抗壓</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">模擬資格賽＋1v1 淘汰賽聽三聲蜂鳴器起跑，記錄失誤熱圖微調滑腳點；重訓轉低量維持、週一抱石降強度提早收工。</p>
           </div>
           <div class="p-3 rounded-lg border-l-4 border-[var(--success)] bg-[var(--background)] border border-[var(--border)]">
             <div class="text-sm font-bold">Phase 5（賽前最後 2 週，10–14 天）· 真正減量期（Taper）與巔峰</div>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1">總趟數依序砍 40% → 60%、強度維持 100%（每課僅 3–4 趟全力全段、休足 5 分）；賽前 10 天停大重量下肢、賽前 4–5 天停所有重訓，讓 CMJ 衝上個人高點！</p>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">指數型減量：總趟數依序砍 40% → 60%、強度維持 100%（每課僅 3–4 趟全力全段、休足 5 分）；賽前 10 天停大重量下肢、賽前 4–5 天停所有重訓，讓賽前 3 天 CMJ 衝上個人高點（≥ 基線 +3–5%）！</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ==================== TAB 7: Peer-Reviewed References ==================== -->
+    <section id="tab-refs" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4 shadow-sm">
+        <div>
+          <h2 class="text-base font-bold">本儀表板引用之 12 篇同儕審查學術文獻</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">點擊連結即可直接查閱 PMC / arXiv / PubMed / MDPI 原文。</p>
+        </div>
+        <div id="ref-list" class="space-y-2.5 text-xs"></div>
+      </div>
+    </section>
+
     <footer class="text-center text-xs text-[var(--muted-foreground)] pt-2 pb-6">
-      Speed Climbing Sports Science & 8-Week Foundation Dashboard · 本機瀏覽器自動儲存檢測紀錄
+      Speed Climbing Sports Science &amp; Training Dashboard · 本機瀏覽器自動儲存檢測紀錄
     </footer>
 
   </div>
@@ -681,6 +994,31 @@
     });
     renderTestTable();
 
+    // --- 2-Min Fatigue Monitor ---
+    function updateFatigueMonitor() {
+      const mins = parseFloat(document.getElementById('srpe-min').value) || 0;
+      const rpe = parseFloat(document.getElementById('srpe-rpe').value) || 0;
+      const base = parseFloat(document.getElementById('cmj-base').value) || 0;
+      const today = parseFloat(document.getElementById('cmj-today').value) || 0;
+      const srpe = Math.round(mins * rpe);
+      const diffPct = base > 0 ? ((today - base) / base) * 100 : 0;
+      const el = document.getElementById('fatigue-verdict');
+
+      let status = '';
+      if (diffPct <= -5) {
+        status = `<strong style="color:var(--error)">紅燈（神經疲勞警告！CMJ 下降 ${diffPct.toFixed(1)}%）</strong>：今日建議直接將課表總量砍 30–40%，或改為純活動度與休息。`;
+      } else if (diffPct >= 3) {
+        status = `<strong style="color:var(--success)">綠燈巔峰（CMJ 提升 +${diffPct.toFixed(1)}%）</strong>：中樞神經極度新鮮，適合測驗或高品質衝刺！`;
+      } else {
+        status = `<strong style="color:var(--chart-2)">正常區間（CMJ 變化 ${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%）</strong>：可照原定課表穩定推進。`;
+      }
+      el.innerHTML = `<div>今日單次負荷 <strong>sRPE = ${srpe} 分</strong>（菁英日均約 527 分）｜${status}</div>`;
+    }
+    ['srpe-min', 'srpe-rpe', 'cmj-base', 'cmj-today'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateFatigueMonitor);
+    });
+    updateFatigueMonitor();
+
     // --- Benchmark Comparison Bars ---
     const benchmarks = [
       { label: '臂展比 (Ape Index)', unit: '', max: 1.10, min: 0.95, you: 1.047, nat: 1.03, intl: 1.04, note: '你的天生優勢！高於世界盃均值' },
@@ -689,8 +1027,7 @@
       { label: '去脂體重比例 (LBM%)', unit: '%', max: 100, min: 75, you: 86.5, nat: 90.6, intl: 93.5, note: '重點是增肌減脂（體態重組），不是節食變輕' }
     ];
 
-    const benchContainer = document.getElementById('benchmark-bars');
-    benchContainer.innerHTML = benchmarks.map(b => {
+    document.getElementById('benchmark-bars').innerHTML = benchmarks.map(b => {
       const pct = v => Math.max(4, Math.min(100, ((v - b.min) / (b.max - b.min)) * 100)).toFixed(1);
       return `
         <div class="space-y-1.5 pb-3 border-b border-[var(--border)] last:border-b-0 last:pb-0">
@@ -724,6 +1061,34 @@
         </div>
       `;
     }).join('');
+
+    // --- References List ---
+    const refs = [
+      { title: 'Draga et al. (2025) · Morphology of male World Cup and elite speed climbers', journal: 'Frontiers in Sports and Active Living', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12611891/', takeaway: '世界盃 Top 16 與國家級體型對比：中胚層 6.08 vs 4.63、去脂體重 68.7 vs 64.0 kg、臂展比 1.04。' },
+      { title: 'Muñoz de la Cruz et al. (2024) · Road to Paris 2024: force-velocity profile in different speed climbers\' abilities', journal: 'Biology of Sport', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10955744/', takeaway: '引體 1RM (r=-0.74) 與 F0 (r=-0.70) 區分國際與國家級；深蹲 1RM 1.60× vs 1.40× BW。' },
+      { title: 'Askari Hosseini & Wolf (2023) · Performance indicators in speed climbing', journal: 'Frontiers in Sports and Active Living', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10766694/', takeaway: '5 秒能量系統斷層、東京奧運四段速度分析、腳步失誤佔 56.3%、組間需休 3–5 分鐘。' },
+      { title: 'Pandurevic et al. (2025) · Performance Insights in Speed Climbing (900 IFSC Runs)', journal: 'Bioengineering', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12467755/', takeaway: 'AI 視覺分析近 900 趟比賽：越近頂端單點時間從 0.39s 拉長至 0.45s，下肢諧波協調決定成績。' },
+      { title: 'Chou & Kaplan (2025) · The Fast and the Furious: Tracking the Effect of the Tomoa Skip', journal: 'CHANCE / arXiv:2411.13696', url: 'https://arxiv.org/html/2411.13696v1', takeaway: '952 名選手混合效應模型：Tomoa Skip 平均縮短 14.5% 最佳時間，且不顯著增加墜落率。' },
+      { title: 'Krawczyk et al. (2020) · Force, velocity, and power of the lower limbs in speed climbing', journal: 'Trends in Sport Sciences', url: 'https://www.researchgate.net/publication/347983377_The_force_velocity_and_power_of_the_lower_limbs_as_determinants_of_speed_climbing_efficiency', takeaway: 'CMJ 垂直跳高度與相對功率高度預測 15m 成績（r=-0.75 至 -0.89，R² 最高 81%），驗證 My Jump App 準確度。' },
+      { title: 'Optimizing Pre-Competition Taper Strategies in Speed Climbing (2026)', journal: 'Applied Sciences (MDPI)', url: 'https://www.mdpi.com/2076-3417/16/15/7692', takeaway: '4.85–5.37s 頂尖選手平均 CMJ 67.9 ± 3.2 cm；建立 sRPE × CMJ 賽前減量（Taper）監控模型。' },
+      { title: 'Sas-Nowosielski & Kandzia (2022) · Acute Effects of PAPE of 5RM Weighted Pull-Ups', journal: 'Journal of Human Kinetics', url: 'https://jhk.termedia.pl/pdf-158770-85024', takeaway: '5RM 負重引體作為 PAPE 喚醒能讓爆發拍高距離 +7.4 cm、功率 +84 W，效果優於單手引體。' },
+      { title: 'Levernier, Samozino & Laffaye (2020) · Force-Velocity-Power Profile in High-Elite Climbers', journal: 'IJSPP', url: 'https://pubmed.ncbi.nlm.nih.gov/32570210/', takeaway: '比較抱石、難度與速度三項菁英上肢引體 F-V-P 曲線特徵。' },
+      { title: 'Ehiogu et al. (2022/2023) · Strength and Conditioning Considerations for Speed Climbing', journal: 'Strength and Conditioning Journal', url: 'https://repository.essex.ac.uk/32938/1/SC%20for%20Speed%20Climbing.pdf', takeaway: '速度攀登長期週期化順序模型：區域性肌肥大 → 最大肌力 → 爆發力轉換 → 增強式與專項。' },
+      { title: 'Climbing-Specific Exercise Tests: Energy System Contributions (2022)', journal: 'Frontiers in Physiology', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8819085/', takeaway: '定量分析全力攀登中無氧非乳酸（62.4%）、無氧糖解（18.2%）與有氧系統（19.4%）供能佔比。' },
+      { title: 'Stien, Saeterbakken & Andersen (2022) · Tests for Measuring Endurance, Strength, and Power in Climbing', journal: 'Frontiers in Sports and Active Living', url: 'https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2022.847447/pdf', takeaway: '系統回顧攀岩專項指力懸吊（20–23mm）與動態拉引測試之信效度。' }
+    ];
+
+    document.getElementById('ref-list').innerHTML = refs.map((r, idx) => `
+      <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="font-bold text-[var(--primary)] hover:underline">
+            ${idx + 1}. ${r.title}
+          </a>
+          <span class="text-[var(--muted-foreground)] shrink-0">${r.journal}</span>
+        </div>
+        <p class="text-[var(--muted-foreground)]">${r.takeaway}</p>
+      </div>
+    `).join('');
 
     // --- Mobility Countdown Timer ---
     let timerId = null;
