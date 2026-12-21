@@ -83,6 +83,26 @@
       "paperCount": 22,
       "summary": "拆解先鋒焦慮如何誘發過度抓握（Over-gripping）與眼動窄化、四大讀線策略與具身動覺預演、5 階段漸進墜落暴露 SOP、外部專注力統合分析與循環生理嘆息呼吸降頻。",
       "highlights": ["5 階段墜落訓練", "眼動讀線四大策略", "22 篇論文實證"]
+    },
+    {
+      "id": "knee_meniscus",
+      "category": "膝蓋半月板與 Heel Hook",
+      "tone": "danger",
+      "title": "攀岩膝蓋半月板、Heel Hook／Drop Knee 防護與重返岩牆指南（12 週）",
+      "path": "docs/knee_meniscus_heel_hook_guide.md",
+      "paperCount": 19,
+      "summary": "解析攀岩四大膝傷機制、髖內旋不足誘發膝扭轉（ACL 風險增 4–5 倍）、2025 歐美半月板復健共識與 DREAM RCT、攀岩六階段重返岩牆門檻（LSI ≥90%）與 12 週護膝課表。",
+      "highlights": ["Heel Hook／Drop Knee", "2025 重返岩牆標準", "19 篇論文實證"]
+    },
+    {
+      "id": "female_youth_health",
+      "category": "女性與青少年專項健康",
+      "tone": "teal",
+      "title": "女性攀岩者生理週期・鐵與骨健康 ＋ 青少年生長板安全負荷指南",
+      "path": "docs/female_youth_climber_health_guide.md",
+      "paperCount": 14,
+      "summary": "以 McNulty (2020) 破除日曆式月經課表迷思、揭露正常 BMI 仍藏無月經與缺鐵風險；並整合 Schöffl (2025) 青少年指骨生長板傷（45.3%）紅旗與 UIAA 分齡校園板安全邊界。",
+      "highlights": ["破除週期迷思", "鐵蛋白與 REDs", "青少年生長板紅旗"]
     }
   ]
 }
