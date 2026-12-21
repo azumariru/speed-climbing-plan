@@ -2,7 +2,7 @@
   "siteTitle": "攀岩運動科學與體能管理知識庫 · ClimbScience Lab",
   "shortTitle": "ClimbScience Lab",
   "subtitle": "攀岩運動科學 · 體能管理 · 全岩友實證指南",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "lastUpdated": "2026-12-21",
   "audience": "抱石、先鋒難度、戶外野攀與速度攀登全領域岩友",
   "pillars": [
@@ -26,8 +26,8 @@
       "id": "maintenance",
       "eyebrow": "03 · MAINTENANCE & PREHAB",
       "title": "身體保養、放鬆與防護",
-      "desc": "RAMP 動態熱身、滾筒與筋膜槍論文實證、互動九大部位防護圖譜（滑車／肘／腕TFCC／肩／頸胸椎呼吸／腰薦／髖踝／膝半月板／小腿落地）與多模式計時器。",
-      "metrics": "9 大部位圖譜 · 安全替換 · 計時器",
+      "desc": "RAMP 動態熱身、滾筒與筋膜槍論文實證、互動十大部位防護圖譜（滑車／肘／腕TFCC／肩／頸胸椎／腰薦／髖踝／膝半月板／小腿／足部拇趾）與多模式計時器。",
+      "metrics": "10 大部位圖譜 · 安全替換 · 計時器",
       "action": "查看保養防護"
     },
     {

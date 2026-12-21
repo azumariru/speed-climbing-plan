@@ -38,13 +38,13 @@ speed-climbing-plan/
 │   ├── manifest.json         # 站台標題、版本、更新日期、首頁 6 大模組卡片
 │   ├── science.json          # [Agent: 運動科學] 能量系統、F-V-P、肌腱力學、統計閱讀
 │   ├── training.json         # [Agent: 體能訓練] 週期化、紀錄方法論、6 大目標課表、通用 8 週範例、自測定義、年度藍圖
-│   ├── maintenance.json      # [Agent: 保養防護] RAMP 熱身、SMR 滾筒／筋膜槍、9 大解剖部位防護圖譜、安全替換、每日 10 分活動度
+│   ├── maintenance.json      # [Agent: 保養防護] RAMP 熱身、SMR 滾筒／筋膜槍、10 大解剖部位防護圖譜、安全替換、每日 10 分活動度
 │   ├── nutrition.json        # [Agent: 營養補劑] RED-S 警示、熱量蛋白試算預設、AIS/ISSN Tier A/B/C 補劑矩陣
 │   ├── recovery.json         # [Agent: 身體恢復] 睡眠共識、冰浴 vs 桑拿 vs Zone 2 決策矩陣
 │   ├── climbing.json         # [Agent: 攀岩專項] 三項生理光譜、抓握力學、戰術與臨界力、各級體能常模、速度亮點
-│   ├── guides.json           # [Coordinator 彙整] 深度專題長文索引（目前 14 篇，對應 docs/*.md 與 ankle_hip_mobility_guide.md）
+│   ├── guides.json           # [Coordinator 彙整] 深度專題長文索引（目前 16 篇，對應 docs/*.md 與 ankle_hip_mobility_guide.md）
 │   ├── guides-content.json   # [Auto-generated] 由 scripts/validate-data.mjs 自動同步，供站內閱讀器零 403 載入
-│   └── papers.json           # [Shared / Coordinator 彙整] 同儕審查論文總表（遞增整數 id，目前 100 篇）
+│   └── papers.json           # [Shared / Coordinator 彙整] 同儕審查論文總表（遞增整數 id，目前 110 篇）
 ├── docs/                     # ⭐ 深度專題長文區（每位研究 Agent 認領一個專題 .md，仿照既有格式）
 │   ├── climbing_upper_body_strength_guide.md
 │   ├── shoulder_scapula_overhead_guide.md
@@ -52,13 +52,15 @@ speed-climbing-plan/
 │   ├── calf_ankle_plyometrics_guide.md
 │   ├── core_body_tension_guide.md
 │   ├── finger_board_rfd_critical_force_guide.md
-│   ├── wrist_tfcc_forearm_guide.md
-│   ├── climbing_psychology_route_reading_guide.md
-│   ├── knee_meniscus_heel_hook_guide.md
-│   ├── female_youth_climber_health_guide.md
 │   ├── pulley_rehab_return_to_climbing_guide.md
+│   ├── neck_thoracic_belayer_posture_guide.md
+│   ├── knee_meniscus_heel_hook_guide.md
+│   ├── wrist_tfcc_forearm_guide.md
+│   ├── climbing_shoe_foot_biomechanics_guide.md
 │   ├── outdoor_skin_friction_endurance_guide.md
-│   └── neck_thoracic_belayer_posture_guide.md
+│   ├── climbing_psychology_route_reading_guide.md
+│   ├── female_youth_climber_health_guide.md
+│   └── masters_climber_longevity_guide.md
 └── scripts/
     └── validate-data.mjs     # 零依賴 Node.js 驗證腳本（檢查 JSON Schema、重複 ID、連結格式、同步 guides-content.json 與隱私紅線）
 ```

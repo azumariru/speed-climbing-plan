@@ -121,6 +121,17 @@
       "highlights": ["TFCC 撐壓實證", "ECU／DTM 復健", "14 篇論文實證"]
     },
     {
+      "id": "foot_shoe_biomechanics",
+      "group": "rehab",
+      "category": "岩鞋力學與足部防護",
+      "tone": "warning",
+      "title": "攀岩鞋生物力學、足部內在肌與拇趾外翻／足底筋膜防護指南（12 週課表）",
+      "path": "docs/climbing_shoe_foot_biomechanics_guide.md",
+      "paperCount": 24,
+      "summary": "拆解攀岩鞋過度縮碼悖論（痛不敢踩腳反拉高耗氧 R=-0.72）、70–86% 慢性足傷譜系（拇趾受限 52%、外翻 40%、爪狀趾 59%、跟骨後滑囊炎 19.4%）、軟硬鞋與彎楦權衡、McKeon 足部核心與 Rathleff 捲毛巾高負荷復健（3 個月 FFI 多降 29 分），附 5 項自評基準、雙鞋輪替／分趾器減壓 SOP 與 12 週強化課表。",
+      "highlights": ["過度縮碼與軟硬鞋權衡", "Rathleff 足底高負荷", "24 篇論文＋12 週課表"]
+    },
+    {
       "id": "ankle_hip_mob",
       "group": "rehab",
       "category": "踝髖鬆動與衛教",
@@ -163,6 +174,17 @@
       "paperCount": 14,
       "summary": "以 McNulty (2020) 破除日曆式月經課表迷思、揭露正常 BMI 仍藏無月經與缺鐵風險；並整合 Schöffl (2025) 青少年指骨生長板傷（45.3%）紅旗與 UIAA 分齡校園板安全邊界。",
       "highlights": ["破除週期迷思", "鐵蛋白與 REDs", "青少年生長板紅旗"]
+    },
+    {
+      "id": "masters_longevity",
+      "group": "special",
+      "category": "熟齡與長青攀岩管理",
+      "tone": "success",
+      "title": "熟齡與長青攀岩者（35–60+ 歲）肌力維持、手指骨關節炎與肌腱恢復實證指南（12 週）",
+      "path": "docs/masters_climber_longevity_guide.md",
+      "paperCount": 26,
+      "summary": "解析熟齡爆發力衰退（2–4%/年）與 MST 重抗阻逆轉、10 年手指 OA 縱向 X 光與 7-T MRI 實證（破除骨贅恐慌）、EULAR 護指與溫熱肌腱滑動操、抗合成代謝阻抗營養（0.4 g/kg/餐・肌酸・D3+鈣・Omega-3）、五大自測基準及 3:1 減量週 12 週課表。",
+      "highlights": ["10 年手指 OA 實證", "0.4 g/kg 抗合成阻抗", "3:1 減量 12 週課表"]
     }
   ]
 }
