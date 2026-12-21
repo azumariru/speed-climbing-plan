@@ -870,6 +870,7 @@
           .replace(/\\Delta\b/g, 'Δ')
           .replace(/\\tau\b/g, 'τ')
           .replace(/\\eta_p\^2/g, 'ηp²')
+          .replace(/\^\s*\{?\s*\\circ\s*\}?/g, '°')
           .replace(/\\circ\b/g, '°')
           .replace(/\\%/g, '%')
           .replace(/_\{?(\d+)\}?/g, (_, d) => d.replace(/\d/g, ch => '₀₁₂₃₄₅₆₇₈₉'[Number(ch)]))
@@ -1000,7 +1001,7 @@
     return out.join('\n');
   }
 
-  let guidesBundleCache = null;
+  const guideContentCache = new Map();
 
   async function openGuideReader(guide) {
     guideModalCat.textContent = guide.category;
@@ -1009,20 +1010,22 @@
     guideModalBody.innerHTML = '<p>正在載入專題全文…</p>';
     guideModal.classList.add('is-open');
     try {
-      let mdText = null;
-      if (!guidesBundleCache) {
+      let mdText = guideContentCache.get(guide.id) || null;
+      if (!mdText) {
         try {
-          const bRes = await fetch('data/guides-content.json');
-          if (bRes.ok) guidesBundleCache = await bRes.json();
+          const jRes = await fetch(`data/guides/${encodeURIComponent(guide.id)}.json`);
+          if (jRes.ok) {
+            const payload = await jRes.json();
+            if (payload && typeof payload.content === 'string') mdText = payload.content;
+          }
         } catch (e) {}
       }
-      if (guidesBundleCache && guidesBundleCache[guide.id]) {
-        mdText = guidesBundleCache[guide.id];
-      } else {
+      if (!mdText) {
         const res = await fetch(guide.path);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         mdText = await res.text();
       }
+      guideContentCache.set(guide.id, mdText);
       guideModalBody.innerHTML = renderMarkdownToHtml(mdText);
       guideModalBody.scrollTop = 0;
     } catch (err) {

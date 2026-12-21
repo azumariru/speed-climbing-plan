@@ -121,6 +121,17 @@
       "highlights": ["TFCC 撐壓實證", "ECU／DTM 復健", "14 篇論文實證"]
     },
     {
+      "id": "elbow_tendinopathy",
+      "group": "rehab",
+      "category": "手肘肌腱病變與重返鎖臂",
+      "tone": "danger",
+      "title": "攀岩者手肘肌腱病變（高爾夫球肘、網球肘與肱肌攀岩肘）實證鑑別、HSR 復健與安全重返鎖臂指南（12 週）",
+      "path": "docs/elbow_tendinopathy_climbers_elbow_guide.md",
+      "paperCount": 30,
+      "summary": "解析攀岩三大手肘肌腱病變（內側高爾夫球肘、外側網球肘、前側肱肌攀岩肘）與尺神經／UCL／頸神經根紅旗鑑別，以 Lancet/JAMA/AJSM 破除類固醇注射反噬與完全停爬迷思，建立 PFGS 無痛握力等五大 Test-Retest 基準及 12 週等長→HSR/FlexBar→吊環漸進鎖臂重返課表（LSI ≥90%）。",
+      "highlights": ["三大肘痛鑑別＋紅旗", "破除類固醇反噬迷思", "HSR/吊環鎖臂 12 週"]
+    },
+    {
       "id": "foot_shoe_biomechanics",
       "group": "rehab",
       "category": "岩鞋力學與足部防護",
@@ -141,6 +152,17 @@
       "paperCount": 0,
       "summary": "依據關節相鄰假說拆解踝髖卡關如何害腰椎代償；提供貼牆背屈、仰躺抱膝、90/90 自評表，以及寬彈力帶距骨後滑、髖關節囊鬆動與動作啟動整合 SOP。",
       "highlights": ["關節相鄰假說", "寬彈力帶關節鬆動", "筋膜槍禁區守則"]
+    },
+    {
+      "id": "competition_peaking_tapering",
+      "group": "special",
+      "category": "賽前減量・賽間恢復與紅點衝刺",
+      "tone": "primary",
+      "title": "攀岩賽前巔峰減量（Tapering）、單日多輪賽間恢復與戶外紅點衝刺指南（4 週＋賽日 SOP）",
+      "path": "docs/competition_peaking_tapering_recovery_guide.md",
+      "paperCount": 30,
+      "summary": "整合 Bosquet 指數型減量（量 −41% 至 −60%・強度 100%）、等長 RFD 停練陷阱與 5 日養皮協議；實證對比輪間下肢快走 vs 輕鬆爬行、垂臂抖手 NIRS 復氧（+32%）、15°C 涼水 vs 8–10°C 冰水靈巧度紅線、對比療法與 4-on/5-on 抱石第 6 次止損線，附隔離區二次熱身＋PAPE、咖啡因／碳水漱口／2–4 小時快補糖原、4 週減量課表及逐小時賽日 SOP。",
+      "highlights": ["指數減量與 5 日養皮", "輪間復氧與 15°C 紅線", "隔離區 PAPE＋30 篇實證"]
     },
     {
       "id": "outdoor_skin_friction",

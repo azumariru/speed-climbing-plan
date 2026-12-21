@@ -42,9 +42,9 @@ speed-climbing-plan/
 │   ├── nutrition.json        # [Agent: 營養補劑] RED-S 警示、熱量蛋白試算預設、AIS/ISSN Tier A/B/C 補劑矩陣
 │   ├── recovery.json         # [Agent: 身體恢復] 睡眠共識、冰浴 vs 桑拿 vs Zone 2 決策矩陣
 │   ├── climbing.json         # [Agent: 攀岩專項] 三項生理光譜、抓握力學、戰術與臨界力、各級體能常模、速度亮點
-│   ├── guides.json           # [Coordinator 彙整] 深度專題長文索引（目前 16 篇，對應 docs/*.md 與 ankle_hip_mobility_guide.md）
-│   ├── guides-content.json   # [Auto-generated] 由 scripts/validate-data.mjs 自動同步，供站內閱讀器零 403 載入
-│   └── papers.json           # [Shared / Coordinator 彙整] 同儕審查論文總表（遞增整數 id，目前 110 篇）
+│   ├── guides.json           # [Coordinator 彙整] 深度專題長文索引（目前 18 篇，對應 docs/*.md 與 ankle_hip_mobility_guide.md）
+│   ├── guides/*.json         # [Auto-generated] 由 scripts/validate-data.mjs 自動同步，按篇懶載入（每篇 12–68 KB）
+│   └── papers.json           # [Shared / Coordinator 彙整] 同儕審查論文總表（遞增整數 id，目前 120 篇）
 ├── docs/                     # ⭐ 深度專題長文區（每位研究 Agent 認領一個專題 .md，仿照既有格式）
 │   ├── climbing_upper_body_strength_guide.md
 │   ├── shoulder_scapula_overhead_guide.md
@@ -56,13 +56,15 @@ speed-climbing-plan/
 │   ├── neck_thoracic_belayer_posture_guide.md
 │   ├── knee_meniscus_heel_hook_guide.md
 │   ├── wrist_tfcc_forearm_guide.md
+│   ├── elbow_tendinopathy_climbers_elbow_guide.md
 │   ├── climbing_shoe_foot_biomechanics_guide.md
+│   ├── competition_peaking_tapering_recovery_guide.md
 │   ├── outdoor_skin_friction_endurance_guide.md
 │   ├── climbing_psychology_route_reading_guide.md
 │   ├── female_youth_climber_health_guide.md
 │   └── masters_climber_longevity_guide.md
 └── scripts/
-    └── validate-data.mjs     # 零依賴 Node.js 驗證腳本（檢查 JSON Schema、重複 ID、連結格式、同步 guides-content.json 與隱私紅線）
+    └── validate-data.mjs     # 零依賴 Node.js 驗證腳本（檢查 JSON Schema、重複 ID、連結格式、同步 data/guides/*.json 與隱私紅線）
 ```
 
 > **多 Agent 並行編輯 `data/papers.json` 規範**：若有多位 Sub-Agent 同時研究新論文，建議每位 Sub-Agent 先在各自回報中列出待加入的論文 JSON 陣列，由 **Coordinator（總控 Agent）** 統一分配遞增 `id` 合併寫入 `data/papers.json`，徹底杜絕衝突與 ID 碰撞。

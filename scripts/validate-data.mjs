@@ -151,10 +151,12 @@ if (loaded['training.json']) {
   ok(`Validated ${tplCount} goal templates & ${weeks.length}-week universal block`);
 }
 
-// 7. Schema checks for guides.json & linked markdown files + sync data/guides-content.json
+// 7. Schema checks for guides.json & linked markdown files + sync per-guide data/guides/<id>.json
 if (loaded['guides.json']) {
   const guides = loaded['guides.json'].guides || [];
-  const bundle = {};
+  const guidesOutDir = path.join(dataDir, 'guides');
+  fs.mkdirSync(guidesOutDir, { recursive: true });
+  const expectedFiles = new Set();
   for (const g of guides) {
     if (!g.id || !g.title || !g.path) {
       fail(`Invalid guide entry: ${g.id || '(unnamed)'}`);
@@ -164,11 +166,22 @@ if (loaded['guides.json']) {
     if (!fs.existsSync(mdFull)) {
       fail(`Guide "${g.id}" references missing markdown file: ${g.path}`);
     } else {
-      bundle[g.id] = fs.readFileSync(mdFull, 'utf8');
+      const mdContent = fs.readFileSync(mdFull, 'utf8');
+      const outName = `${g.id}.json`;
+      expectedFiles.add(outName);
+      fs.writeFileSync(
+        path.join(guidesOutDir, outName),
+        JSON.stringify({ id: g.id, title: g.title, path: g.path, content: mdContent })
+      );
     }
   }
-  fs.writeFileSync(path.join(dataDir, 'guides-content.json'), JSON.stringify(bundle));
-  ok(`Validated ${guides.length} deep-dive markdown guides & synced data/guides-content.json`);
+  // Remove stale guide JSONs if any guide was renamed/removed
+  for (const f of fs.readdirSync(guidesOutDir)) {
+    if (f.endsWith('.json') && !expectedFiles.has(f)) {
+      fs.unlinkSync(path.join(guidesOutDir, f));
+    }
+  }
+  ok(`Validated ${guides.length} deep-dive markdown guides & synced data/guides/*.json`);
 }
 
 if (errors > 0) {

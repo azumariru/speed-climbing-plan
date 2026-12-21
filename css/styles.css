@@ -349,8 +349,9 @@ button, input, select {
 }
 
 .nav-tab[aria-selected="true"] .nav-count {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.24);
   color: #ffffff;
+  font-weight: 700;
 }
 
 /* ==========================================================================
@@ -1054,7 +1055,7 @@ button, input, select {
 .md-prose li + li { margin-top: 0.32rem; }
 .md-prose strong { color: var(--ink-primary); }
 .md-prose hr { border: none; border-top: 1px solid var(--border-subtle); margin: 1.4rem 0; }
-.md-prose code { font-family: var(--font-mono); font-size: 0.82em; padding: 0.12rem 0.35rem; border-radius: 4px; background: var(--bg-subtle); }
+.md-prose code { font-family: var(--font-mono); font-size: 0.82em; padding: 0.12rem 0.35rem; border-radius: 4px; background: var(--bg-subtle); overflow-wrap: anywhere; word-break: break-word; }
 .md-prose blockquote { margin: 0.85rem 0; padding: 0.85rem 1rem; border-left: 4px solid var(--accent-secondary); background: var(--bg-elevated); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 .md-prose .md-table-wrap { overflow-x: auto; margin: 0.9rem 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
 .md-prose table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 520px; }

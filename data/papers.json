@@ -783,6 +783,76 @@
       "journal": "The Journals of Gerontology: Series A",
       "url": "https://pubmed.ncbi.nlm.nih.gov/25056502/",
       "takeaway": "雙相線性迴歸實證年齡相關合成代謝阻抗：年長成人單餐須攝取 0.40 g/kg 優質蛋白（0.60 g/kg 去脂體重, p<0.01）才能最大化肌纖維蛋白合成，較年輕成人（0.24 g/kg）高出約 67%。"
+    },
+    {
+      "id": 111, "category": "maintenance", "year": 2013,
+      "title": "Coombes et al. (2013) · Corticosteroid Injection vs. Physiotherapy in Lateral Epicondylalgia (JAMA RCT)",
+      "journal": "JAMA",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23385272/",
+      "takeaway": "165 名單側網球肘雙盲安慰劑對照 RCT：類固醇注射雖短期止痛，但 1 年完全恢復率顯著低於安慰劑（83% vs 96%, RR=0.86, p=0.01），1 年復發率更暴增至 4.5 倍（54% vs 12%, p<0.001）。"
+    },
+    {
+      "id": 112, "category": "science", "year": 2016,
+      "title": "Cook, Rio, Purdam & Docking (2016) · Revisiting the Continuum Model of Tendon Pathology",
+      "journal": "British Journal of Sports Medicine (BJSM)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5118437/",
+      "takeaway": "修訂肌腱病變連續體模型（反應期、修復失調期、退化期與退化合併急性反應）：闡明完全靜養無法重建膠原排列，復健應針對周邊健康纖維施予漸進負荷（Treat the Donut, Not the Hole）。"
+    },
+    {
+      "id": 113, "category": "maintenance", "year": 2022,
+      "title": "Couppé et al. (2022) · Heavy Slow Resistance (HSR) + Corticosteroid vs. Needling in Lateral Elbow Tendinopathy",
+      "journal": "American Journal of Sports Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35867777/",
+      "takeaway": "60 名慢性網球肘 3 臂雙盲 RCT：12 週居家重慢阻力（HSR，3–4 秒慢速往返）本身即顯著改善 DASH（Δ20）、疼痛與無痛握力；加打類固醇不僅無加成效果，52 週失能反而惡化 15 分。"
+    },
+    {
+      "id": 114, "category": "maintenance", "year": 2014,
+      "title": "Tyler et al. (2014) · Reverse Tyler Twist Eccentric Exercise for Refractory Golfer's Elbow (Medial Epicondylosis)",
+      "journal": "International Journal of Sports Physical Therapy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4060314/",
+      "takeaway": "針對 20 名先前治療失敗之慢性高爾夫球肘患者，於常規復健加入 FlexBar 反向離心屈腕（Reverse Tyler Twist，5 秒慢放 3×15）：平均 6.1 週使 DASH 由 34.7 降至 7.9（p<0.001）。"
+    },
+    {
+      "id": 115, "category": "maintenance", "year": 2021,
+      "title": "Karanasios et al. (2021) · Exercise Interventions in Lateral Elbow Tendinopathy (Meta-Analysis of 30 RCTs)",
+      "journal": "British Journal of Sports Medicine (BJSM)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33148599/",
+      "takeaway": "統合 30 篇 RCT（2,123 名患者）證實：主動漸進運動治療在疼痛、無痛握力（PFGS）與失能改善上優於被動療法，且除極短期止痛外，於所有追蹤時間點皆勝過局部類固醇注射。"
+    },
+    {
+      "id": 116, "category": "training", "year": 2007,
+      "title": "Bosquet, Montpetit, Arvisais & Mujika (2007) · Effects of Tapering on Performance (Meta-Analysis)",
+      "journal": "Medicine & Science in Sports & Exercise",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17762369/",
+      "takeaway": "統合 27 篇競技減量研究確立黃金公式：賽前 2 週（ES=0.59）採指數型削減訓練量 41–60%（ES=0.72），同時維持 100% 訓練強度（ES=0.33）與頻率（ES=0.35），能最大化釋放 2–3% 競技峰值。"
+    },
+    {
+      "id": 117, "category": "recovery", "year": 2024,
+      "title": "Krupková, Tufano & Baláš (2024) · Optimizing Active Recovery Strategies for Finger Flexor Fatigue",
+      "journal": "Frontiers in Sports and Active Living",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11669519/",
+      "takeaway": "攀岩指屈肌力竭交叉試驗（22 分鐘間歇）：採 60–65% HRmax 下肢步行主動恢復，第 3 趟總力衝量僅降 −18.4%，顯著優於輕鬆攀爬（−29.5%）與低強度懸吊（−27.2%, p≤0.013）。"
+    },
+    {
+      "id": 118, "category": "climbing", "year": 2016,
+      "title": "Baláš, Michailov, Giles, Kodejška, Panáčková & Fryer (2016) · Active Recovery of Finger Flexors & NIRS Re-Oxygenation",
+      "journal": "European Journal of Sport Science",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27491378/",
+      "takeaway": "近紅外光譜（NIRS）實測 60% MVC 間歇指力力竭測試：將手臂垂放於體側輕柔抖手相較於手留高點休息，可使間歇持續時間 +22%、總力時積分 +28%、指屈肌復氧速率加快 +32%。"
+    },
+    {
+      "id": 119, "category": "climbing", "year": 2023,
+      "title": "Mckellar, Coates, Cohen & Burr (2023) · Time Management Strategies in World Cup Bouldering Finals",
+      "journal": "Journal of Human Kinetics",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10170546/",
+      "takeaway": "分析 IFSC 世界盃決賽 56 條抱石路線（240 秒賽制）：平衡板累積攀爬時間顯著長於仰角力量題（92±36 s vs 65±26 s），兩者平均約 3.7–3.8 次嘗試，超過第 6 次嘗試後的完攀率幾乎歸零。"
+    },
+    {
+      "id": 120, "category": "recovery", "year": 2024,
+      "title": "Gáspari et al. (2024) · Recovery Markers in Elite Climbers After National Boulder Championship",
+      "journal": "Frontiers in Sports and Active Living",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10885134/",
+      "takeaway": "首度實測菁英抱石選手真實錦標賽後 60 小時恢復曲線：前臂腫脹於 12 小時消退、最大握力與疼痛於 24 小時復原，但疲憊感須 48 小時、主觀競技備戰度更須長達 60 小時才完全恢復。"
     }
   ]
 }
