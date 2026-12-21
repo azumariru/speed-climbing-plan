@@ -855,6 +855,7 @@
       .replace(/\$([^$]+)\$/g, (_, expr) => {
         const clean = expr
           .replace(/\\text\{([^}]+)\}/g, '$1')
+          .replace(/\\mathrm\{([^}]+)\}/g, '$1')
           .replace(/\\ge(q)?\b/g, '≥')
           .replace(/\\le(q)?\b/g, '≤')
           .replace(/\\pm\b/g, '±')
@@ -862,9 +863,17 @@
           .replace(/\\cdot\b/g, '·')
           .replace(/\\sim\b/g, '~')
           .replace(/\\approx\b/g, '≈')
+          .replace(/\\rightarrow|\\to\b/g, '→')
+          .replace(/\\mu\b/g, 'μ')
+          .replace(/\\alpha\b/g, 'α')
+          .replace(/\\beta\b/g, 'β')
+          .replace(/\\Delta\b/g, 'Δ')
           .replace(/\\tau\b/g, 'τ')
           .replace(/\\eta_p\^2/g, 'ηp²')
-          .replace(/\\%/g, '%');
+          .replace(/\\circ\b/g, '°')
+          .replace(/\\%/g, '%')
+          .replace(/_\{?(\d+)\}?/g, (_, d) => d.replace(/\d/g, ch => '₀₁₂₃₄₅₆₇₈₉'[Number(ch)]))
+          .replace(/\^\{?2\}?/g, '²');
         return `<span class="mono">${clean}</span>`;
       });
   }
@@ -1028,23 +1037,51 @@
   guideModal?.addEventListener('click', e => { if (e.target === guideModal) closeGuideReader(); });
 
   const guidesGrid = document.getElementById('guides-grid');
-  guidesGrid.innerHTML = gData.guides.map((g, idx) => `
-    <article class="card card-interactive stack-sm" data-guide-idx="${idx}" tabindex="0" role="button" style="display:flex;flex-direction:column;">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.4rem;">
-        <span class="tag tag-${g.tone}">${g.category}</span>
-        ${g.paperCount > 0 ? `<span class="mono card-meta">${g.paperCount} 篇文獻</span>` : '<span class="mono card-meta">實務評估指南</span>'}
-      </div>
-      <h3 class="card-title">${g.title}</h3>
-      <p class="card-body">${g.summary}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.2rem;">
-        ${g.highlights.map(h => `<span class="tag">${h}</span>`).join('')}
-      </div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.45rem;padding-top:0.65rem;border-top:1px solid var(--border-subtle);margin-top:auto;">
-        <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${g.path}</span>
-        <span style="font-size:0.82rem;font-weight:700;color:var(--accent-primary);white-space:nowrap;">閱讀全文 →</span>
-      </div>
-    </article>
-  `).join('');
+  const guideFilter = document.getElementById('guide-filter');
+  let activeGuideGroup = 'all';
+
+  function renderGuideFilters() {
+    if (!guideFilter || !Array.isArray(gData.groups)) return;
+    guideFilter.innerHTML = gData.groups.map(grp => {
+      const cnt = grp.id === 'all'
+        ? gData.guides.length
+        : gData.guides.filter(g => g.group === grp.id).length;
+      return `<button class="seg-btn ${activeGuideGroup === grp.id ? 'is-active' : ''}" data-ggrp="${grp.id}">${grp.label} (${cnt})</button>`;
+    }).join('');
+  }
+
+  function renderGuidesGrid() {
+    const list = gData.guides
+      .map((g, idx) => ({ g, idx }))
+      .filter(({ g }) => activeGuideGroup === 'all' || g.group === activeGuideGroup);
+    guidesGrid.innerHTML = list.map(({ g, idx }) => `
+      <article class="card card-interactive stack-sm" data-guide-idx="${idx}" tabindex="0" role="button" style="display:flex;flex-direction:column;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.4rem;">
+          <span class="tag tag-${g.tone}">${g.category}</span>
+          ${g.paperCount > 0 ? `<span class="mono card-meta">${g.paperCount} 篇文獻</span>` : '<span class="mono card-meta">實務評估指南</span>'}
+        </div>
+        <h3 class="card-title">${g.title}</h3>
+        <p class="card-body">${g.summary}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.2rem;">
+          ${g.highlights.map(h => `<span class="tag">${h}</span>`).join('')}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.45rem;padding-top:0.65rem;border-top:1px solid var(--border-subtle);margin-top:auto;">
+          <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${g.path}</span>
+          <span style="font-size:0.82rem;font-weight:700;color:var(--accent-primary);white-space:nowrap;">閱讀全文 →</span>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  guideFilter?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-ggrp]');
+    if (!btn) return;
+    activeGuideGroup = btn.dataset.ggrp;
+    renderGuideFilters();
+    renderGuidesGrid();
+  });
+  renderGuideFilters();
+  renderGuidesGrid();
 
   guidesGrid.addEventListener('click', e => {
     const card = e.target.closest('[data-guide-idx]');

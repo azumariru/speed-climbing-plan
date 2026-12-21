@@ -573,6 +573,76 @@
       "journal": "BMJ Open Sport & Exercise Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11848689/",
       "takeaway": "前瞻追蹤 95 名未滿 18 歲傷患（137 例）：指骨生長板應力傷（PPSI）單項即佔 45.3% 居冠（與成人分布顯著不同 p<0.001），74% 須停爬平均 60.4 天。"
+    },
+    {
+      "id": 81, "category": "maintenance", "year": 2016,
+      "title": "Schneeberger & Schweizer (2016) · Conservative Pulley Rupture Treatment with Pulley-Protection Splint (47 Cases)",
+      "journal": "Wilderness & Environmental Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27067301/",
+      "takeaway": "追蹤 47 例完全滑車斷裂配戴客製熱塑保護環（PPS）：A2 平均肌腱指骨距離（TB）由 4.4±1.0 mm 降至 2.3±0.6 mm、A4 由 2.9 降至 2.1 mm，88.4% 於平均 8.8 個月重返原攀爬等級。"
+    },
+    {
+      "id": 82, "category": "maintenance", "year": 2023,
+      "title": "Iruretagoiena, Schöffl et al. (2023) · Ultrasound Tendon-to-Bone Distances in Partial & Complete A2 Pulley Ruptures",
+      "journal": "Frontiers in Bioengineering and Biotechnology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10282126/",
+      "takeaway": "盲測模擬不同長度 A2 撕裂量化超音波中位 TB 距離：無傷 0.95 mm、5 mm 撕裂 2.11 mm、15 mm 高階部分撕裂 3.06 mm、全斷 3.66 mm；確立 >1.6 mm 疑部分撕裂與 >3.0 mm 疑高階或全斷界線。"
+    },
+    {
+      "id": 83, "category": "maintenance", "year": 2023,
+      "title": "Ehiogu, Schöffl & Jones (2023) · Rehabilitation of Annular Pulley Injuries of the Fingers in Climbers",
+      "journal": "Current Sports Medicine Reports",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37800745/",
+      "takeaway": "提出以肌力體能科學為核心的環狀滑車漸進載重復健框架，強調精準等長刺激膠原重塑、依序解鎖握法（最後才回引入全捏點）及客觀雙側力量對稱重返門檻。"
+    },
+    {
+      "id": 84, "category": "science", "year": 2009,
+      "title": "Schöffl et al. (2009) · Concentric vs. Eccentric Loading on the Finger Pulley System",
+      "journal": "Journal of Biomechanics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19646704/",
+      "takeaway": "39 根大體手指等速測試證實：離心拉開狀態（模擬腳滑／動態失控接點）有 59% 直接發生 A2 滑車斷裂，且斷裂負荷顯著低於向心組，揭示離心衝擊下的致傷機制。"
+    },
+    {
+      "id": 85, "category": "training", "year": 2021,
+      "title": "Stien et al. (2021) · Two vs. Four Weekly Campus Board Training Sessions in Advanced & Elite Climbers",
+      "journal": "Journal of Sports Science and Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8256519/",
+      "takeaway": "5 週等總量校園板 RCT（全程禁 Full Crimp 且零傷發生）：4 次／週短課顯著提升 RFD +23.1% 與 RFD100 +29.6%（ES=1.68），2 次／週長課顯著提升抱石表現（ES=2.01）。"
+    },
+    {
+      "id": 86, "category": "climbing", "year": 2012,
+      "title": "Amca et al. (2012) · Effect of Chalk on Finger-Hold Friction Coefficient on Natural Rock",
+      "journal": "Sports Biomechanics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23259237/",
+      "takeaway": "42 場真實戶外懸吊實測證實：碳酸鎂使指岩靜摩擦係數顯著提升（石灰岩 +18.7%、砂岩 +21.6%, p<0.001），且砂岩摩擦係數高於石灰岩 15.6–18.4%。"
+    },
+    {
+      "id": 87, "category": "science", "year": 2025,
+      "title": "Infante et al. (2025) · Role of Skin Hydration & Deformability in Fingertip Tactile Friction",
+      "journal": "Scientific Reports",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11929835/",
+      "takeaway": "非侵入式光學量測 60 名受試者指腹證實：皮膚生理參數可解釋 70–74% 粗糙硬面摩擦變異，其中角質層水合度權重（約 30%）為皮膚變形度（約 15%）的兩倍。"
+    },
+    {
+      "id": 88, "category": "climbing", "year": 2021,
+      "title": "McAuley et al. (2021) · Liquid Chalk as an Antiseptic Against Respiratory Viruses",
+      "journal": "mSphere",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8265647/",
+      "takeaway": "證實含 40–80% 酒精與碳酸鎂之液態鎂粉在接觸病毒前後皆能顯著降低 SARS-CoV-2 與 A 型流感病毒感染力，但對無套膜諾羅病毒無效，仍須搭配攀後肥皂洗手與脂質護手。"
+    },
+    {
+      "id": 89, "category": "maintenance", "year": 2021,
+      "title": "Nuutila & Eriksson (2021) · Moist Wound Healing with Commonly Available Dressings",
+      "journal": "Advances in Wound Care",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8568799/",
+      "takeaway": "系統綜述破除「破皮風乾結痂」迷思：受控濕潤癒合微環境可促進角質細胞遷移、將組織壞死深度降低近 40%，並較傳統乾燥敷料降低約 50% 感染率。"
+    },
+    {
+      "id": 90, "category": "nutrition", "year": 2024,
+      "title": "Karpęcka-Gałka & Frączek (2024) · Nutrition, Hydration & Supplementation for High-Altitude Mountaineers",
+      "journal": "Frontiers in Sports and Active Living",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11582915/",
+      "takeaway": "統整高海拔（>2,500 m）攀登代謝需求（40–70 kcal/kg/day、攀登日碳水 ≥6 g/kg/day、補水 400–800 mL/hr 含 0.5–1.0 g Na/L），並提出對抗高山厭食與低溫凍硬點心的實戰補給策略。"
     }
   ]
 }

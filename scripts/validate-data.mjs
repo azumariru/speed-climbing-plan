@@ -60,8 +60,13 @@ const forbiddenPersonalPatterns = [
   /你的個人/
 ];
 
+const guideMdFiles = (loaded['guides.json']?.guides || [])
+  .map(g => g.path ? path.join(rootDir, g.path) : null)
+  .filter(Boolean);
+
 const filesToScanForPrivacy = [
   ...requiredFiles.map(f => path.join(dataDir, f)),
+  ...guideMdFiles,
   path.join(rootDir, 'index.html'),
   path.join(rootDir, 'js', 'app.js')
 ];
@@ -75,7 +80,7 @@ for (const filePath of filesToScanForPrivacy) {
     }
   }
 }
-ok('Privacy guardrail passed (no personal athlete records detected)');
+ok(`Privacy guardrail passed across ${filesToScanForPrivacy.length} files (no personal athlete records detected)`);
 
 // 3. Schema checks for papers.json
 if (loaded['papers.json']) {
