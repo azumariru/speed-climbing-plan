@@ -1,0 +1,78 @@
+{
+  "sectionId": "science",
+  "eyebrow": "01 · SPORTS SCIENCE FUNDAMENTALS",
+  "title": "運動科學核心知識",
+  "lead": "攀岩不是「拉到力竭就會變強」。理解能量代謝、神經徵召、力－速－功率曲線（F-V-P）與肌腱適應時程，才能用最少受傷風險換取長期穩定的實力成長。",
+  "energySystems": {
+    "citation": "Frontiers in Physiology 2022 · Askari Hosseini 2023",
+    "breakdown": [
+      { "label": "ATP-PCr", "pct": 62.4, "colorVar": "--viz-1" },
+      { "label": "無氧糖解", "pct": 18.2, "colorVar": "--viz-4" },
+      { "label": "有氧氧化", "pct": 19.4, "colorVar": "--viz-2" }
+    ],
+    "cards": [
+      {
+        "tag": "0–6 秒 · 磷酸原系統 (ATP-PCr)",
+        "tone": "primary",
+        "body": "肌肉內即開即用的最高功率燃料，<strong>完全不產生乳酸</strong>。主導抱石極限單步（Crux）、速度衝刺與指力板最大懸吊。PCr 半衰期約 30 秒，<strong>回補至 95%+ 必須休足 3–5 分鐘</strong>。"
+      },
+      {
+        "tag": "6–90 秒 · 無氧糖解系統",
+        "tone": "warning",
+        "body": "快速分解肝醣供能，但伴隨大量氫離子（H⁺）與代謝副產物堆積，造成前臂「爆泵」酸化並抑制快縮肌收縮。長抱石連續難點、先鋒關鍵段與中長程衝刺皆落在此區。"
+      },
+      {
+        "tag": "持續與組間 · 有氧氧化系統",
+        "tone": "teal",
+        "body": "前臂局部毛細血管密度與粒線體氧化能力，直接決定你在先鋒「抖手點」與抱石／速度組間<strong>清除代謝物並再合成 PCr 的速度</strong>，是臨界力（Critical Force）的生理底盤。"
+      }
+    ],
+    "callout": "<strong>組間休息的心率陷阱（Fuss et al., 2020）：</strong>全力完攀或衝刺後，心率大約 <strong>59 秒</strong>就會明顯回落，讓人誤以為「不喘了可以再上」；但肌肉內磷酸肌酸與中樞神經尚未回血，急著上牆只會練出變形與失誤！高品質訓練組間請乖乖計時 <strong>3–5 分鐘</strong>。"
+  },
+  "coreTopics": [
+    {
+      "tag": "神經肌肉與力－速－功率 (F-V-P)",
+      "tone": "primary",
+      "title": "最大肌力 (F0)、發力率 (RFD) 與 PAPE",
+      "points": [
+        "<strong>尺寸原則與 RFD</strong>：攀岩抓住難點或瞬間起跳往往只有 <strong>0.2–0.4 秒</strong>，勝負不在「能不能慢慢拉起」，而在「前 200 毫秒能爆出多少力（發力率 RFD）」。訓練應結合大重量（推高 F0）與「意圖最快速度」發力。",
+        "<strong>黃金 60% 功率點（Muñoz 2024）</strong>：高水準攀登者的引體峰值功率約出現在 <strong>60% 1RM</strong>（一般水準多落在 70%+）。拉高最大力量上限後，自身體重會自動落回更輕快、易爆發的區間。",
+        "<strong>PAPE 活化後增益（Sas-Nowosielski 2022）</strong>：先做一組 <strong>5RM 負重引體</strong>、休 3–4 分鐘再做爆發拍高（Power Slap），拍高距離顯著提升 <strong>+7.4 cm（p&lt;0.001）</strong>、輸出功率暴增 <strong>+84 W</strong>。",
+        "<strong>彈性利用率 EUR（CMJ ÷ SJ）</strong>：1.10–1.20 為黃金平衡；&lt;1.10 偏缺肌腱彈性（多練增強式跳躍），&gt;1.20 偏缺純下肢肌力（先衝六角槓／深蹲最大力）。"
+      ]
+    },
+    {
+      "tag": "結締組織機械生物學",
+      "tone": "teal",
+      "title": "為什麼「肌肉變強了，手指卻受傷了」？",
+      "points": [
+        "<strong>適應時間差陷阱</strong>：神經驅動與肌力在 <strong>2–4 週</strong>就能明顯上升；但肌腱與 A2/A4 滑車血管少、代謝慢，需要 <strong>8–12 週以上</strong>才能顯著增厚並提高剛性。傷害常發生在「剛覺得變強就狂加小點難度」的第 4–6 週。",
+        "<strong>肌腱需要高張力慢速刺激</strong>：研究顯示高負荷（70–90% MVC）、慢速離心或等長負荷（如 10 秒 Max Hang / Heavy Slow Resistance）才能穿透「應力遮蔽」，刺激肌腱細胞合成第一型膠原蛋白。",
+        "<strong>膠原合成的黃金頻率</strong>：單次重負荷後，肌腱膠原合成在 24–36 小時達高峰，因此高強度指力板每週安排 <strong>2 次（間隔 ≥ 48 小時）</strong>效益最佳，天天硬掛反而分解大於合成。",
+        "<strong>24 小時晨僵監控</strong>：肌腱保養允許執行時微感緊繃（≤ 2–3/10），但<strong>隔天早上的指節或手肘僵硬絕不可惡化</strong>。"
+      ]
+    }
+  ],
+  "statsLiteracy": [
+    {
+      "code": "Mean ± SD",
+      "colorVar": "--accent-primary",
+      "desc": "如 <strong>68.7 ± 5.2</strong>。平均是 68.7，多數樣本落在 ±1 SD 區間。標準差（SD）越小，代表該項指標在頂尖選手間越「一致性高」。"
+    },
+    {
+      "code": "p 值 (p < 0.05)",
+      "colorVar": "--accent-secondary",
+      "desc": "「差異只是巧合的機率」。<strong>p = 0.003</strong> 代表僅有 0.3% 可能是隨機運氣，有 99.7% 把握兩組人確實存在顯著差異。"
+    },
+    {
+      "code": "相關 r & 解釋力 R²",
+      "colorVar": "--viz-3",
+      "desc": "<strong>|r| &gt; 0.7</strong> 為極強相關；<strong>R² = 81%</strong> 表示單靠該指標（如垂直跳高度）即可解釋選手間 81% 的表現落差。"
+    },
+    {
+      "code": "效應量 Cohen's d",
+      "colorVar": "--status-success",
+      "desc": "比 p 值更實用，衡量「實際效果大不大」：0.2 小、0.5 中、<strong>≥ 0.8 大效應</strong>（如 β-丙胺酸攀岩實驗達 d = 1.44–1.55）。"
+    }
+  ]
+}

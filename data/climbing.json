@@ -1,0 +1,149 @@
+{
+  "sectionId": "climbing",
+  "eyebrow": "06 · CLIMBING DISCIPLINES, BIOMECHANICS & TACTICS",
+  "title": "攀岩全領域專業知識",
+  "lead": "從抱石、先鋒難度、戶外野攀到速度攀登的生理光譜，深入抓握滑車力學、前臂臨界力（Critical Force）、省力動作原則與全岩友通用體能常模。",
+  "disciplines": [
+    {
+      "dim": "單趟作功時間",
+      "boulder": "<strong>10 – 45 秒</strong>（4–12 手高難解題）",
+      "lead": "<strong>2 – 6 分鐘</strong>（30–60+ 手連續攀登）",
+      "speed": "<strong>4.7 – 12 秒</strong>（固定 15m 標準路線）"
+    },
+    {
+      "dim": "主導能量系統",
+      "boulder": "ATP-PCr ＋ 短時無氧糖解",
+      "lead": "有氧氧化（恢復底盤）＋ 間歇無氧糖解",
+      "speed": "ATP-PCr 磷酸原絕對主導（&gt;5s 後糖解切入）"
+    },
+    {
+      "dim": "決定性體能因子",
+      "boulder": "最大指力（跨多岩點）、爆發協調動態、核心張力與開髖定位",
+      "lead": "前臂臨界力（CF）、有氧毛細血管密度、最大指力儲備",
+      "speed": "下肢 CMJ / RFD（R² 最高 81%）、上肢引體 F0、腳步協調零滑腳"
+    },
+    {
+      "dim": "核心技術與心理",
+      "boulder": "快速讀線（Route Reading）、創造性空間解題與落地緩衝",
+      "lead": "節奏配速、抓準抖手點回血、克服先鋒墜落恐懼",
+      "speed": "動作自動化、0.1s 聽音反應起跑、高壓抗失誤"
+    }
+  ],
+  "grips": [
+    {
+      "id": "open",
+      "name": "開放抓握 (Open-Hand / 3-Finger Drag)",
+      "pipAngle": "39° ± 27°",
+      "pulleyStress": 32,
+      "stressLabel": "低–中（最安全）",
+      "stressTone": "success",
+      "mechanics": "食指與中指微伸、指關節接近直線，主要靠指深屈肌（FDP）與皮膚摩擦力承重，肌腱與骨骼夾角極小，對 A2／A4 滑車剪力最低。",
+      "bestFor": "斜點（Sloper）、大口袋點、先鋒長耐力攀登、滑車受傷復健期（2024 動捕論文指出避開小指的三指開放可進一步降低滑車負擔）。",
+      "caution": "極小銳利邊緣（< 10mm）摩擦力受限；若完全沒練半開放，遇到必須扣的點會突然超載。"
+    },
+    {
+      "id": "half",
+      "name": "半開放抓握 (Half-Crimp)",
+      "pipAngle": "70° ± 14°",
+      "pulleyStress": 62,
+      "stressLabel": "中（最佳訓練平衡點）",
+      "stressTone": "warning",
+      "mechanics": "PIP 關節屈曲約 70–90°、遠端指間關節（DIP）微屈不反折、大拇指不壓食指。同時徵召指淺屈肌（FDS）與指深屈肌（FDP）。",
+      "bestFor": "20mm 指力板標準測試與主訓練首選！能將力量向「開放抓」與「全扣」雙向遷移（角度遷移約 ±15–20°），同時遠比全扣安全。",
+      "caution": "疲勞到最後 2 秒時要警覺 DIP 不可突然塌陷反折變成被動全扣。"
+    },
+    {
+      "id": "full",
+      "name": "封閉全扣 (Full / Closed Crimp)",
+      "pipAngle": "87° ± 12° (+ DIP 過伸)",
+      "pulleyStress": 96,
+      "stressLabel": "極高（滑車撕裂頭號兇手）",
+      "stressTone": "danger",
+      "mechanics": "PIP 銳角彎曲 ~90°、DIP 過度伸展反折、大拇指疊壓食指鎖死。力矩優勢最大，但 A2 滑車承受的肌腱弓弦張力暴增至最高點。",
+      "bestFor": "僅限「極少數戶外完攀或比賽極限小邊緣關鍵手」的技術儲備，絕不當作高量日常訓練主力。",
+      "caution": "嚴禁在手指未充分熱身、高度疲勞或進行校園板動態彈跳（Campusing）時使用全扣！"
+    },
+    {
+      "id": "pinch",
+      "name": "捏點與斜點 (Pinch & Sloper)",
+      "pipAngle": "依點寬與手腕中立變化",
+      "pulleyStress": 42,
+      "stressLabel": "低–中（考驗大拇指與腕力）",
+      "stressTone": "teal",
+      "mechanics": "捏點高度依賴大拇指內收肌群與對掌肌力；斜點（Sloper）則考驗腕屈肌等長控制、身體重心精準垂吊於抓點正下方與摩擦面積。",
+      "bestFor": "現代抱石大造型點與先鋒多變岩點。2022 論文（PMC10503502）證實「跨多元岩點力量」與 On-Sight 實戰表現高度相關。",
+      "caution": "寬捏點過度硬捏易引發手腕尺側或高爾夫球肘緊繃，建議每週安排 1 次專項捏塊（Pinch Block）漸進強化。"
+    }
+  ],
+  "tacticsCards": [
+    {
+      "tag": "動作效率與腳法科學",
+      "tone": "teal",
+      "title": "省力攀登的四大生物力學原則",
+      "points": [
+        "<strong>直臂懸吊省力（Straight-Arm Climbing）</strong>：手肘微屈鎖臂會讓肱二頭肌持續等長耗氧；非發力過渡時伸直手臂把重量掛在骨骼與肩胛上，能大幅延緩前臂爆泵。",
+        "<strong>重心投影與側身貼牆（Twist-Lock / Drop Knee）</strong>：側身轉髖讓骨盆緊貼岩牆，縮短重心到牆面的力臂，直接把負荷從手臂轉移給強壯的下肢。",
+        "<strong>靜音精準踩點（Quiet Feet）</strong>：眼盯腳點直到腳尖精準放穩才移開視線、不拖腳不二次調整；研究顯示連頂尖選手也有超過一半失誤（56.3%）源自腳步。",
+        "<strong>攀前視覺預覽與錄影覆盤（Route Previewing）</strong>：上牆前花 1–2 分鐘在地面進行動覺意象演練（想像手腳序、換腳點與重心方向），並搭配影片回放修正無意識的聳肩與外彈。"
+      ]
+    },
+    {
+      "tag": "前臂耐力金標準 · 2024 論文驗證",
+      "tone": "primary",
+      "title": "臨界力（Critical Force, CF）與戶外完攀配速",
+      "points": [
+        "<strong>什麼是臨界力 CF？（PMC11365833）</strong>：透過 4 分鐘 7:3 全力指力測試，最後 6 次趨於平穩的力量高原值，代表每位攀岩者專屬的<strong>前臂有氧穩定上限</strong>。",
+        "<strong>低於 CF（有氧穩態）</strong>：前臂微血管氧氣供應跟得上消耗，可以長時間攀爬並在好點抖手回血。",
+        "<strong>高於 CF（W' 無氧儲備倒數）</strong>：超過 CF 就開始燃燒有限無氧儲備直至爆泵墜落；所以難點（Crux）要果斷快爬、休息點要徹底放低手抖手。",
+        "<strong>提升耐力的兩條路</strong>：① 透過 20mm Max Hang 拉高最大指力讓抓點跌到 CF 以下，② 透過 ARC 與 7:3 間歇把 CF 本身往上推！"
+      ]
+    }
+  ],
+  "gradeNorms": [
+    {
+      "level": "入門 / 初階 (V1–V3 · 5.9–5.10d)",
+      "finger20": "0.85 – 1.05× BW",
+      "pullup": "自重 1–5 下",
+      "lower": "1.0 – 1.2× BW",
+      "priority": "技術腳法、動作多樣性、基礎肌腱適應（前 6–12 個月無須重負重指力板）"
+    },
+    {
+      "level": "中階岩友 (V4–V6 · 5.11a–5.12a)",
+      "finger20": "1.05 – 1.25× BW",
+      "pullup": "+10% – +25% BW",
+      "lower": "1.2 – 1.4× BW",
+      "priority": "建立 20mm 半開放指力、系統化開髖與拮抗防護、區分抱石與先鋒能量系統"
+    },
+    {
+      "level": "進階高手 (V7–V9 · 5.12b–5.13b)",
+      "finger20": "1.25 – 1.45× BW",
+      "pullup": "+30% – +50% BW",
+      "lower": "1.4 – 1.55× BW",
+      "priority": "板塊週期化、RFD 快速發力與臨界力 (CF) 精細調控、多岩點力量平衡"
+    },
+    {
+      "level": "競技菁英 (V10+ · 5.13c+ / 國際賽)",
+      "finger20": "1.45 – 1.75×+ BW",
+      "pullup": "+50% – +75% BW",
+      "lower": "1.55 – 1.75× BW",
+      "priority": "高度專項化（F-V-P 補強、PAPE 複合轉換、sRPE×CMJ 減量與心理抗壓）"
+    }
+  ],
+  "speedHighlights": [
+    {
+      "tag": "起跑段 · Tomoa Skip",
+      "stat": "平均快 ~14.5%",
+      "desc": "正面朝牆以 Step-up Dyno 跳過 H2/H4 直抓 H5。952 人統計模型（Chou & Kaplan 2025）證實顯著縮短時間且不增加墜落率，核心門檻為踝背屈 ≥ 10 cm 與單腳靜止爆發力。"
+    },
+    {
+      "tag": "中段 · One-Arm Dyno",
+      "stat": "對角線維持動量",
+      "desc": "左手單手抓 H8 配合右腳踩 H6 直接爆發起跳，取消過渡停頓。接點時需主動下壓肩胛保護肩囊，並靠抗旋轉核心穩定骨盆扭力。"
+    },
+    {
+      "tag": "頂段 · Chinese Top",
+      "stat": "消滅橫向位移",
+      "desc": "全程沿最左側手點直線推上拍板，跳過最右側最後一顆大手點。對微酸狀態下的腳步精準度與最後爆發推力要求極高。"
+    }
+  ]
+}

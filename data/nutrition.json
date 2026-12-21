@@ -1,0 +1,121 @@
+{
+  "sectionId": "nutrition",
+  "eyebrow": "04 · SPORTS NUTRITION & EVIDENCE-BASED SUPPLEMENTS",
+  "title": "攀岩營養與補充品實證指南",
+  "lead": "攀岩界充斥「越輕爬越強」與盲目吃補劑的迷思。根據 2024 攀岩營養研究與 ISSN 官方立場聲明，先吃足能量與巨量營養，再精準投資 Tier A／B 實證補劑。",
+  "redsWarning": "<strong>攀岩者頭號隱形殺手 — 低能量可用性（LEA）與 RED-S（PMC11397518, 2024 · IOC CAT2, 2025）：</strong>實測研究發現 <strong>55.6%</strong> 攀岩者處於能量次佳狀態、<strong>35.6%</strong> 已落入低能量可用性（&lt; 30 kcal/kg 去脂體重/天），更有 <strong>57.8% 碳水不足、31.1% 蛋白不足</strong>！長期節食壓體重會同時重創男女荷爾蒙（睪固酮／T3 下降）、骨密度（應力性骨折風險暴增）、免疫與肌腱滑車修復力。<strong>科學策略是高蛋白飲食與「增肌減脂體態重組」，絕不挨餓。</strong>",
+  "calcPresets": {
+    "recomp": {
+      "label": "體態重組（增肌減脂打底期）",
+      "pMin": 1.8, "pMax": 2.2, "cMin": 3.5, "cMax": 5.0,
+      "note": "體態重組：維持高蛋白防瘦體重流失，碳水集中於訓練前後 2 小時，絕不跌破能量可用性 30 kcal/kg FFM 紅線。"
+    },
+    "boulder_speed": {
+      "label": "抱石極限 ／ 速度高強度爆發日",
+      "pMin": 1.8, "pMax": 2.1, "cMin": 4.5, "cMax": 6.0,
+      "note": "高神經爆發日：確保肝醣與磷酸肌酸滿載，支援高 CNS 單步衝刺、指力板與重訓輸出。"
+    },
+    "endurance": {
+      "label": "先鋒難度 ／ 戶外全日長程耐力日",
+      "pMin": 1.6, "pMax": 1.9, "cMin": 5.0, "cMax": 7.0,
+      "note": "高量耐力日：提高碳水比例補充前臂與全身肝醣，並隨身攜帶快吸碳水與電解質；搭配每日 β-丙胺酸抗酸化效果佳。"
+    },
+    "rest": {
+      "label": "完全休息 ／ 減量恢復日",
+      "pMin": 1.6, "pMax": 2.0, "cMin": 3.0, "cMax": 4.0,
+      "note": "休息與減量日：蛋白質維持不降以支撐肌腱與肌肉修復，碳水略微下修即可。"
+    }
+  },
+  "supplements": [
+    {
+      "name": "一水肌酸 (Creatine Monohydrate)",
+      "tier": "A",
+      "tierLabel": "Tier A · 黃金實證",
+      "mechanism": "提高肌肉內磷酸肌酸（PCr）儲量 15–30%，直接加速 0–10 秒高強度爆發力輸出與組間 ATP 再合成，並顯著輔助重訓肌力與去脂體重成長。",
+      "dose": "每日 3–5 g（約 0.05–0.07 g/kg），無需填充期，天天固定補充即可（運動後配碳水／蛋白吸收更佳）。",
+      "climbingFit": "抱石極限單步、速度攀登、指力板與重訓週期首選！初期肌細胞保水增重約 0.5–1.0 kg 屬正常現象，但力量體重比淨效益普遍為正。",
+      "ref": "Kreider et al. (2017) ISSN Position Stand"
+    },
+    {
+      "name": "咖啡因 (Caffeine)",
+      "tier": "A",
+      "tierLabel": "Tier A · 黃金實證",
+      "mechanism": "拮抗中樞神經腺苷受體（Adenosine Receptors），降低自覺費力感（RPE）、提高神經徵召與反應速度、延緩前臂疲勞。",
+      "dose": "訓練或賽前 45–60 分鐘攝取 3–6 mg/kg（初試建議先從 2–3 mg/kg 測個人耐受度）。",
+      "climbingFit": "完攀專案日、比賽日與高神經負荷課表極有效。切記「睡前 8–10 小時禁攝」，避免犧牲當晚深層恢復睡眠。",
+      "ref": "Guest et al. (2021) ISSN Position Stand"
+    },
+    {
+      "name": "β-丙胺酸 (Beta-Alanine)",
+      "tier": "A",
+      "tierLabel": "Tier A · 黃金實證",
+      "mechanism": "提升肌肉內肌肽（Carnosine）濃度 40–80%，作為細胞內最強氫離子（H⁺）緩衝劑，延緩 1–4 分鐘高強度攀登的前臂酸化「爆泵」。",
+      "dose": "每日 3.2–6.4 g（分 2–4 次隨餐吃可減少皮膚微刺感），需連續補充 4–8 週累積體內存量。",
+      "climbingFit": "Sas-Nowosielski (2021) 攀岩雙盲實證：4 g/天 × 4 週讓持續 1 分鐘橫渡力竭時間 +32 秒（+9.5 手）、校園板反覆拍高次數顯著大增（d=1.55），主攻先鋒難度與長抱石耐力。",
+      "ref": "Trexler et al. (2015) ISSN; Sas-Nowosielski et al. (2021)"
+    },
+    {
+      "name": "乳清蛋白 / 完整高品質蛋白質",
+      "tier": "A",
+      "tierLabel": "Tier A · 基礎必需",
+      "mechanism": "提供足量必需胺基酸與白胺酸（Leucine ≥ 2.5–3 g/餐）觸發 mTORC1 肌肉蛋白質合成（MPS）與肌纖維修復。",
+      "dose": "每日總量 1.6–2.2 g/kg，均分 3–4 餐（每餐約 25–35 g）；乳清或大豆分離蛋白是方便的達標工具。",
+      "climbingFit": "2024 攀岩營養研究顯示 31.1% 攀岩者蛋白質攝取低於建議值；吃足蛋白可加速肌力適應並預防低能量可用性流失瘦體重。",
+      "ref": "Michael et al. (2019); PMC11397518 (2024)"
+    },
+    {
+      "name": "膠原蛋白肽 + 維生素 C (Collagen + Vit C)",
+      "tier": "B",
+      "tierLabel": "Tier B · 肌腱專項潛力",
+      "mechanism": "提供高比例甘胺酸（Glycine）與脯胺酸（Proline）作為肌腱／韌帶細胞外基質原料；維生素 C 為膠原交聯不可或缺的輔酶。",
+      "dose": "指力訓練、復健負荷或高強度攀爬「前 45–60 分鐘」攝取 15 g 水解膠原蛋白／明膠 ＋ 50 mg 維生素 C。",
+      "climbingFit": "Shaw et al. (2017) 證實 15 g 搭配間歇機械負荷可讓血液膠原合成指標（PINP）倍增！特別適合 A2/A4 滑車保養、肘肌腱復健與指力週期。（不計入每日完整蛋白目標）。",
+      "ref": "Shaw et al. (2017) Am J Clin Nutr"
+    },
+    {
+      "name": "維生素 D3 & 鐵質 (Vitamin D3 / Iron)",
+      "tier": "B",
+      "tierLabel": "Tier B · 缺乏矯正型",
+      "mechanism": "維生素 D 調控骨密度、免疫與快縮肌表現；鐵質（儲鐵蛋白 Ferritin）負責血紅素攜氧與前臂氧化恢復。",
+      "dose": "建議先抽血確認：血清 25(OH)D 偏低者每日補 1000–2000 IU；鐵質務必驗 Ferritin 確認缺乏再依醫囑補充，切勿盲補過量。",
+      "climbingFit": "長年待在室內岩館的攀岩者極易缺維生素 D；女性與控制體重者為缺鐵高風險群（Gibson-Smith et al., 2020）。",
+      "ref": "Gibson-Smith et al. (2020) PMC7419595"
+    },
+    {
+      "name": "Omega-3 魚油 (EPA / DHA)",
+      "tier": "B",
+      "tierLabel": "Tier B · 恢復輔助",
+      "mechanism": "調節細胞膜流動性、緩和過度慢性發炎、輔助神經肌肉恢復並減輕高量離心訓練後的延遲性痠痛（DOMS）。",
+      "dose": "每日 EPA + DHA 合計 2–3 g（隨含油脂餐食服用吸收最佳）。",
+      "climbingFit": "高訓練量時期、關節肌腱累積緊繃或平日飲食少吃深海魚時具實用價值。",
+      "ref": "ISSN Exercise & Sports Nutrition Review Update"
+    },
+    {
+      "name": "酸櫻桃濃縮汁 (Tart Cherry)",
+      "tier": "B",
+      "tierLabel": "Tier B · 密集賽期／遠征專項",
+      "mechanism": "富含高濃度花青素與多酚，可降低氧化壓力與肌肉損傷指標，加速連日出賽或戶外岩旅的肌力回復。",
+      "dose": "大賽或連日戶外行程前 4–5 天至結束後 2 天，每日 2 次（約 600–1200 mg 多酚）。",
+      "climbingFit": "建議保留給「連日完攀行程或錦標賽」；平時肌力訓練期不需長期服用，避免鈍化訓練適應訊號。",
+      "ref": "ISSN Sports Nutrition Review (2018)"
+    },
+    {
+      "name": "BCAA 支鏈胺基酸（迷思破解）",
+      "tier": "C",
+      "tierLabel": "Tier C · 無額外必要",
+      "mechanism": "僅含 3 種必需胺基酸，缺少其餘 6 種合成肌肉所需的必需胺基酸，單獨攝取無法完整驅動肌肉蛋白質合成。",
+      "dose": "只要每日總蛋白質達 1.6–2.2 g/kg，無需額外花錢購買。",
+      "climbingFit": "把預算轉移到完整蛋白質、肌酸或膠原蛋白＋維生素 C，實證效益高出數倍。",
+      "ref": "ISSN Protein & Exercise Position Stand"
+    },
+    {
+      "name": "高劑量抗氧化劑（練後立即吃 Vit C/E）",
+      "tier": "C",
+      "tierLabel": "Tier C · 注意時機陷阱",
+      "mechanism": "運動產生的活性氧（ROS）是觸發粒線體增生與肌力適應的關鍵訊號；練後立刻攝取超大劑量（如 1000 mg Vit C + 400 IU Vit E）可能鈍化部分訓練適應。",
+      "dose": "日常由天然蔬果攝取即可；肌腱保養配膠原蛋白的維生素 C 僅需 50 mg 小劑量，不會干擾適應。",
+      "climbingFit": "區分「50 mg 輔酶小劑量」與「1000 mg 巨劑量抗氧化藥丸」的生理差異！",
+      "ref": "Sports Med / J Physiol Adaptation Studies"
+    }
+  ]
+}

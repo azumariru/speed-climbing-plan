@@ -1,0 +1,214 @@
+{
+  "sectionId": "papers",
+  "eyebrow": "07 · PEER-REVIEWED EVIDENCE DATABASE",
+  "title": "同儕審查論文與官方共識資料庫",
+  "lead": "本站所有運動科學數據、課表邏輯、傷痛防護、營養補劑與恢復建議皆可溯源至以下同儕審查文獻，點擊即可直達 PMC / PubMed / BJSM / MDPI / arXiv 原文。",
+  "categories": [
+    { "id": "all", "label": "全部" },
+    { "id": "training", "label": "訓練與指力" },
+    { "id": "science", "label": "運動科學" },
+    { "id": "climbing", "label": "抓握與專項" },
+    { "id": "maintenance", "label": "保養與防護" },
+    { "id": "nutrition", "label": "營養與補劑" },
+    { "id": "recovery", "label": "恢復與睡眠" },
+    { "id": "speed", "label": "速度攀登" }
+  ],
+  "papers": [
+    {
+      "id": 1, "category": "training", "year": 2025,
+      "title": "Reliability of Finger Strength Assessment Methods in Climbing: A Systematic Review (2025)",
+      "journal": "PMC / PRISMA Systematic Review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12521219/",
+      "takeaway": "系統回顧 15 篇指力測試研究：固定深度 20–23 mm 邊緣最大等長指力測試（MIFS）再測信度極高（中位 ICC 0.85–0.99），應作為標準監控工具。"
+    },
+    {
+      "id": 2, "category": "training", "year": 2022,
+      "title": "The Effects of 10 Weeks Hangboard Training on Climbing-Specific Strength (2022)",
+      "journal": "Frontiers in Sports and Active Living",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092147/",
+      "takeaway": "10 週結構化指力板訓練搭配常規攀岩，使 23mm 峰值指力 +17%、平均力 +18%、發力率 RFD +28%、懸吊耐力 +12%（ES 0.73–1.12），純爬岩組則無顯著進步。"
+    },
+    {
+      "id": 3, "category": "training", "year": 2021,
+      "title": "Hangboard Training in Advanced Climbers: A Randomized Controlled Trial (2021)",
+      "journal": "BMC Sports Science, Medicine and Rehabilitation",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8241953/",
+      "takeaway": "隨機對照試驗證實：每週漸進加重（+1.25 kg）的 8 週指力板懸吊組，整體握力與捏點力量進步顯著優於單純常規攀爬對照組（p=0.032）。"
+    },
+    {
+      "id": 4, "category": "training", "year": 2024,
+      "title": "Effects of Different Loading Programs on Finger Strength in Rock Climbers (2024)",
+      "journal": "Sports Medicine - Open / PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576708/",
+      "takeaway": "分析超過 500 名攀岩者指力訓練數據：20mm 半開放 Max Hangs（高強度短秒）與亞最大高頻訓練（Abrahangs）皆可顯著提升指力體重比。"
+    },
+    {
+      "id": 5, "category": "science", "year": 2024,
+      "title": "Measuring Critical Force in Sport Climbers: Validation of the 4-Minute All-Out Test (2024)",
+      "journal": "European Journal of Applied Physiology / PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365833/",
+      "takeaway": "驗證 4 分鐘 7:3 全力前臂臨界力（Critical Force, CF）測試，可單次精準畫出每位攀岩者的前臂有氧穩態上限與酸化閾值。"
+    },
+    {
+      "id": 6, "category": "science", "year": 2022,
+      "title": "Optimization of an Intermittent Finger Endurance Test for Climbers (2022)",
+      "journal": "Int J Environ Res Public Health / PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9168274/",
+      "takeaway": "60% MVC 採 7 秒拉／2 秒休間歇指力測試結合最大指力，可解釋男性 46.3% 與女性 31.5% 的先鋒攀登能力差異。"
+    },
+    {
+      "id": 7, "category": "science", "year": 2022,
+      "title": "Climbing-Specific Exercise Tests: Energy System Contributions (2022)",
+      "journal": "Frontiers in Physiology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819085/",
+      "takeaway": "定量測量全力攀登三大能量系統佔比：無氧非乳酸 ATP-PCr（62.4%）、無氧糖解（18.2%）與有氧氧化（19.4%）。"
+    },
+    {
+      "id": 8, "category": "science", "year": 2022,
+      "title": "Sas-Nowosielski & Kandzia (2022) · Acute Effects of PAPE of 5RM Weighted Pull-Ups",
+      "journal": "Journal of Human Kinetics",
+      "url": "https://jhk.termedia.pl/pdf-158770-85024",
+      "takeaway": "先做一組 5RM 負重引體休息 3–4 分鐘作為 PAPE 喚醒，可讓攀岩爆發拍高距離顯著 +7.4 cm（p<0.001）、輸出功率暴增 +84 W。"
+    },
+    {
+      "id": 9, "category": "science", "year": 2020,
+      "title": "Levernier, Samozino & Laffaye (2020) · Force-Velocity-Power Profile in High-Elite Climbers",
+      "journal": "Int J Sports Physiol Perform (IJSPP)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32570210/",
+      "takeaway": "系統比較抱石、先鋒與速度三項頂尖攀岩者上肢引體 F-V-P 力速曲線，協助判斷選手屬於「缺最大肌力 F0」還是「缺高速爆發 V0」。"
+    },
+    {
+      "id": 10, "category": "training", "year": 2022,
+      "title": "Stien, Saeterbakken & Andersen (2022) · Tests for Measuring Endurance, Strength, and Power in Climbing",
+      "journal": "Frontiers in Sports and Active Living",
+      "url": "https://www.frontiersin.org/journals/sports-and-active-living/articles/10.3389/fspor.2022.847447/pdf",
+      "takeaway": "全面評比攀岩專項指力懸吊、動態拉引、校園板與耐力檢測之信效度與實務適用情境。"
+    },
+    {
+      "id": 11, "category": "climbing", "year": 2024,
+      "title": "Motion Analysis of the Wrist and Finger Joints in Sport Climbing (2024)",
+      "journal": "Sensors / PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048272/",
+      "takeaway": "光學動捕量化三種抓握 PIP 屈曲角度：全扣 87°±12°、半開放 70°±14°、開放抓 39°±27°；復健期開放抓避開小指可降滑車負荷。"
+    },
+    {
+      "id": 12, "category": "climbing", "year": 2022,
+      "title": "Reliability and Validity of Functional Grip Strength Across Multiple Hold Types (2022)",
+      "journal": "Frontiers in Sports and Active Living",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10503502/",
+      "takeaway": "跨邊緣與斜點（Sloper）等多元岩點測試（ICC ≥ 0.88），證明全方位抓點力量變異能力與 On-Sight 成績高度相關。"
+    },
+    {
+      "id": 13, "category": "maintenance", "year": 2023,
+      "title": "Schöffl et al. (2003) & Systematic Review (2023) · Flexor Tendon Pulley Injuries in Climbers",
+      "journal": "Wilderness & Environmental Medicine / Arch Plast Surg",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10495204/",
+      "takeaway": "攀岩滑車傷害佔所有攀岩傷害約 20%；建立 1–4 級分級準則：Grade 1–3 採保守復健與保護性貼紮，Grade 4 多重撕裂需手術重建。"
+    },
+    {
+      "id": 14, "category": "maintenance", "year": 2019,
+      "title": "Wiewelhove et al. (2019) · A Meta-Analysis of the Effects of Foam Rolling on Performance & Recovery",
+      "journal": "Frontiers in Physiology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6465761/",
+      "takeaway": "統合分析證實滾筒放鬆可短期提升關節活動度（ROM）且不損力量與跳躍，練後使用亦能減輕主觀 DOMS 延遲性肌肉痠痛。"
+    },
+    {
+      "id": 15, "category": "maintenance", "year": 2023,
+      "title": "Ferreira et al. (2023) · The Effects of Massage Guns on Performance and Recovery",
+      "journal": "Journal of Functional Morphology and Kinesiology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10532323/",
+      "takeaway": "系統性回顧指出筋膜槍適合訓練後降低僵硬與改善短期活動度，但「不建議」緊接在爆發力、敏捷與最大力量活動前過度使用。"
+    },
+    {
+      "id": 16, "category": "nutrition", "year": 2017,
+      "title": "Kreider et al. (2017) · ISSN Position Stand: Safety and Efficacy of Creatine Supplementation",
+      "journal": "Journal of the International Society of Sports Nutrition",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/",
+      "takeaway": "國際運動營養學會立場聲明：每日 3–5 g 一水肌酸為最具安全性與實證效力的高強度爆發力與肌力增補劑。"
+    },
+    {
+      "id": 17, "category": "nutrition", "year": 2021,
+      "title": "Guest et al. (2021) · ISSN Position Stand: Caffeine and Exercise Performance",
+      "journal": "Journal of the International Society of Sports Nutrition",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/",
+      "takeaway": "3–6 mg/kg 咖啡因（賽前 45–60 分鐘）穩定提升肌耐力、爆發輸出、反應速度與專注度，但應控管晚間攝取以保護睡眠。"
+    },
+    {
+      "id": 18, "category": "nutrition", "year": 2021,
+      "title": "Sas-Nowosielski et al. (2021) · Beta-Alanine Supplementation and Sport Climbing Performance",
+      "journal": "Int J Environ Res Public Health (MDPI)",
+      "url": "https://www.mdpi.com/1660-4601/18/10/5370",
+      "takeaway": "攀岩選手雙盲實驗：每日 4 g β-丙胺酸連續 4 週，讓持續 1 分鐘橫渡力竭時間 +32 秒（+9.5 手，d=1.44）、校園板總拍高大增（d=1.55）。"
+    },
+    {
+      "id": 19, "category": "nutrition", "year": 2017,
+      "title": "Shaw et al. (2017) · Vitamin C–Enriched Gelatin Supplementation Augments Collagen Synthesis",
+      "journal": "American Journal of Clinical Nutrition",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5183725/",
+      "takeaway": "間歇機械負荷前 1 小時攝取 15 g 含維生素 C（~50 mg）明膠／膠原蛋白，顯著倍增血液膠原合成指標 PINP（遠勝 5 g）。"
+    },
+    {
+      "id": 20, "category": "nutrition", "year": 2024,
+      "title": "Nutritional Assessment, Body Composition, and Low Energy Availability in Climbers (2024)",
+      "journal": "Nutrients / PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11397518/",
+      "takeaway": "實測攀岩者平均能量可用性僅 33.01 kcal/kg FFM/d：55.6% 處於次佳狀態、35.6% 達低能量可用性（LEA），57.8% 碳水不足、31.1% 蛋白不足。"
+    },
+    {
+      "id": 21, "category": "nutrition", "year": 2025,
+      "title": "Application of the IOC Relative Energy Deficiency in Sport (REDs) CAT2 Tool (2025)",
+      "journal": "British Journal of Sports Medicine (BJSM)",
+      "url": "https://bjsm.bmj.com/content/59/1/24",
+      "takeaway": "國際奧會 REDs 最新臨床工具驗證：能量不足同時影響男女運動員荷爾蒙與骨密度，並直接預測未來應力性骨傷害風險。"
+    },
+    {
+      "id": 22, "category": "recovery", "year": 2021,
+      "title": "Walsh et al. (2021) · Sleep and the Athlete: Narrative Review & Expert Consensus",
+      "journal": "British Journal of Sports Medicine (BJSM)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33144349/",
+      "takeaway": "BJSM 睡眠專家共識：習慣性睡眠 <7 小時顯著增加感染風險；建議個人化睡眠管理、善用 20–30 分午睡與賽前「存睡眠 (Sleep Banking)」。"
+    },
+    {
+      "id": 23, "category": "recovery", "year": 2024,
+      "title": "Roberts et al. (2015) & Piñero et al. (2024) · Cold Water Immersion Attenuates Muscle Hypertrophy",
+      "journal": "Journal of Physiology / European Journal of Sport Science",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11235606/",
+      "takeaway": "重訓後規律使用冰水浴（CWI）會抑制急性合成訊號（mTOR／衛星細胞）並減弱長期肌肥大成長；冰浴應保留給多輪賽期急需回血時使用。"
+    },
+    {
+      "id": 24, "category": "speed", "year": 2025,
+      "title": "Draga et al. (2025) · Morphology of Male World Cup and Elite Speed Climbers",
+      "journal": "Frontiers in Sports and Active Living",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611891/",
+      "takeaway": "世界盃與國家級速度攀登選手體型對比：中胚層結實度 6.08 vs 4.63 (p=0.003)、去脂體重 68.7 vs 64.0 kg，證明爆發型攀登重視高肌肉量而非一味減重。"
+    },
+    {
+      "id": 25, "category": "speed", "year": 2024,
+      "title": "Muñoz de la Cruz et al. (2024) · Road to Paris 2024: Force-Velocity Profile in Speed Climbers",
+      "journal": "Biology of Sport",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10955744/",
+      "takeaway": "負重引體 1RM (r=-0.74) 與 F0 (r=-0.70) 顯著區分層級；國際級峰值功率出現在 59.7% 1RM；下肢深蹲達 1.40–1.60× BW。"
+    },
+    {
+      "id": 26, "category": "speed", "year": 2023,
+      "title": "Askari Hosseini & Wolf (2023) · Performance Indicators in Speed Climbing",
+      "journal": "Frontiers in Sports and Active Living",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10766694/",
+      "takeaway": "解析 5 秒 ATP-PCr 斷層、腳步失誤佔比高達 56.3%，並引用心率與 PCr 回補差距證實高強度組間必須休足 3–5 分鐘。"
+    },
+    {
+      "id": 27, "category": "speed", "year": 2025,
+      "title": "Pandurevic et al. (2025) · Performance Insights in Speed Climbing (900 IFSC Runs)",
+      "journal": "Bioengineering",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12467755/",
+      "takeaway": "AI 視覺分析近 900 趟世界盃賽事：越近頂端單點停留時間從 0.39s 拉長至 0.45s，下肢諧波協調與再加速能力決定勝負。"
+    },
+    {
+      "id": 28, "category": "training", "year": 2026,
+      "title": "Optimizing Pre-Competition Taper Strategies in Climbing (2026)",
+      "journal": "Applied Sciences (MDPI)",
+      "url": "https://www.mdpi.com/2076-3417/16/15/7692",
+      "takeaway": "建立 sRPE 主觀負荷 × 熱身後 CMJ 跳高的雙指標疲勞監控與賽前 10–14 天指數型減量（Taper）模型，適用各類競技攀岩備賽。"
+    }
+  ]
+}

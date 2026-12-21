@@ -1,0 +1,58 @@
+{
+  "siteTitle": "攀岩運動科學與體能管理知識庫 · ClimbScience Lab",
+  "shortTitle": "ClimbScience Lab",
+  "subtitle": "攀岩運動科學 · 體能管理 · 全岩友實證指南",
+  "version": "2.0.0",
+  "lastUpdated": "2026-12-21",
+  "audience": "抱石、先鋒難度、戶外野攀與速度攀登全領域岩友",
+  "pillars": [
+    {
+      "id": "science",
+      "eyebrow": "01 · SPORTS SCIENCE",
+      "title": "運動科學核心原理",
+      "desc": "能量代謝三系統、F-V-P 力速功率曲線、PAPE 活化後增益、肌腱與滑車機械生物學，以及看懂論文統計指標。",
+      "metrics": "能量系統 · F-V-P · 肌腱力學",
+      "action": "進入運動科學"
+    },
+    {
+      "id": "training",
+      "eyebrow": "02 · PROGRAMMING",
+      "title": "體能訓練與課表安排",
+      "desc": "週期化規劃、高低 CNS 交替、五大攀岩目標週課表、通用 8 週強指肌力範例、科學紀錄覆盤法與疲勞監控。",
+      "metrics": "5 大課表 · 8 週範本 · 自測紀錄",
+      "action": "規劃訓練課表"
+    },
+    {
+      "id": "maintenance",
+      "eyebrow": "03 · MAINTENANCE & PREHAB",
+      "title": "身體保養、放鬆與防護",
+      "desc": "RAMP 動態熱身、滾筒與筋膜槍論文實證、互動五大部位防護圖譜（滑車／肘／肩／腰薦／髖踝）與多模式計時器。",
+      "metrics": "5 大部位圖譜 · 安全替換 · 計時器",
+      "action": "查看保養防護"
+    },
+    {
+      "id": "nutrition",
+      "eyebrow": "04 · NUTRITION & SUPPLEMENTS",
+      "title": "運動營養與補劑實證",
+      "desc": "攀岩巨量營養與 RED-S 防護、AIS/ISSN 分級補劑矩陣（肌酸／咖啡因／β-丙胺酸／膠原蛋白+維C），附體重劑量試算。",
+      "metrics": "Tier A/B/C · 劑量試算 · 迷思破解",
+      "action": "開啟營養指南"
+    },
+    {
+      "id": "recovery",
+      "eyebrow": "05 · RECOVERY SCIENCE",
+      "title": "身體恢復與睡眠科學",
+      "desc": "恢復效益金字塔、BJSM 睡眠共識、冰浴抑制 mTOR vs 桑拿決策矩陣、HRV 趨勢判讀與副交感呼吸節拍器。",
+      "metrics": "睡眠共識 · 冷熱療決策 · 呼吸器",
+      "action": "探索恢復科學"
+    },
+    {
+      "id": "climbing",
+      "eyebrow": "06 · CLIMBING DISCIPLINES",
+      "title": "攀岩技術、抓握與專項知識",
+      "desc": "抱石／先鋒／戶外／速度生理光譜、抓握 PIP 角度與滑車受力、臨界力 (CF)、動作與讀線策略、通用各級體能常模。",
+      "metrics": "抱石 · 先鋒 · 戶外 · 速度",
+      "action": "深入攀岩專項"
+    }
+  ]
+}

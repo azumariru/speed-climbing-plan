@@ -1,31 +1,27 @@
 /* ==========================================================================
-   ClimbScience Lab — Interactive Application Engine
+   ClimbScience Lab — Modular JSON-Driven Application Engine
+   Loads data/*.json in parallel for clean multi-agent extensibility.
    ========================================================================== */
 
-(function () {
+(async function () {
   'use strict';
 
-  const KNOWLEDGE = window.CLIMB_KNOWLEDGE;
-  const TRAINING = window.CLIMB_TRAINING;
-
   /* ------------------------------------------------------------------------
-     1. Theme Management (Preserves `sc_theme` localStorage key)
+     1. Theme Management
      ------------------------------------------------------------------------ */
   const themeBtn = document.getElementById('theme-toggle');
   function updateThemeLabel() {
     const isDark = document.documentElement.classList.contains('dark');
     if (themeBtn) {
-      themeBtn.textContent = isDark ? '淺色模式' : '深色模式';
+      themeBtn.textContent = isDark ? '淺色' : '深色';
       themeBtn.setAttribute('aria-pressed', String(isDark));
     }
   }
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const isDark = document.documentElement.classList.toggle('dark');
-      try { localStorage.setItem('sc_theme', isDark ? 'dark' : 'light'); } catch (e) {}
-      updateThemeLabel();
-    });
-  }
+  themeBtn?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('sc_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    updateThemeLabel();
+  });
   updateThemeLabel();
 
   /* ------------------------------------------------------------------------
@@ -53,33 +49,64 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  navTabs.forEach(tab => {
-    tab.addEventListener('click', () => navigateTo(tab.dataset.section));
-  });
-
+  navTabs.forEach(tab => tab.addEventListener('click', () => navigateTo(tab.dataset.section)));
   document.addEventListener('click', e => {
     const jumpEl = e.target.closest('[data-jump]');
-    if (jumpEl) {
-      navigateTo(jumpEl.dataset.jump);
-    }
+    if (jumpEl) navigateTo(jumpEl.dataset.jump);
   });
-
   window.addEventListener('hashchange', () => {
     const id = location.hash.replace('#', '');
     if (validSections.has(id)) navigateTo(id, false);
   });
-
   const initHash = location.hash.replace('#', '');
-  if (validSections.has(initHash)) {
-    navigateTo(initHash, false);
+  if (validSections.has(initHash)) navigateTo(initHash, false);
+
+  /* ------------------------------------------------------------------------
+     3. Parallel Load of Modular data/*.json Modules
+     ------------------------------------------------------------------------ */
+  async function loadJson(path) {
+    const res = await fetch(path);
+    if (!res.ok) throw new Error(`無法載入 ${path} (HTTP ${res.status})`);
+    return res.json();
+  }
+
+  let DATA = {};
+  try {
+    const [manifest, science, training, maintenance, nutrition, recovery, climbing, papers] =
+      await Promise.all([
+        loadJson('data/manifest.json'),
+        loadJson('data/science.json'),
+        loadJson('data/training.json'),
+        loadJson('data/maintenance.json'),
+        loadJson('data/nutrition.json'),
+        loadJson('data/recovery.json'),
+        loadJson('data/climbing.json'),
+        loadJson('data/papers.json')
+      ]);
+    DATA = { manifest, science, training, maintenance, nutrition, recovery, climbing, papers };
+  } catch (err) {
+    const errBox = document.getElementById('load-error');
+    if (errBox) {
+      errBox.style.display = 'block';
+      errBox.innerHTML = `<strong>資料載入失敗：</strong>${err.message}。若在本地開啟，請使用靜態伺服器（例如 <code>python3 -m http.server 8765</code>）預覽。`;
+    }
+    return;
+  }
+
+  // Update footer version & nav paper badge
+  const navPaperCount = document.getElementById('nav-paper-count');
+  if (navPaperCount) navPaperCount.textContent = String(DATA.papers.papers.length);
+  const footerMeta = document.getElementById('footer-meta');
+  if (footerMeta) {
+    footerMeta.textContent = `v${DATA.manifest.version} · 更新於 ${DATA.manifest.lastUpdated} · 本機運算不收集個資`;
   }
 
   /* ------------------------------------------------------------------------
-     3. Overview 6-Pillar Atlas Rendering
+     4. Overview: 6-Pillar Atlas
      ------------------------------------------------------------------------ */
   const atlasEl = document.getElementById('pillar-atlas');
   if (atlasEl) {
-    atlasEl.innerHTML = KNOWLEDGE.pillars.map(p => `
+    atlasEl.innerHTML = DATA.manifest.pillars.map(p => `
       <article class="card card-interactive stack-sm" data-jump="${p.id}" tabindex="0" role="button" aria-label="前往${p.title}" style="display:flex;flex-direction:column;">
         <div class="eyebrow">${p.eyebrow}</div>
         <h3 class="card-title">${p.title}</h3>
@@ -94,22 +121,57 @@
     atlasEl.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         const card = e.target.closest('[data-jump]');
-        if (card) {
-          e.preventDefault();
-          navigateTo(card.dataset.jump);
-        }
+        if (card) { e.preventDefault(); navigateTo(card.dataset.jump); }
       }
     });
   }
 
   /* ------------------------------------------------------------------------
-     4. Science Section: F-V-P & 1RM Power Zone Calculator
+     5. Science Section Rendering & F-V-P Calculator
      ------------------------------------------------------------------------ */
+  const sci = DATA.science;
+  document.getElementById('science-eyebrow').textContent = sci.eyebrow;
+  document.getElementById('h-science').textContent = sci.title;
+  document.getElementById('science-lead').textContent = sci.lead;
+  document.getElementById('energy-citation').textContent = sci.energySystems.citation;
+
+  document.getElementById('energy-visual').innerHTML = `
+    <div style="display:flex;height:18px;border-radius:9px;overflow:hidden;border:1px solid var(--border-subtle);">
+      ${sci.energySystems.breakdown.map(b => `<div style="width:${b.pct}%;background:var(${b.colorVar});" title="${b.label} ${b.pct}%"></div>`).join('')}
+    </div>
+    <div class="energy-legend">
+      ${sci.energySystems.breakdown.map(b => `<span><span class="legend-dot" style="background:var(${b.colorVar});"></span>${b.label} <strong class="mono">${b.pct}%</strong></span>`).join('')}
+    </div>
+  `;
+
+  document.getElementById('energy-cards').innerHTML = sci.energySystems.cards.map(c => `
+    <div class="card-subtle stack-sm">
+      <span class="tag tag-${c.tone}">${c.tag}</span>
+      <p class="card-body">${c.body}</p>
+    </div>
+  `).join('');
+
+  document.getElementById('energy-callout').innerHTML = sci.energySystems.callout;
+
+  document.getElementById('science-topics').innerHTML = sci.coreTopics.map(t => `
+    <article class="card stack-sm">
+      <span class="tag tag-${t.tone}">${t.tag}</span>
+      <h3 class="card-title">${t.title}</h3>
+      <ul class="card-list">${t.points.map(pt => `<li>${pt}</li>`).join('')}</ul>
+    </article>
+  `).join('');
+
+  document.getElementById('stats-literacy').innerHTML = sci.statsLiteracy.map(s => `
+    <div class="card-subtle stack-sm">
+      <div class="mono" style="font-weight:700;color:var(${s.colorVar});">${s.code}</div>
+      <p style="font-size:0.82rem;color:var(--ink-secondary);">${s.desc}</p>
+    </div>
+  `).join('');
+
   function updateFvpCalculator() {
     const bw = parseFloat(document.getElementById('fvp-bw')?.value) || 0;
     const pullAdd = parseFloat(document.getElementById('fvp-pull')?.value) || 0;
     const squat5 = parseFloat(document.getElementById('fvp-squat5')?.value) || 0;
-
     const pullRatioEl = document.getElementById('fvp-pull-ratio');
     const pullZoneEl = document.getElementById('fvp-pull-zone');
     const squat1rmEl = document.getElementById('fvp-squat-1rm');
@@ -129,44 +191,63 @@
     const notes = [];
     if (bwPctOf1RM > 65) {
       const targetAdd = bw / 0.60 - bw;
-      notes.push(`<strong>上肢引體分析</strong>：你自重拉引佔 1RM 達 <strong>${bwPctOf1RM.toFixed(1)}%</strong>（國際級峰值功率約在 <strong>59.7% 1RM</strong>）。優先用 3–5 RM 大重量拉高最大力 F0；當外掛推至約 <strong>+${targetAdd.toFixed(0)} kg</strong> 時，你的體重就剛好落入黃金爆發區！`);
+      notes.push(`<strong>上肢引體分析</strong>：自重佔 1RM 約 <strong>${bwPctOf1RM.toFixed(1)}%</strong>（高爆發峰值功率約落在 <strong>60% 1RM</strong>）。優先以 3–5 RM 大重量拉高最大力 F0；當外掛推至約 <strong>+${targetAdd.toFixed(0)} kg</strong> 時，自重將自然落進黃金爆發區。`);
     } else {
-      notes.push(`<strong>上肢引體分析</strong>：你自重已低於 <strong>${bwPctOf1RM.toFixed(1)}% 1RM</strong>，最大拉引地基極佳！可加入 <strong>5RM 負重引體＋爆發拍高（PAPE）</strong> 與低負重高速拉引（V0）把力量轉成極速。`);
+      notes.push(`<strong>上肢引體分析</strong>：自重已低於 <strong>${bwPctOf1RM.toFixed(1)}% 1RM</strong>，最大拉引上限優秀！建議搭配 <strong>5RM 負重引體＋爆發拍高（PAPE）</strong> 與低負重高速拉引把力量轉換成動態爆發。`);
     }
 
-    if (squatRatio > 0 && squatRatio < 1.35) {
-      notes.push(`<strong>下肢力量分析</strong>：推估下肢最大肌力為 <strong>${squatRatio.toFixed(2)}× BW</strong>，低於國家級基準（1.40×）與國際級（1.60×），下肢最大肌力是最快見效的提速／動態起跳槓桿！`);
-    } else if (squatRatio >= 1.35) {
-      notes.push(`<strong>下肢力量分析</strong>：推估下肢達 <strong>${squatRatio.toFixed(2)}× BW</strong>，具備良好力量門檻，建議搭配 <strong>CMJ / SJ 靜蹲跳與 Pogo 增強式跳躍</strong> 轉換發力率（RFD）。`);
+    if (squatRatio > 0 && squatRatio < 1.3) {
+      notes.push(`<strong>下肢力量分析</strong>：推估下肢最大肌力為 <strong>${squatRatio.toFixed(2)}× BW</strong>，建議用高位六角槓與短步距分腿蹲逐步推向 1.3–1.5× BW，同步強化高腳蹬牆、起跳與腰薦穩定。`);
+    } else if (squatRatio >= 1.3) {
+      notes.push(`<strong>下肢力量分析</strong>：推估下肢達 <strong>${squatRatio.toFixed(2)}× BW</strong>，力量地基穩健，可搭配 <strong>靜蹲跳（SJ）與 Pogo 增強式跳躍</strong> 轉換為發力率（RFD）。`);
     }
-    verdictEl.innerHTML = notes.join('<br style="margin-bottom:0.4rem;">');
+    verdictEl.innerHTML = notes.join('<br>');
   }
-
   ['fvp-bw', 'fvp-pull', 'fvp-squat5'].forEach(id => {
     document.getElementById(id)?.addEventListener('input', updateFvpCalculator);
   });
   updateFvpCalculator();
 
   /* ------------------------------------------------------------------------
-     5. Training Section: Goal-Based Weekly Template Builder
+     6. Training Section: Periodization, Logging, 5 Templates, Universal 8W, Diagnostics
      ------------------------------------------------------------------------ */
-  let activeGoal = 'speed';
+  const trn = DATA.training;
+  document.getElementById('training-eyebrow').textContent = trn.eyebrow;
+  document.getElementById('h-training').textContent = trn.title;
+  document.getElementById('training-lead').textContent = trn.lead;
+
+  document.getElementById('periodization-grid').innerHTML = trn.periodizationCards.map(c => `
+    <article class="card stack-sm">
+      <span class="tag tag-${c.tone}">${c.tag}</span>
+      <h3 class="card-title">${c.title}</h3>
+      <ul class="card-list">${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
+    </article>
+  `).join('');
+
+  // Logging Methodology (SpeedLog / FitLog concepts)
+  document.getElementById('log-tag').textContent = trn.loggingMethodology.tag;
+  document.getElementById('log-title').textContent = trn.loggingMethodology.title;
+  document.getElementById('log-lead').textContent = trn.loggingMethodology.lead;
+  document.getElementById('log-types-body').innerHTML = trn.loggingMethodology.trackingTypes.map(t => `
+    <tr>
+      <td data-label="紀錄追蹤型態">${t.type}</td>
+      <td data-label="趨勢圖主指標" class="mono">${t.metric}</td>
+      <td data-label="適用攀岩與體能動作">${t.examples}</td>
+      <td data-label="實戰紀錄技巧">${t.tip}</td>
+    </tr>
+  `).join('');
+  document.getElementById('log-categories-list').innerHTML = trn.loggingMethodology.categories.map(c => `<li>${c}</li>`).join('');
+
+  // 5-Goal Weekly Template Builder
+  let activeGoal = 'boulder';
   const goalSelector = document.getElementById('goal-selector');
   const goalMeta = document.getElementById('goal-meta');
   const goalGrid = document.getElementById('goal-grid');
 
   function renderGoalTemplates() {
-    if (!goalSelector || !goalGrid) return;
-    const keys = Object.keys(TRAINING.goalTemplates);
-    const labels = {
-      speed: '速度攀登（週 5 練）',
-      boulder: '抱石力量突破（週 4 練）',
-      lead: '先鋒臨界力耐力（週 4–5 練）',
-      busy: '上班族 3 天效率版'
-    };
-
-    goalSelector.innerHTML = keys.map(k => `
-      <button class="seg-btn seg-btn-teal" aria-pressed="${k === activeGoal}" data-goal="${k}">${labels[k]}</button>
+    const entries = Object.entries(trn.goalTemplates);
+    goalSelector.innerHTML = entries.map(([k, v]) => `
+      <button class="seg-btn seg-btn-teal" aria-pressed="${k === activeGoal}" data-goal="${k}">${v.shortLabel}</button>
     `).join('');
 
     goalSelector.querySelectorAll('button').forEach(btn => {
@@ -176,7 +257,7 @@
       });
     });
 
-    const tpl = TRAINING.goalTemplates[activeGoal];
+    const tpl = trn.goalTemplates[activeGoal];
     goalMeta.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
         <strong style="font-size:0.96rem;color:var(--ink-primary);">${tpl.name}</strong>
@@ -184,7 +265,6 @@
       </div>
       <p style="margin-top:0.45rem;color:var(--ink-secondary);font-size:0.86rem;">${tpl.principle}</p>
     `;
-
     goalGrid.innerHTML = tpl.days.map(d => `
       <div class="card-subtle stack-sm">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
@@ -198,18 +278,15 @@
   }
   renderGoalTemplates();
 
-  /* ------------------------------------------------------------------------
-     6. Training Section: Preserved Personal 8-Week Schedule (W1–W8)
-     ------------------------------------------------------------------------ */
+  // Universal 8-Week Climbing Strength & Finger Block
   let currentWeek = 1;
   const weekSelector = document.getElementById('week-selector');
   const weekBadge = document.getElementById('week-badge');
   const weekSummary = document.getElementById('week-summary');
   const scheduleGrid = document.getElementById('schedule-grid');
 
-  function renderPersonalWeeks() {
-    if (!weekSelector || !scheduleGrid) return;
-    weekSelector.innerHTML = TRAINING.personalWeeks.map(w => `
+  function renderGeneralWeeks() {
+    weekSelector.innerHTML = trn.generalWeeks.map(w => `
       <button class="seg-btn" aria-pressed="${w.id === currentWeek}" data-week="${w.id}">
         ${(w.id === 4 || w.id === 8) ? `W${w.id} 減量` : `W${w.id}`}
       </button>
@@ -218,97 +295,44 @@
     weekSelector.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => {
         currentWeek = Number(btn.dataset.week);
-        renderPersonalWeeks();
+        renderGeneralWeeks();
       });
     });
 
-    const w = TRAINING.personalWeeks.find(x => x.id === currentWeek);
+    const w = trn.generalWeeks.find(x => x.id === currentWeek);
     weekBadge.textContent = w.tag;
     weekSummary.textContent = w.summary;
 
-    const days = [
-      {
-        day: '週一（固定）', title: '動態抱石', time: '60–75 分',
-        items: [
-          '專挑大點動態、跑酷協調、單手定位路線（對應未來 One-Arm）。',
-          '避免狂摳極小邊緣把手指榨乾（留恢復給週三指力）。',
-          '避免高處硬摔震傷腰椎／SIJ。'
-        ]
-      },
-      {
-        day: '週二（固定）', title: 'Zone 2 有氧 ＋ 活動度／SIJ 專課', time: '55 分',
-        items: [
-          '輕鬆有氧 30–40 分鐘（能講話心率，促進血液循環排疲勞）。',
-          '20 分鐘專屬活動度：腳踝背屈推膝、高跪姿弓箭步夾臀伸展、仰臥直腿上抬、夾磚臀橋停 5 秒。'
-        ]
-      },
-      {
-        day: '週三', title: '指力 Day 1 ＋ Tomoa Skip 拆解', time: '65 分',
-        items: [
-          '熱身 10 分（指力板輕拉＋踝背屈推膝）。',
-          `<strong>【先練指力】</strong>${w.wedFinger}`,
-          `<strong>【Tomoa Skip】</strong>${w.wedTomoa}`
-        ]
-      },
-      {
-        day: '週四', title: '重訓 Day 1：純下肢肌力＋SIJ 穩定', time: '55 分',
-        items: [
-          'DMA 10 分鐘啟動（滾筒→踝／高跪姿夾臀伸展→夾磚臀橋＋鳥狗）。',
-          w.thuTrap,
-          w.thuSplit,
-          w.thuHip,
-          '收尾：Pallof Press 抗旋轉推舉 3 組 × 10 下/邊（不碰引體）。'
-        ]
-      },
-      {
-        day: '週五', title: '指力 Day 2 ＋ 純上肢拉引＋肩防護', time: '60 分',
-        items: [
-          '肩胛與手指熱身 8 分（彈力帶外旋、肩胛引體）。',
-          `<strong>【指力】</strong>${w.friFinger}`,
-          w.friPull,
-          '胸靠式划船 3 組 × 8 下（快拉，零下背壓力）。',
-          '防護：肩部 I/Y/T 2×10 ＋ 指力伸肌橡皮筋 3×20 ＋ 側棒式 3×30s/邊。'
-        ]
-      },
-      {
-        day: '週六（固定）', title: '完全休息', time: '全休',
-        items: [
-          '徹底放空、睡飽吃夠，讓週四下肢＋週五上肢／指力完整超補償。',
-          '可輕鬆散步或做 5 分鐘腳踝伸展。'
-        ]
-      },
-      {
-        day: '週日', title: 'Tomoa Skip 打磨 ＋ 體能與下肢彈性', time: '55 分（累可休）',
-        items: [
-          'DMA 10 分鐘啟動。',
-          'Tomoa Skip 技術打磨 8–10 趟（只爬到 H5，重點聽模擬蜂鳴器反應）。',
-          `<strong>【下肢彈性】</strong>${w.sunPlyo}`,
-          '若當週工作很累或 CMJ 掉 > 5%，這天直接改全休！'
-        ]
-      }
+    const blocks = [
+      { tag: '指力板專項', title: '手指最大肌力 / 專項轉換', body: w.finger },
+      { tag: '岩牆技術', title: '專項攀爬與腳法品質', body: w.climb },
+      { tag: '上肢拉推', title: '上肢力量與肘肩拮抗防護', body: w.upper },
+      { tag: '下肢與核心', title: '下肢力量、彈性與腰薦穩定', body: w.lower },
+      { tag: '體能與活動度', title: '有氧恢復底盤與居家伸展', body: w.cond }
     ];
 
-    scheduleGrid.innerHTML = days.map(d => `
+    scheduleGrid.innerHTML = blocks.map(b => `
       <div class="card-subtle stack-sm">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-          <span class="tag">${d.day}</span>
-          <span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">${d.time}</span>
-        </div>
-        <h4 class="card-title" style="font-size:0.95rem;">${d.title}</h4>
-        <ul class="card-list">
-          ${d.items.map(i => `<li>${i}</li>`).join('')}
-        </ul>
+        <span class="tag">${b.tag}</span>
+        <h4 class="card-title" style="font-size:0.94rem;">${b.title}</h4>
+        <p class="card-body">${b.body}</p>
       </div>
     `).join('');
   }
-  renderPersonalWeeks();
+  renderGeneralWeeks();
 
-  /* ------------------------------------------------------------------------
-     7. 7-Item Testing Tracker (Preserves `speed_climbing_8w_tests_v1`)
-     ------------------------------------------------------------------------ */
-  const TEST_STORAGE_KEY = 'speed_climbing_8w_tests_v1';
+  // Universal 7-Item Diagnostics Tracker (localStorage)
+  const TEST_STORAGE_KEY = 'climbscience_diagnostics_v2';
   let savedTests = {};
   try { savedTests = JSON.parse(localStorage.getItem(TEST_STORAGE_KEY) || '{}'); } catch (e) {}
+
+  const testBwInput = document.getElementById('test-bw');
+  if (testBwInput && savedTests._bw) testBwInput.value = savedTests._bw;
+  testBwInput?.addEventListener('input', () => {
+    savedTests._bw = testBwInput.value;
+    try { localStorage.setItem(TEST_STORAGE_KEY, JSON.stringify(savedTests)); } catch (e) {}
+    updateTestCalculators();
+  });
 
   function getLatestVal(key) {
     for (const wk of ['w8', 'w4', 'w1']) {
@@ -319,6 +343,17 @@
   }
 
   function updateTestCalculators() {
+    const bw = parseFloat(testBwInput?.value);
+    const hang20 = getLatestVal('hang20');
+    const fingerEl = document.getElementById('calc-finger');
+    if (fingerEl) {
+      if (!isNaN(bw) && bw > 0 && !isNaN(hang20)) {
+        fingerEl.textContent = `${(hang20 / bw).toFixed(2)}× BW`;
+      } else {
+        fingerEl.textContent = '待輸入';
+      }
+    }
+
     const cmj = getLatestVal('cmj');
     const sj = getLatestVal('sj');
     const eurEl = document.getElementById('calc-eur');
@@ -327,12 +362,12 @@
       if (!isNaN(cmj) && !isNaN(sj) && sj > 0) {
         const eur = (cmj / sj).toFixed(2);
         eurEl.textContent = eur;
-        if (eur < 1.10) eurTip.textContent = '偏向缺彈性 → 後期多加 Pogo 與增強式跳躍';
-        else if (eur > 1.20) eurTip.textContent = '偏向缺純肌力 → 優先衝高六角槓與分腿蹲力量';
-        else eurTip.textContent = '黃金平衡區間 (1.10–1.20)！肌力與彈性同步推進';
+        if (eur < 1.10) eurTip.textContent = '偏缺彈性 → 增加 Pogo 與增強式跳躍';
+        else if (eur > 1.20) eurTip.textContent = '偏缺純肌力 → 優先推高六角槓／深蹲力量';
+        else eurTip.textContent = '黃金平衡區 (1.10–1.20)！';
       } else {
-        eurEl.textContent = '待輸入 CMJ / SJ';
-        eurTip.textContent = '< 1.10 缺彈性 · > 1.20 缺肌力';
+        eurEl.textContent = '待輸入';
+        eurTip.textContent = '<1.10 缺彈性 · >1.20 缺肌力';
       }
     }
 
@@ -341,10 +376,10 @@
     if (trapEl) {
       if (!isNaN(trap5) && trap5 > 0) {
         const est1rm = trap5 * (1 + 5 / 30);
-        const ratio = (est1rm / 60).toFixed(2);
-        trapEl.textContent = `~${est1rm.toFixed(1)} kg (${ratio}× BW)`;
+        const ratioText = (!isNaN(bw) && bw > 0) ? ` (${(est1rm / bw).toFixed(2)}×)` : '';
+        trapEl.textContent = `~${est1rm.toFixed(1)} kg${ratioText}`;
       } else {
-        trapEl.textContent = '待輸入 5RM';
+        trapEl.textContent = '待輸入';
       }
     }
 
@@ -354,25 +389,24 @@
     if (ankleEl) {
       if (!isNaN(al) && !isNaN(ar)) {
         const diff = Math.abs(al - ar).toFixed(1);
-        ankleEl.textContent = `差 ${diff} cm（左 ${al} / 右 ${ar}）`;
+        ankleEl.textContent = `踝背屈差 ${diff} cm（左 ${al} / 右 ${ar}）`;
       } else {
-        ankleEl.textContent = '待輸入左右 cm';
+        ankleEl.textContent = '目標雙腳 ≥ 10 cm、差 <1.5 cm';
       }
     }
   }
 
   function renderTestTable() {
     const tbody = document.getElementById('test-rows');
-    if (!tbody) return;
-    tbody.innerHTML = TRAINING.testDefs.map(t => `
+    tbody.innerHTML = trn.testDefs.map(t => `
       <tr>
-        <td>${t.name}</td>
-        ${['w1', 'w4', 'w8'].map(wk => `
-          <td>
-            <input type="number" step="any" data-field="${t.key}_${wk}" value="${savedTests[`${t.key}_${wk}`] ?? ''}" placeholder="—" class="input input-sm mono" style="max-width:92px;" />
+        <td data-label="檢測項目">${t.name}</td>
+        ${['w1', 'w4', 'w8'].map((wk, idx) => `
+          <td data-label="${['W1 基線', 'W4 期中', 'W8 驗收'][idx]}">
+            <input type="number" inputmode="decimal" step="any" data-field="${t.key}_${wk}" value="${savedTests[`${t.key}_${wk}`] ?? ''}" placeholder="—" class="input input-sm mono" style="max-width:110px;" />
           </td>
         `).join('')}
-        <td style="font-size:0.8rem;color:var(--ink-muted);">${t.goal}</td>
+        <td data-label="通用參考標準" style="font-size:0.8rem;color:var(--ink-muted);">${t.goal}</td>
       </tr>
     `).join('');
 
@@ -388,14 +422,13 @@
 
   document.getElementById('reset-tests')?.addEventListener('click', () => {
     savedTests = {};
+    if (testBwInput) testBwInput.value = '';
     try { localStorage.removeItem(TEST_STORAGE_KEY); } catch (e) {}
     renderTestTable();
   });
   renderTestTable();
 
-  /* ------------------------------------------------------------------------
-     8. 2-Min Fatigue Monitor (sRPE × CMJ)
-     ------------------------------------------------------------------------ */
+  // 2-Min Fatigue Monitor (sRPE x CMJ)
   function updateFatigueMonitor() {
     const mins = parseFloat(document.getElementById('srpe-min')?.value) || 0;
     const rpe = parseFloat(document.getElementById('srpe-rpe')?.value) || 0;
@@ -409,29 +442,50 @@
 
     let status = '';
     if (diffPct <= -5) {
-      status = `<strong style="color:var(--status-danger)">紅燈（神經疲勞警告！CMJ 下降 ${diffPct.toFixed(1)}%）</strong>：今日建議直接將課表總量砍 30–40%，或改為純活動度與休息。`;
+      status = `<strong style="color:var(--status-danger)">紅燈（神經疲勞警告！CMJ 下降 ${diffPct.toFixed(1)}%）</strong>：建議將今日訓練總量砍 30–40%，或改為純活動度與休息。`;
     } else if (diffPct >= 3) {
-      status = `<strong style="color:var(--status-success)">綠燈巔峰（CMJ 提升 +${diffPct.toFixed(1)}%）</strong>：中樞神經極度新鮮，適合測驗或高品質衝刺！`;
+      status = `<strong style="color:var(--status-success)">綠燈巔峰（CMJ 提升 +${diffPct.toFixed(1)}%）</strong>：中樞神經極度新鮮，適合衝刺專案、測驗或比賽！`;
     } else {
       status = `<strong style="color:var(--accent-secondary)">正常區間（CMJ 變化 ${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}%）</strong>：可照原定課表穩定推進。`;
     }
-    el.innerHTML = `今日單次負荷 <strong class="mono">sRPE = ${srpe} 分</strong>（菁英日均約 527 分）｜${status}`;
+    el.innerHTML = `今日單次負荷 <strong class="mono">sRPE = ${srpe} 分</strong>（高強度競技日均約 500–550 分）｜${status}`;
   }
   ['srpe-min', 'srpe-rpe', 'cmj-base', 'cmj-today'].forEach(id => {
     document.getElementById(id)?.addEventListener('input', updateFatigueMonitor);
   });
   updateFatigueMonitor();
 
+  // Universal 4-Phase Macrocycle
+  document.getElementById('macrocycle-list').innerHTML = trn.macrocyclePhases.map(p => `
+    <div class="phase-row" style="border-left-color:var(${p.colorVar});">
+      <strong>${p.phase}</strong>
+      <p class="card-body" style="margin-top:0.35rem;">${p.desc}</p>
+    </div>
+  `).join('');
+
   /* ------------------------------------------------------------------------
-     9. Maintenance Section: Interactive Prehab Body Map + Multi-Mode Timer
+     7. Maintenance Section: Warm-up, Prehab Body Map, Safe Swaps, Timer
      ------------------------------------------------------------------------ */
-  let activePrehab = 'pulley';
+  const mnt = DATA.maintenance;
+  document.getElementById('maint-eyebrow').textContent = mnt.eyebrow;
+  document.getElementById('h-maint').textContent = mnt.title;
+  document.getElementById('maint-lead').textContent = mnt.lead;
+
+  document.getElementById('warmup-cooldown-grid').innerHTML = mnt.warmupCooldown.map(c => `
+    <article class="card stack-sm">
+      <span class="tag tag-${c.tone}">${c.tag}</span>
+      <h3 class="card-title">${c.title}</h3>
+      <p class="card-body">${c.lead}</p>
+      <ul class="card-list">${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
+    </article>
+  `).join('');
+
+  let activePrehab = mnt.prehabRegions[0].id;
   const prehabSel = document.getElementById('prehab-selector');
   const prehabDetail = document.getElementById('prehab-detail');
 
   function renderPrehabMap() {
-    if (!prehabSel || !prehabDetail) return;
-    prehabSel.innerHTML = KNOWLEDGE.prehabRegions.map(r => `
+    prehabSel.innerHTML = mnt.prehabRegions.map(r => `
       <button class="seg-btn" aria-pressed="${r.id === activePrehab}" data-region="${r.id}">${r.label}</button>
     `).join('');
 
@@ -442,78 +496,73 @@
       });
     });
 
-    const reg = KNOWLEDGE.prehabRegions.find(r => r.id === activePrehab);
+    const reg = mnt.prehabRegions.find(r => r.id === activePrehab) || mnt.prehabRegions[0];
     prehabDetail.innerHTML = `
       <div class="stack-md">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
-          <h3 class="card-title" style="font-size:1.12rem;">${reg.label}</h3>
+          <h3 class="card-title" style="font-size:1.1rem;">${reg.label}</h3>
           <span class="tag tag-${reg.riskTone}">${reg.riskTag}</span>
         </div>
         <p class="card-body">${reg.mechanism}</p>
         <div class="callout callout-warn">
           <strong>臨床紅黃燈與負荷判別：</strong>
-          <ul class="card-list">
-            ${reg.signals.map(s => `<li>${s}</li>`).join('')}
-          </ul>
+          <ul class="card-list">${reg.signals.map(s => `<li>${s}</li>`).join('')}</ul>
         </div>
         <div>
           <h4 class="card-title" style="font-size:0.95rem;margin-bottom:0.4rem;">實證保養與強化 SOP</h4>
-          <ul class="card-list">
-            ${reg.protocols.map(p => `<li>${p}</li>`).join('')}
-          </ul>
+          <ul class="card-list">${reg.protocols.map(p => `<li>${p}</li>`).join('')}</ul>
         </div>
       </div>
     `;
   }
   renderPrehabMap();
 
-  // Upgraded Multi-Mode Interval Timer
+  document.getElementById('safe-swaps-body').innerHTML = mnt.safeSwaps.map(s => `
+    <tr>
+      <td data-label="高風險傳統動作" style="color:var(--status-danger);">${s.risky}</td>
+      <td data-label="安全升級替代動作"><strong>${s.safe}</strong></td>
+      <td data-label="生物力學與攀岩優勢">${s.why}</td>
+    </tr>
+  `).join('');
+
+  // Multi-Mode Timer
   let timerId = null;
   let timerRemain = 45;
   const timerDisplay = document.getElementById('timer-display');
   const timerLabel = document.getElementById('timer-mode-label');
 
   function renderTimer() {
-    if (!timerDisplay) return;
     const m = String(Math.floor(timerRemain / 60)).padStart(2, '0');
     const s = String(timerRemain % 60).padStart(2, '0');
     timerDisplay.textContent = `${m}:${s}`;
   }
-
   function stopTimer() {
-    if (timerId) {
-      clearInterval(timerId);
-      timerId = null;
-    }
+    if (timerId) { clearInterval(timerId); timerId = null; }
   }
-
   function startTimer(sec, label) {
     stopTimer();
     timerRemain = sec;
-    if (timerLabel) timerLabel.textContent = label || `${sec} 秒倒數`;
+    timerLabel.textContent = label || `${sec} 秒倒數`;
     renderTimer();
     timerId = setInterval(() => {
       timerRemain--;
       renderTimer();
       if (timerRemain <= 0) {
         stopTimer();
-        if (timerDisplay) timerDisplay.textContent = '完成!';
+        timerDisplay.textContent = '完成!';
       }
     }, 1000);
   }
-
   document.querySelectorAll('[data-timer-sec]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      startTimer(Number(btn.dataset.timerSec), btn.dataset.timerLabel);
-    });
+    btn.addEventListener('click', () => startTimer(Number(btn.dataset.timerSec), btn.dataset.timerLabel));
   });
   document.getElementById('timer-stop')?.addEventListener('click', () => {
     stopTimer();
-    if (timerLabel) timerLabel.textContent = '已暫停';
+    timerLabel.textContent = '已暫停';
   });
 
-  // Daily mobility checklist persistence (resets automatically next calendar day)
-  const MOBILITY_KEY = 'sc_mobility_daily_v1';
+  // Daily Mobility Checklist (auto resets next day)
+  const MOBILITY_KEY = 'sc_mobility_daily_v2';
   const todayKey = new Date().toISOString().slice(0, 10);
   let mobState = { date: todayKey, checks: {} };
   try {
@@ -521,8 +570,18 @@
     if (raw.date === todayKey && raw.checks) mobState = raw;
   } catch (e) {}
 
-  document.querySelectorAll('.mobility-check').forEach(cb => {
-    cb.checked = Boolean(mobState.checks[cb.dataset.mobId]);
+  const mobGrid = document.getElementById('daily-mobility-grid');
+  mobGrid.innerHTML = mnt.dailyMobility.map(m => `
+    <label class="check-item">
+      <input type="checkbox" class="mobility-check" data-mob-id="${m.id}" ${mobState.checks[m.id] ? 'checked' : ''} />
+      <div class="stack-sm">
+        <strong>${m.title}</strong>
+        <span class="card-meta">${m.desc}</span>
+      </div>
+    </label>
+  `).join('');
+
+  mobGrid.querySelectorAll('.mobility-check').forEach(cb => {
     cb.addEventListener('change', () => {
       mobState.checks[cb.dataset.mobId] = cb.checked;
       mobState.date = todayKey;
@@ -531,21 +590,26 @@
   });
 
   /* ------------------------------------------------------------------------
-     10. Nutrition Section: Calculator & Supplement Tier Matrix
+     8. Nutrition Section: Calculator & Supplement Tier Matrix
      ------------------------------------------------------------------------ */
+  const nut = DATA.nutrition;
+  document.getElementById('nutri-eyebrow').textContent = nut.eyebrow;
+  document.getElementById('h-nutri').textContent = nut.title;
+  document.getElementById('nutri-lead').textContent = nut.lead;
+  document.getElementById('reds-warning').innerHTML = nut.redsWarning;
+
+  const nutriGoalSel = document.getElementById('nutri-goal');
+  nutriGoalSel.innerHTML = Object.entries(nut.calcPresets).map(([k, v]) => `
+    <option value="${k}">${v.label}</option>
+  `).join('');
+
   function updateNutritionCalc() {
-    const bw = parseFloat(document.getElementById('nutri-bw')?.value) || 60;
-    const goal = document.getElementById('nutri-goal')?.value || 'recomp';
+    const bw = parseFloat(document.getElementById('nutri-bw')?.value) || 65;
+    const goal = nutriGoalSel.value;
     const out = document.getElementById('nutri-output');
     if (!out || bw <= 0) return;
 
-    const presets = {
-      recomp: { pMin: 1.8, pMax: 2.2, cMin: 3.5, cMax: 5.0, note: '增肌減脂體態重組：維持高蛋白防肌肉流失，訓練前後集中碳水，絕不跌破能量可用性 30 kcal/kg FFM 紅線。' },
-      speed: { pMin: 1.8, pMax: 2.1, cMin: 4.5, cMax: 6.0, note: '速度／爆發高強度期：確保肝醣與磷酸肌酸滿載，支援高 CNS 衝刺與重訓輸出。' },
-      endurance: { pMin: 1.6, pMax: 1.9, cMin: 5.0, cMax: 7.0, note: '先鋒高量耐力期：提高碳水比例補充前臂與全身肝醣，搭配每日 β-丙胺酸抗酸化。' },
-      rest: { pMin: 1.6, pMax: 2.0, cMin: 3.0, cMax: 4.0, note: '休息日／減量週：蛋白質維持不降以利組織修復，碳水略降即可。' }
-    };
-    const cfg = presets[goal] || presets.recomp;
+    const cfg = nut.calcPresets[goal];
     const pLo = Math.round(bw * cfg.pMin), pHi = Math.round(bw * cfg.pMax);
     const cLo = Math.round(bw * cfg.cMin), cHi = Math.round(bw * cfg.cMax);
     const fatLo = Math.round(bw * 0.8), fatHi = Math.round(bw * 1.1);
@@ -578,10 +642,8 @@
       <p style="margin-top:0.75rem;font-size:0.84rem;color:var(--ink-secondary);">${cfg.note}</p>
     `;
   }
-  ['nutri-bw', 'nutri-goal'].forEach(id => {
-    document.getElementById(id)?.addEventListener('input', updateNutritionCalc);
-    document.getElementById(id)?.addEventListener('change', updateNutritionCalc);
-  });
+  document.getElementById('nutri-bw')?.addEventListener('input', updateNutritionCalc);
+  nutriGoalSel.addEventListener('change', updateNutritionCalc);
   updateNutritionCalc();
 
   let activeSuppTier = 'all';
@@ -589,28 +651,21 @@
   const suppGrid = document.getElementById('supp-grid');
 
   function renderSupplements() {
-    if (!suppFilter || !suppGrid) return;
     const tiers = [
-      { id: 'all', label: '全部補劑 (10)' },
+      { id: 'all', label: `全部補劑 (${nut.supplements.length})` },
       { id: 'A', label: 'Tier A · 強實證' },
-      { id: 'B', label: 'Tier B · 專項／缺乏矯正' },
-      { id: 'C', label: 'Tier C · 迷思與避雷' }
+      { id: 'B', label: 'Tier B · 專項／矯正' },
+      { id: 'C', label: 'Tier C · 迷思避雷' }
     ];
-
     suppFilter.innerHTML = tiers.map(t => `
       <button class="seg-btn" aria-pressed="${t.id === activeSuppTier}" data-tier="${t.id}">${t.label}</button>
     `).join('');
-
     suppFilter.querySelectorAll('button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeSuppTier = btn.dataset.tier;
-        renderSupplements();
-      });
+      btn.addEventListener('click', () => { activeSuppTier = btn.dataset.tier; renderSupplements(); });
     });
 
-    const filtered = KNOWLEDGE.supplements.filter(s => activeSuppTier === 'all' || s.tier === activeSuppTier);
+    const filtered = nut.supplements.filter(s => activeSuppTier === 'all' || s.tier === activeSuppTier);
     const toneMap = { A: 'success', B: 'teal', C: 'warning' };
-
     suppGrid.innerHTML = filtered.map(s => `
       <article class="card stack-sm">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.4rem;">
@@ -627,8 +682,24 @@
   renderSupplements();
 
   /* ------------------------------------------------------------------------
-     11. Recovery Section: Interactive Parasympathetic Breathing Pacer
+     9. Recovery Section: Sleep, Modalities, Breathing Pacer
      ------------------------------------------------------------------------ */
+  const rec = DATA.recovery;
+  document.getElementById('rec-eyebrow').textContent = rec.eyebrow;
+  document.getElementById('h-rec').textContent = rec.title;
+  document.getElementById('rec-lead').textContent = rec.lead;
+
+  document.getElementById('sleep-points-list').innerHTML = rec.sleepPoints.map(p => `<li>${p}</li>`).join('');
+  document.getElementById('recovery-modalities-body').innerHTML = rec.modalities.map(m => `
+    <tr>
+      <td data-label="恢復手段">${m.method}</td>
+      <td data-label="生理機制與實證結論">${m.mechanism}</td>
+      <td data-label="什麼時候該用？">${m.whenUse}</td>
+      <td data-label="什麼時候應避免？" style="${m.avoidDanger ? 'color:var(--status-danger);' : ''}">${m.whenAvoid}</td>
+    </tr>
+  `).join('');
+
+  // Guided Parasympathetic Breathing Pacer
   let breathTimer = null;
   let breathRunning = false;
   const breathOrb = document.getElementById('breath-orb');
@@ -654,34 +725,25 @@
     breathRunning = false;
     if (breathTimer) clearInterval(breathTimer);
     breathTimer = null;
-    if (breathOrb) {
-      breathOrb.className = 'breath-orb';
-      breathOrb.textContent = '準備';
-    }
-    if (breathPhaseEl) breathPhaseEl.textContent = '按下開始，花 2 分鐘在練後或睡前把交感神經切換回修復模式。';
-    if (breathToggleBtn) breathToggleBtn.textContent = '開始引導';
+    breathOrb.className = 'breath-orb';
+    breathOrb.textContent = '準備';
+    breathPhaseEl.textContent = '按下開始，花 2 分鐘在練後或睡前把交感神經切換回修復模式。';
+    breathToggleBtn.textContent = '開始引導';
   }
-
   function startBreathing() {
-    const modeKey = breathModeSel?.value || 'sigh';
-    const seq = breathModes[modeKey];
+    const seq = breathModes[breathModeSel.value];
     let stepIdx = 0;
     let stepSec = seq[0].sec;
     breathRunning = true;
-    if (breathToggleBtn) breathToggleBtn.textContent = '停止引導';
+    breathToggleBtn.textContent = '停止引導';
 
     function tickUI() {
       const st = seq[stepIdx];
-      if (breathOrb) {
-        breathOrb.className = 'breath-orb ' + st.cls;
-        breathOrb.textContent = `${st.label} ${stepSec}s`;
-      }
-      if (breathPhaseEl) {
-        breathPhaseEl.innerHTML = `<strong>${st.label}（剩餘 ${stepSec} 秒）</strong> — ${st.tip}`;
-      }
+      breathOrb.className = 'breath-orb ' + st.cls;
+      breathOrb.textContent = `${st.label} ${stepSec}s`;
+      breathPhaseEl.innerHTML = `<strong>${st.label}（剩餘 ${stepSec} 秒）</strong> — ${st.tip}`;
     }
     tickUI();
-
     breathTimer = setInterval(() => {
       stepSec--;
       if (stepSec <= 0) {
@@ -691,102 +753,97 @@
       tickUI();
     }, 1000);
   }
-
-  breathToggleBtn?.addEventListener('click', () => {
-    if (breathRunning) stopBreathing();
-    else startBreathing();
-  });
-  breathModeSel?.addEventListener('change', () => {
-    if (breathRunning) {
-      stopBreathing();
-      startBreathing();
-    }
-  });
+  breathToggleBtn?.addEventListener('click', () => (breathRunning ? stopBreathing() : startBreathing()));
+  breathModeSel?.addEventListener('change', () => { if (breathRunning) { stopBreathing(); startBreathing(); } });
 
   /* ------------------------------------------------------------------------
-     12. Climbing Section: Grip Biomechanics & Benchmark Bars
+     10. Climbing Section: Disciplines, Grips, Tactics, Universal Grade Norms
      ------------------------------------------------------------------------ */
-  const gripGrid = document.getElementById('grip-grid');
-  if (gripGrid) {
-    gripGrid.innerHTML = KNOWLEDGE.grips.map(g => `
-      <article class="card stack-sm">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.4rem;">
-          <h3 class="card-title">${g.name}</h3>
-          <span class="tag tag-${g.stressTone}">${g.stressLabel}</span>
-        </div>
-        <div class="mono" style="font-size:0.78rem;color:var(--ink-muted);">PIP 屈曲角度實測：${g.pipAngle}</div>
-        <div>
-          <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.25rem;color:var(--ink-muted);">
-            <span>A2 / A4 滑車相對剪力負荷</span>
-            <span class="mono">${g.pulleyStress}%</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" style="width:${g.pulleyStress}%;background:var(--status-${g.stressTone === 'teal' ? 'success' : g.stressTone});"></div>
-          </div>
-        </div>
-        <p class="card-body"><strong>力學機制：</strong>${g.mechanics}</p>
-        <p class="card-body"><strong>適用情境：</strong>${g.bestFor}</p>
-        <p class="card-body" style="color:var(--ink-muted);"><strong>風險提醒：</strong>${g.caution}</p>
-      </article>
-    `).join('');
-  }
+  const clm = DATA.climbing;
+  document.getElementById('climb-eyebrow').textContent = clm.eyebrow;
+  document.getElementById('h-climb').textContent = clm.title;
+  document.getElementById('climb-lead').textContent = clm.lead;
 
-  const benchBarsEl = document.getElementById('benchmark-bars');
-  if (benchBarsEl) {
-    benchBarsEl.innerHTML = TRAINING.benchmarks.map(b => {
-      const pct = v => Math.max(4, Math.min(100, ((v - b.min) / (b.max - b.min)) * 100)).toFixed(1);
-      return `
-        <div class="stack-sm" style="padding-bottom:1rem;border-bottom:1px solid var(--border-subtle);">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.4rem;">
-            <strong style="font-size:0.9rem;">${b.label}</strong>
-            <span style="font-size:0.78rem;color:var(--ink-muted);">${b.note}</span>
-          </div>
-          <div class="bench-row">
-            <span style="color:var(--ink-muted);">你</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct(b.you)}%;background:var(--viz-1);"></div></div>
-            <span class="mono" style="text-align:right;font-weight:700;">${b.you}${b.unit}</span>
-          </div>
-          <div class="bench-row">
-            <span style="color:var(--ink-muted);">國家級</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct(b.nat)}%;background:var(--viz-2);"></div></div>
-            <span class="mono" style="text-align:right;">${b.nat}${b.unit}</span>
-          </div>
-          <div class="bench-row">
-            <span style="color:var(--ink-muted);">國際級</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${pct(b.intl)}%;background:var(--viz-3);"></div></div>
-            <span class="mono" style="text-align:right;">${b.intl}${b.unit}</span>
-          </div>
+  document.getElementById('disciplines-body').innerHTML = clm.disciplines.map(d => `
+    <tr>
+      <td data-label="比較維度">${d.dim}</td>
+      <td data-label="抱石 (Bouldering)">${d.boulder}</td>
+      <td data-label="先鋒難度 (Lead)">${d.lead}</td>
+      <td data-label="速度攀登 (Speed 15m)">${d.speed}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('grip-grid').innerHTML = clm.grips.map(g => `
+    <article class="card stack-sm">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.4rem;">
+        <h3 class="card-title">${g.name}</h3>
+        <span class="tag tag-${g.stressTone}">${g.stressLabel}</span>
+      </div>
+      <div class="mono" style="font-size:0.78rem;color:var(--ink-muted);">PIP 屈曲角度實測：${g.pipAngle}</div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:0.25rem;color:var(--ink-muted);">
+          <span>A2 / A4 滑車相對剪力負荷</span>
+          <span class="mono">${g.pulleyStress}%</span>
         </div>
-      `;
-    }).join('');
-  }
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${g.pulleyStress}%;background:var(--status-${g.stressTone === 'teal' ? 'success' : g.stressTone});"></div>
+        </div>
+      </div>
+      <p class="card-body"><strong>力學機制：</strong>${g.mechanics}</p>
+      <p class="card-body"><strong>適用情境：</strong>${g.bestFor}</p>
+      <p class="card-body" style="color:var(--ink-muted);"><strong>風險提醒：</strong>${g.caution}</p>
+    </article>
+  `).join('');
+
+  document.getElementById('tactics-grid').innerHTML = clm.tacticsCards.map(c => `
+    <article class="card stack-sm">
+      <span class="tag tag-${c.tone}">${c.tag}</span>
+      <h3 class="card-title">${c.title}</h3>
+      <ul class="card-list">${c.points.map(p => `<li>${p}</li>`).join('')}</ul>
+    </article>
+  `).join('');
+
+  document.getElementById('norms-body').innerHTML = clm.gradeNorms.map(n => `
+    <tr>
+      <td data-label="攀登程度區間">${n.level}</td>
+      <td data-label="20mm 10s 指力總負荷" class="mono">${n.finger20}</td>
+      <td data-label="負重引體 1RM" class="mono">${n.pullup}</td>
+      <td data-label="下肢最大肌力" class="mono">${n.lower}</td>
+      <td data-label="優先訓練重點">${n.priority}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('speed-highlights-grid').innerHTML = clm.speedHighlights.map(h => `
+    <div class="card-subtle stack-sm">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.4rem;align-items:center;">
+        <span class="tag tag-primary">${h.tag}</span>
+        <span class="mono" style="font-size:0.76rem;color:var(--accent-secondary);font-weight:700;">${h.stat}</span>
+      </div>
+      <p class="card-body">${h.desc}</p>
+    </div>
+  `).join('');
 
   /* ------------------------------------------------------------------------
-     13. Research Library (28 Verified Papers with Category & Keyword Filter)
+     11. Research Library (Dynamic from data/papers.json)
      ------------------------------------------------------------------------ */
+  const pap = DATA.papers;
+  document.getElementById('papers-eyebrow').textContent = pap.eyebrow;
+  document.getElementById('h-papers').textContent = `${pap.title}（${pap.papers.length} 篇）`;
+  document.getElementById('papers-lead').textContent = pap.lead;
+
   let activePaperCat = 'all';
   const paperFilter = document.getElementById('paper-filter');
   const paperSearch = document.getElementById('paper-search');
   const paperList = document.getElementById('paper-list');
   const paperCount = document.getElementById('paper-count');
-
-  const paperCats = [
-    { id: 'all', label: '全部 (28)' },
-    { id: 'speed', label: '速度與生物力學' },
-    { id: 'science', label: '運動科學' },
-    { id: 'training', label: '訓練與指力' },
-    { id: 'maintenance', label: '保養與防護' },
-    { id: 'nutrition', label: '營養與補劑' },
-    { id: 'recovery', label: '恢復與睡眠' },
-    { id: 'climbing', label: '抓握與專項' }
-  ];
+  const catLabelMap = Object.fromEntries(pap.categories.map(c => [c.id, c.label]));
 
   function renderPaperFilters() {
-    if (!paperFilter) return;
-    paperFilter.innerHTML = paperCats.map(c => `
-      <button class="seg-btn" aria-pressed="${c.id === activePaperCat}" data-cat="${c.id}">${c.label}</button>
+    paperFilter.innerHTML = pap.categories.map(c => `
+      <button class="seg-btn" aria-pressed="${c.id === activePaperCat}" data-cat="${c.id}">
+        ${c.id === 'all' ? `${c.label} (${pap.papers.length})` : c.label}
+      </button>
     `).join('');
-
     paperFilter.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => {
         activePaperCat = btn.dataset.cat;
@@ -797,114 +854,86 @@
   }
 
   function renderPapers() {
-    if (!paperList) return;
     const q = (paperSearch?.value || '').trim().toLowerCase();
-    const filtered = KNOWLEDGE.papers.filter(p => {
+    const filtered = pap.papers.filter(p => {
       const catOk = activePaperCat === 'all' || p.category === activePaperCat;
       if (!catOk) return false;
       if (!q) return true;
       return (p.title + ' ' + p.journal + ' ' + p.takeaway + ' ' + p.year).toLowerCase().includes(q);
     });
 
-    if (paperCount) paperCount.textContent = `顯示 ${filtered.length} / ${KNOWLEDGE.papers.length} 篇文獻`;
-
+    paperCount.textContent = `顯示 ${filtered.length} / ${pap.papers.length} 篇文獻`;
     if (filtered.length === 0) {
-      paperList.innerHTML = `<div class="card-subtle" style="text-align:center;color:var(--ink-muted);">找不到符合「${q}」的論文，請嘗試其他關鍵字（例如：肌酸、CMJ、滑車、睡眠、冰浴）。</div>`;
+      paperList.innerHTML = `<div class="card-subtle" style="text-align:center;color:var(--ink-muted);">找不到符合「${q}」的論文，請嘗試其他關鍵字（如：肌酸、滑車、臨界力、睡眠、冰浴）。</div>`;
       return;
     }
 
-    const catLabelMap = Object.fromEntries(paperCats.map(c => [c.id, c.label]));
     paperList.innerHTML = filtered.map(p => `
       <article class="paper-card">
         <div class="paper-head">
           <a href="${p.url}" target="_blank" rel="noopener noreferrer" style="font-weight:700;font-size:0.93rem;">
             [${String(p.id).padStart(2, '0')}] ${p.title} ↗
           </a>
-          <div style="display:flex;align-items:center;gap:0.4rem;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;">
             <span class="tag">${catLabelMap[p.category] || p.category}</span>
-            <span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">${p.journal}</span>
+            <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">${p.journal}</span>
           </div>
         </div>
         <p style="font-size:0.84rem;color:var(--ink-secondary);line-height:1.6;">${p.takeaway}</p>
       </article>
     `).join('');
   }
-
   renderPaperFilters();
   renderPapers();
   paperSearch?.addEventListener('input', renderPapers);
 
   /* ------------------------------------------------------------------------
-     14. Global Instant Search Modal (`/` or `Ctrl+K`)
+     12. Global Instant Search Modal (Auto-indexed from all data/*.json)
      ------------------------------------------------------------------------ */
   const searchModal = document.getElementById('search-modal');
   const searchInput = document.getElementById('search-input');
   const searchResults = document.getElementById('search-results');
 
   const searchIndex = [
-    ...KNOWLEDGE.pillars.map(p => ({
-      title: p.title,
-      snippet: p.desc,
-      badge: '知識專區',
-      section: p.id
+    ...DATA.manifest.pillars.map(p => ({
+      title: p.title, snippet: p.desc, badge: '知識專區', section: p.id
     })),
-    ...KNOWLEDGE.prehabRegions.map(r => ({
-      title: `傷痛防護：${r.label}`,
-      snippet: r.mechanism,
-      badge: '保養與防護',
-      section: 'maintenance',
+    ...mnt.prehabRegions.map(r => ({
+      title: `傷痛防護：${r.label}`, snippet: r.mechanism, badge: '保養防護', section: 'maintenance',
       onSelect: () => { activePrehab = r.id; renderPrehabMap(); }
     })),
-    ...KNOWLEDGE.supplements.map(s => ({
-      title: `補劑實證：${s.name}`,
-      snippet: `${s.dose} — ${s.climbingFit}`,
-      badge: s.tierLabel,
-      section: 'nutrition',
+    ...nut.supplements.map(s => ({
+      title: `補劑實證：${s.name}`, snippet: `${s.dose} — ${s.climbingFit}`, badge: s.tierLabel, section: 'nutrition',
       onSelect: () => { activeSuppTier = s.tier; renderSupplements(); }
     })),
-    ...KNOWLEDGE.grips.map(g => ({
-      title: `抓握力學：${g.name}`,
-      snippet: `PIP ${g.pipAngle} — ${g.mechanics}`,
-      badge: '攀岩知識',
-      section: 'climbing'
+    ...clm.grips.map(g => ({
+      title: `抓握力學：${g.name}`, snippet: `PIP ${g.pipAngle} — ${g.mechanics}`, badge: '攀岩知識', section: 'climbing'
     })),
-    ...Object.entries(TRAINING.goalTemplates).map(([k, t]) => ({
-      title: `訓練課表範本：${t.name}`,
-      snippet: t.principle,
-      badge: '訓練安排',
-      section: 'training',
+    ...Object.entries(trn.goalTemplates).map(([k, t]) => ({
+      title: `訓練課表範本：${t.name}`, snippet: t.principle, badge: '體能訓練', section: 'training',
       onSelect: () => { activeGoal = k; renderGoalTemplates(); }
     })),
-    ...KNOWLEDGE.papers.map(p => ({
-      title: p.title,
-      snippet: p.takeaway,
-      badge: `論文 ${p.year}`,
-      section: 'papers',
+    ...pap.papers.map(p => ({
+      title: p.title, snippet: p.takeaway, badge: `論文 ${p.year}`, section: 'papers',
       onSelect: () => {
         activePaperCat = 'all';
         renderPaperFilters();
-        if (paperSearch) paperSearch.value = p.title.split('·')[0].trim();
+        paperSearch.value = p.title.split('·')[0].trim();
         renderPapers();
       }
     }))
   ];
 
   function openSearch() {
-    if (!searchModal) return;
     searchModal.classList.add('is-open');
-    if (searchInput) {
-      searchInput.value = '';
-      searchInput.focus();
-    }
+    searchInput.value = '';
+    searchInput.focus();
     renderSearchResults('');
   }
-
   function closeSearch() {
-    searchModal?.classList.remove('is-open');
+    searchModal.classList.remove('is-open');
   }
-
   function renderSearchResults(query) {
-    if (!searchResults) return;
     const q = query.trim().toLowerCase();
     const matches = q
       ? searchIndex.filter(item => (item.title + ' ' + item.snippet + ' ' + item.badge).toLowerCase().includes(q)).slice(0, 14)
@@ -921,7 +950,7 @@
           <span class="search-result-title">${m.title}</span>
           <span class="tag" style="flex-shrink:0;">${m.badge}</span>
         </div>
-        <span class="search-result-snippet">${m.snippet.slice(0, 110)}${m.snippet.length > 110 ? '…' : ''}</span>
+        <span class="search-result-snippet">${m.snippet.slice(0, 108)}${m.snippet.length > 108 ? '…' : ''}</span>
       </button>
     `).join('');
 
@@ -937,18 +966,13 @@
 
   document.getElementById('open-search')?.addEventListener('click', openSearch);
   document.getElementById('close-search')?.addEventListener('click', closeSearch);
-  searchModal?.addEventListener('click', e => {
-    if (e.target === searchModal) closeSearch();
-  });
+  searchModal?.addEventListener('click', e => { if (e.target === searchModal) closeSearch(); });
   searchInput?.addEventListener('input', e => renderSearchResults(e.target.value));
-
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      openSearch();
+      e.preventDefault(); openSearch();
     } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
-      e.preventDefault();
-      openSearch();
+      e.preventDefault(); openSearch();
     } else if (e.key === 'Escape' && searchModal?.classList.contains('is-open')) {
       closeSearch();
     }
