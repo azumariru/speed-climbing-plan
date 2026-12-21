@@ -433,6 +433,76 @@
       "journal": "Sports / MDPI",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11036226/",
       "takeaway": "超音波量化 7 種核心動作對腹橫肌、腹內斜肌與多裂肌之活化：鳥狗式與側棒式並列第一（顯著勝過普通棒式 p<0.001），其次為死蟲式與野獸爬行。"
+    },
+    {
+      "id": 61, "category": "maintenance", "year": 2023,
+      "title": "Schöffl et al. (2023) · Wrist Injuries in Climbers (2-Year Clinical Outcomes)",
+      "journal": "American Journal of Sports Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37800447/",
+      "takeaway": "追蹤 69 名攀岩者 78 例腕傷（69.2% 慢性過勞、尺側傷害居冠）：保守與手術後 PRWE 由 53.6 降至 10.3（p<0.001），但延遲就醫越久預後越差（r=-0.351）。"
+    },
+    {
+      "id": 62, "category": "climbing", "year": 2023,
+      "title": "Ferrer-Uris et al. (2023) · Forearm Muscle Coordination in Sloper vs. Crimp Dead-Hangs",
+      "journal": "PeerJ",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10249616/",
+      "takeaway": "25 名攀岩者肌電實驗證實：斜點（Sloper）可承受最高絕對負荷並最強烈徵召 FCR 屈腕肌（d≥1.05），但 EDC 伸指拮抗活性較低，斜點訓練需同步補強腕穩定與伸肌平衡。"
+    },
+    {
+      "id": 63, "category": "maintenance", "year": 2022,
+      "title": "Asmus et al. (2022) · Wrist Brace Increases Weight-Bearing Capacity in TFCC Lesions",
+      "journal": "Journal of Hand Therapy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34011468/",
+      "takeaway": "23 名關節鏡確診 TFCC 傷患撐壓測試：患側負重遠低於健側（16 vs 36 kg），配戴尺側穩定護腕（WristWidget）可立即將相對撐壓能力由 48% 提升至 59%。"
+    },
+    {
+      "id": 64, "category": "maintenance", "year": 2021,
+      "title": "Chen (2021) · Wrist Sensorimotor Rehabilitation Program (WSRP) for TFCC Injuries",
+      "journal": "Hand Therapy",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584051/",
+      "takeaway": "四階段 TFCC 感覺動作復健（針對旋前方肌 PQ、尺側伸腕肌 ECU、飛鏢投擲平面 DTM 與 PNF）：100% 疼痛達顯著改善（d=2.81），握力與撐壓負重大幅回升。"
+    },
+    {
+      "id": 65, "category": "maintenance", "year": 2023,
+      "title": "Zaheer & Ahmed (2023) · Neurodynamic Techniques for Carpal Tunnel Syndrome (Meta-Analysis)",
+      "journal": "Journal of Clinical Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419623/",
+      "takeaway": "統合 12 項 RCT（1,003 人）證實：神經動力學滑動技術可顯著降低腕隧道症狀嚴重度（MD=-1.20）與功能障礙（MD=-1.06, p<0.00001），並改善正中神經傳導速度。"
+    },
+    {
+      "id": 66, "category": "climbing", "year": 2025,
+      "title": "Swinarska et al. (2025) · Anxiety Levels & Physiological Responses in Top-Rope vs. Lead Climbing",
+      "journal": "BMC Sports Science, Medicine and Rehabilitation",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12859972/",
+      "takeaway": "實測 100 名攀岩者：先鋒狀態焦慮顯著高於頂繩（STAI 40.1 vs 33.1, p<0.0001），46% 在先鋒達高焦慮（頂繩僅 9%），直接放大心率與過度抓握耗能。"
+    },
+    {
+      "id": 67, "category": "climbing", "year": 2024,
+      "title": "Luis-del Campo, Morenas Martín, Musculus & Raab (2024) · Embodied Planning in Climbing",
+      "journal": "Frontiers in Psychology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10911288/",
+      "takeaway": "眼動追蹤證實攀前視覺預覽凝視過的岩點，實攀時使用頻率高達未凝視岩點的 2 倍；高經驗攀岩者更少在無效岩點浪費凝視時間且動作更流暢。"
+    },
+    {
+      "id": 68, "category": "climbing", "year": 2017,
+      "title": "Seifert, Cordier, Orth, Courtine & Croft (2017) · Route Previewing Strategies & Fluency",
+      "journal": "PLoS ONE",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5404847/",
+      "takeaway": "結合眼動儀與 5 顆 IMU 定義四大讀線策略（片段式、由下而上、Z 字型、區塊序列法）；平均讀線 105.4 秒（74% 凝視落於岩點），掃描策略顯著影響流暢度。"
+    },
+    {
+      "id": 69, "category": "science", "year": 2021,
+      "title": "Chua, Jimenez-Diaz, Lewthwaite, Kim & Wulf (2021) · External Attentional Focus Meta-Analysis",
+      "journal": "Psychological Bulletin",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34843301/",
+      "takeaway": "統合 73 篇表現、40 篇學習與 12 篇肌電研究：外部專注（如「把腳尖輕放在點上」）在表現、學習保留與降低無效肌電負荷（g=0.833）全面勝過內部專注。"
+    },
+    {
+      "id": 70, "category": "recovery", "year": 2023,
+      "title": "Balban, Spiegel & Huberman et al. (2023) · Cyclic Sighing & Physiological Arousal RCT",
+      "journal": "Cell Reports Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/",
+      "takeaway": "隨機對照試驗證實每日 5 分鐘強調延長吐氣的「循環生理嘆息（雙吸長吐）」在改善情緒與降低基礎呼吸頻率／生理喚起度上顯著勝過正念冥想（p<0.05）。"
     }
   ]
 }

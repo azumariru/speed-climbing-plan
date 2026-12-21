@@ -63,6 +63,26 @@
       "paperCount": 0,
       "summary": "依據關節相鄰假說拆解踝髖卡關如何害腰椎代償；提供貼牆背屈、仰躺抱膝、90/90 自評表，以及寬彈力帶距骨後滑、髖關節囊鬆動與動作啟動整合 SOP。",
       "highlights": ["關節相鄰假說", "寬彈力帶關節鬆動", "筋膜槍禁區守則"]
+    },
+    {
+      "id": "wrist_tfcc",
+      "category": "手腕 TFCC 與前臂神經",
+      "tone": "warning",
+      "title": "手腕 TFCC、尺側腕痛與前臂神經滑動實證指南（12 週護腕課表）",
+      "path": "docs/wrist_tfcc_forearm_guide.md",
+      "paperCount": 14,
+      "summary": "解析斜點（Sloper）／撐壓（Mantle）腕部負荷、尺窩壓痛（Fovea Sign）與撐壓自評、WristWidget 護腕撐壓提升實證（48%→59%）、四階段感覺動作復健（WSRP）與正中／尺神經滑動 SOP。",
+      "highlights": ["TFCC 撐壓實證", "ECU／DTM 復健", "14 篇論文實證"]
+    },
+    {
+      "id": "psychology_cognition",
+      "category": "心理抗壓與視覺讀線",
+      "tone": "success",
+      "title": "攀岩墜落恐懼、焦慮調控與視覺讀線認知科學指南（8–12 週）",
+      "path": "docs/climbing_psychology_route_reading_guide.md",
+      "paperCount": 22,
+      "summary": "拆解先鋒焦慮如何誘發過度抓握（Over-gripping）與眼動窄化、四大讀線策略與具身動覺預演、5 階段漸進墜落暴露 SOP、外部專注力統合分析與循環生理嘆息呼吸降頻。",
+      "highlights": ["5 階段墜落訓練", "眼動讀線四大策略", "22 篇論文實證"]
     }
   ]
 }
