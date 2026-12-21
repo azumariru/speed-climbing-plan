@@ -643,6 +643,76 @@
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11582915/",
       "takeaway": "統整高海拔（>2,500 m）攀登代謝需求（40–70 kcal/kg/day、攀登日碳水 ≥6 g/kg/day、補水 400–800 mL/hr 含 0.5–1.0 g Na/L），並提出對抗高山厭食與低溫凍硬點心的實戰補給策略。"
+    },
+    {
+      "id": 91, "category": "training", "year": 2022,
+      "title": "Devise, Lechaptois, Berton & Vigouroux (2022) · Hangboard Training Intensities (F100/F80/F60) RCT",
+      "journal": "Frontiers in Sports and Active Living",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9039162/",
+      "takeaway": "54 名進階攀岩者 4 週 RCT：F100 最大指力 +14.3% 但耐力未升；F80 間歇重複（70% 掉幅停組）同步提升最大指力 +12.4%、抗疲勞 Stamina（29.5%→60.4%）與 Endurance（63.2%→79.2%）；F60 專攻耐力但不顯著增最大力。"
+    },
+    {
+      "id": 92, "category": "science", "year": 2021,
+      "title": "Giles et al. (2021) · An All-Out Test to Determine Finger Flexor Critical Force in Rock Climbers",
+      "journal": "Int J Sports Physiol Perform (IJSPP)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33647876/",
+      "takeaway": "實測 129 名攀岩者建立 4 分鐘 7:3 全力指力測試：相對體重臨界力 CF 解釋 61% 先鋒與 26% 抱石表現，無氧儲備 W' 解釋 34% 抱石與 7% 先鋒表現，兩者合併模型可解釋 66% 先鋒與 44% 抱石成績。"
+    },
+    {
+      "id": 93, "category": "training", "year": 2019,
+      "title": "Levernier & Laffaye (2019) · 4 Weeks of Finger Grip Training Increases RFD & Maximal Force in Elite Climbers",
+      "journal": "Journal of Strength and Conditioning Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28945641/",
+      "takeaway": "法國國家隊菁英 4 週對照試驗：每週 2 次單手小點高張力訓練使前 200 ms 快速發力率 RFD 顯著飆升 +27.5–32%、開放抓最大力 +8%，且早期 RFD 神經增益可跨握法遷移至捏點表現。"
+    },
+    {
+      "id": 94, "category": "climbing", "year": 2022,
+      "title": "Labott et al. (2022) · Validity & Reliability of the Tindeq Progressor Commercial Force Sensor",
+      "journal": "Frontiers in Sports and Active Living",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9353027/",
+      "takeaway": "以 Kistler 實驗室測力板為基準驗證便攜式 Tindeq Progressor 測力計：單手指力拉與單臂鎖定之裝置間效度達 ICC=0.99，日內信度 ICC=0.90–0.98、日間再測信度 ICC=0.95–0.98，適用長期縱向訓練監控。"
+    },
+    {
+      "id": 95, "category": "climbing", "year": 2025,
+      "title": "Berta, Michailov et al. (2025) · Validity & Normative Scores of Finger Strength & Endurance in 307 Climbers",
+      "journal": "Journal of Sports Sciences",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39754511/",
+      "takeaway": "大樣本實測 185 男與 122 女攀岩者：最大指力解釋 68%（男）與 64%（女）攀登表現（間歇耐力佔 28–34%），且傳統死吊秒數有 65–80% 取決於最大指力而非純耐力；體重標準化後男女指力與耐力無顯著差異。"
+    },
+    {
+      "id": 96, "category": "climbing", "year": 2009,
+      "title": "Förster, Penka, Bösl & Schöffl (2009) · Climber's Back: Thoracolumbar Spine Form & Mobility in High-Ability Climbers",
+      "journal": "International Journal of Sports Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18651371/",
+      "takeaway": "以 SpinalMouse 量測 80 名競技男性攀岩者 vs 34 名休閒對照組：競技組與頂尖組站立胸椎後凸顯著更大並呈等級劑量效應，且與胸肌縮短及腰椎前凸代償高度相關。"
+    },
+    {
+      "id": 97, "category": "maintenance", "year": 2020,
+      "title": "Tsiringakis et al. (2020) · Motor Control Training of Deep Neck Flexors with Biofeedback (Meta-Analysis)",
+      "journal": "Musculoskeletal Science and Practice",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32827852/",
+      "takeaway": "系統回顧 17 篇（10 篇量化統合）：低負荷深層頸屈肌動作控制訓練在減輕頸痛（Hedges' g=0.323）與改善頸部失能（g=0.401）顯著優於一般頸部肌力耐力訓練。"
+    },
+    {
+      "id": 98, "category": "maintenance", "year": 2025,
+      "title": "Robles-Pérez et al. (2025) · Thoracic Manual Therapy With or Without Exercise for Subacromial Pain Syndrome",
+      "journal": "Healthcare (Basel)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12523727/",
+      "takeaway": "PRISMA 系統回顧 7 篇 RCT（n=393）證實區域相依性：在肩部復健加入胸椎鬆動與胸椎伸展運動，能顯著改善肩峰下疼痛症候群之短期疼痛、失能與過頭活動度。"
+    },
+    {
+      "id": 99, "category": "science", "year": 2006,
+      "title": "Li & Laskin (2006) · Influences of Ventilation on Maximal Isometric Force of the Finger Flexors",
+      "journal": "Muscle & Nerve",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16770794/",
+      "takeaway": "直接量測最大等長指屈肌握力：動態強制呼氣較強制吸氣顯著提升最大指力約 10%，且 Valsalva 憋氣相較強制呼氣並無任何額外指力增益，支持攀岩發力以短促吐氣取代長時間憋氣。"
+    },
+    {
+      "id": 100, "category": "science", "year": 2025,
+      "title": "Ristovski et al. (2025) · Acute Effects of Diaphragmatic Breathing on Trunk, Thoracic & Shoulder Mobility (RCT)",
+      "journal": "Journal of Functional Morphology and Kinesiology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12452328/",
+      "takeaway": "隨機對照試驗（n=26）證實仰躺夾球慢速橫膈呼吸（3–4s 吸／5–7s 吐）單次介入即顯著提升胸廓擴張 +22.2%、胸椎旋轉 +21.7–23.3%、肩帶活動度 +20.2–21.5% 與用力肺活量 +4.7%（p≤0.01）。"
     }
   ]
 }

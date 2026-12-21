@@ -66,6 +66,17 @@
       "highlights": ["動態+等長雙軌", "超音波排行實證", "12 週抗動作課表"]
     },
     {
+      "id": "fingerboard_rfd_cf",
+      "group": "strength",
+      "category": "指力週期、RFD 與臨界力",
+      "tone": "primary",
+      "title": "指力板週期化、RFD 快速發力與臨界力（CF）訓練實證全攻略（12 週課表）",
+      "path": "docs/finger_board_rfd_critical_force_guide.md",
+      "paperCount": 32,
+      "summary": "系統比較 Max Hangs、MED 微邊、Ballistic RFD、7:3 Repeaters 與低強度肌腱微刺激五大模式，整合 NIRS 前臂氧合、4 分鐘臨界力（CF / CF_min / W'）自測判讀、No-Hang vs 雙手懸吊力學、掉幅 >10% 停課準則與抱石／先鋒／全能 12 週週期課表。",
+      "highlights": ["五大指力模式實證", "4 分鐘 CF 與 W' 自測", "抱石/先鋒 12 週課表"]
+    },
+    {
       "id": "pulley_rehab_campus",
       "group": "rehab",
       "category": "滑車復健與校園板進階",
@@ -75,6 +86,17 @@
       "paperCount": 30,
       "summary": "解析全捏點 36 倍 A2 負荷與離心衝擊機轉、Schöffl Grade 1–4 分級與動態超音波 TB 距離閾值、PPS 保護環（4.4→2.3 mm）vs H-Taping 實證、Phase 1–5 復健課表（LSI ≥90–95% 門檻）與校園板 RFD 安全進階規範。",
       "highlights": ["超音波 TB 閾值／PPS", "Phase 1–5 與 LSI 門檻", "校園板安全進階"]
+    },
+    {
+      "id": "neck_thoracic_breathing",
+      "group": "rehab",
+      "category": "頸胸椎與呼吸力學",
+      "tone": "teal",
+      "title": "確保者頸椎（Belayer's Neck）、胸椎活動度與呼吸力學實證指南（12 週）",
+      "path": "docs/neck_thoracic_belayer_posture_guide.md",
+      "paperCount": 29,
+      "summary": "解析長時間仰頭確保致傷力學、稜鏡確保眼鏡實證與安全切換 SOP、IFOMPT／Wainner 頸椎紅旗分流、「攀岩背」胸椎後凸對過頭舉臂（-23.6°）與通氣效率之衝擊、橫膈呼吸 vs Valsalva 指力實證（+10%），附 5 項自測基準、確保 2 分鐘微保養與 12 週整合課表。",
+      "highlights": ["稜鏡眼鏡與紅旗分流", "攀岩背肩胸連動", "動態呼氣＋29 篇實證"]
     },
     {
       "id": "knee_meniscus",
