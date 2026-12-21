@@ -25,14 +25,53 @@
   updateThemeLabel();
 
   /* ------------------------------------------------------------------------
-     2. Primary Section Navigation & Hash Routing
+     2. Primary + Sub-Tab Navigation & Deep Hash Routing (section/subtab/item)
      ------------------------------------------------------------------------ */
   const navTabs = document.querySelectorAll('.nav-tab[data-section]');
   const sectionViews = document.querySelectorAll('.section-view');
   const validSections = new Set(Array.from(navTabs).map(t => t.dataset.section));
+  const activeSubtabs = {};
+  const routeHooks = {};
 
-  function navigateTo(sectionId, pushHash = true) {
+  function getDefaultSubtab(sectionId) {
+    const firstBtn = document.querySelector(`.subnav-bar[data-subnav="${sectionId}"] .subnav-btn`);
+    return firstBtn ? firstBtn.dataset.subtab : null;
+  }
+
+  function setSubtab(sectionId, subtabId, itemId = null, pushHash = true) {
+    const bar = document.querySelector(`.subnav-bar[data-subnav="${sectionId}"]`);
+    if (!bar) return;
+    const btns = Array.from(bar.querySelectorAll('.subnav-btn'));
+    const valid = btns.map(b => b.dataset.subtab);
+    const chosen = valid.includes(subtabId) ? subtabId : (activeSubtabs[sectionId] || valid[0]);
+    activeSubtabs[sectionId] = chosen;
+
+    btns.forEach(btn => {
+      const isAct = btn.dataset.subtab === chosen;
+      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      if (isAct) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+
+    document.querySelectorAll(`#sec-${sectionId} .sub-view`).forEach(view => {
+      view.classList.toggle('is-active', view.dataset.subview === `${sectionId}/${chosen}`);
+    });
+
+    const hook = routeHooks[`${sectionId}/${chosen}`];
+    if (typeof hook === 'function') hook(itemId);
+
+    if (pushHash) {
+      const hashStr = itemId ? `#${sectionId}/${chosen}/${itemId}` : `#${sectionId}/${chosen}`;
+      if (location.hash !== hashStr) history.replaceState(null, '', hashStr);
+    }
+  }
+
+  function navigateTo(route, pushHash = true) {
+    const parts = String(route || 'overview').replace(/^#/, '').split('/').filter(Boolean);
+    let sectionId = parts[0] || 'overview';
     if (!validSections.has(sectionId)) sectionId = 'overview';
+    const subtabId = parts[1] || activeSubtabs[sectionId] || getDefaultSubtab(sectionId);
+    const itemId = parts[2] || null;
+
     navTabs.forEach(tab => {
       const active = tab.dataset.section === sectionId;
       tab.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -43,23 +82,34 @@
     sectionViews.forEach(sec => {
       sec.classList.toggle('is-active', sec.id === 'sec-' + sectionId);
     });
-    if (pushHash && location.hash !== '#' + sectionId) {
-      history.replaceState(null, '', '#' + sectionId);
+
+    if (subtabId) {
+      setSubtab(sectionId, subtabId, itemId, pushHash);
+    } else if (pushHash) {
+      const hashStr = '#' + sectionId;
+      if (location.hash !== hashStr) history.replaceState(null, '', hashStr);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   navTabs.forEach(tab => tab.addEventListener('click', () => navigateTo(tab.dataset.section)));
+  document.querySelectorAll('.subnav-bar[data-subnav]').forEach(bar => {
+    const secId = bar.dataset.subnav;
+    bar.addEventListener('click', e => {
+      const btn = e.target.closest('.subnav-btn[data-subtab]');
+      if (!btn) return;
+      setSubtab(secId, btn.dataset.subtab, null, true);
+    });
+  });
+
   document.addEventListener('click', e => {
     const jumpEl = e.target.closest('[data-jump]');
     if (jumpEl) navigateTo(jumpEl.dataset.jump);
   });
   window.addEventListener('hashchange', () => {
-    const id = location.hash.replace('#', '');
-    if (validSections.has(id)) navigateTo(id, false);
+    const h = location.hash.replace(/^#/, '');
+    if (h) navigateTo(h, false);
   });
-  const initHash = location.hash.replace('#', '');
-  if (validSections.has(initHash)) navigateTo(initHash, false);
 
   /* ------------------------------------------------------------------------
      3. Parallel Load of Modular data/*.json Modules
@@ -97,16 +147,33 @@
   // Update footer version & nav badges
   const navPaperCount = document.getElementById('nav-paper-count');
   if (navPaperCount) navPaperCount.textContent = String(DATA.papers.papers.length);
-  const navGuideCount = document.getElementById('nav-guide-count');
-  if (navGuideCount) navGuideCount.textContent = String(DATA.guides.guides.length);
   const footerMeta = document.getElementById('footer-meta');
   if (footerMeta) {
     footerMeta.textContent = `v${DATA.manifest.version} · 更新於 ${DATA.manifest.lastUpdated} · 本機運算不收集個資`;
   }
 
   /* ------------------------------------------------------------------------
-     4. Overview: 6-Pillar Atlas
+     4. Overview: Quick Scenario Launcher & 6-Pillar Atlas
      ------------------------------------------------------------------------ */
+  const scenariosEl = document.getElementById('quick-scenarios-grid');
+  if (scenariosEl && Array.isArray(DATA.manifest.quickScenarios)) {
+    scenariosEl.innerHTML = DATA.manifest.quickScenarios.map(s => `
+      <article class="card card-interactive stack-sm" data-jump="${s.route}" tabindex="0" role="button" aria-label="${s.title}" style="display:flex;flex-direction:column;">
+        <span class="tag tag-${s.tone}" style="align-self:flex-start;">${s.tag}</span>
+        <h3 class="card-title">${s.title}</h3>
+        <p class="card-body">${s.desc}</p>
+        <div style="padding-top:0.5rem;margin-top:auto;font-size:0.8rem;font-weight:700;color:var(--accent-primary);">立即前往 →</div>
+      </article>
+    `).join('');
+
+    scenariosEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('[data-jump]');
+        if (card) { e.preventDefault(); navigateTo(card.dataset.jump); }
+      }
+    });
+  }
+
   const atlasEl = document.getElementById('pillar-atlas');
   if (atlasEl) {
     atlasEl.innerHTML = DATA.manifest.pillars.map(p => `
@@ -484,18 +551,21 @@
   `).join('');
 
   let activePrehab = mnt.prehabRegions[0].id;
+  let onPrehabRegionChanged = null;
   const prehabSel = document.getElementById('prehab-selector');
   const prehabDetail = document.getElementById('prehab-detail');
 
-  function renderPrehabMap() {
+  function renderPrehabMap(triggerGuide = false) {
     prehabSel.innerHTML = mnt.prehabRegions.map(r => `
-      <button class="seg-btn" aria-pressed="${r.id === activePrehab}" data-region="${r.id}">${r.label}</button>
+      <button class="seg-btn" aria-pressed="${r.id === activePrehab}" data-region="${r.id}">${r.shortLabel || r.label}</button>
     `).join('');
 
     prehabSel.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => {
         activePrehab = btn.dataset.region;
-        renderPrehabMap();
+        renderPrehabMap(true);
+        const hashStr = `#maintenance/rehab/${activePrehab}`;
+        if (location.hash !== hashStr) history.replaceState(null, '', hashStr);
       });
     });
 
@@ -517,8 +587,11 @@
         </div>
       </div>
     `;
+    if (triggerGuide && typeof onPrehabRegionChanged === 'function') {
+      onPrehabRegionChanged(reg);
+    }
   }
-  renderPrehabMap();
+  renderPrehabMap(false);
 
   document.getElementById('safe-swaps-body').innerHTML = mnt.safeSwaps.map(s => `
     <tr>
@@ -827,18 +900,12 @@
   `).join('');
 
   /* ------------------------------------------------------------------------
-     10b. Deep-Dive Research Guides Section & Lightweight Markdown Reader
+     10b. v3.0 Inline Deep-Dive Markdown Reader + Auto-Generated Chapter TOC
      ------------------------------------------------------------------------ */
   const gData = DATA.guides;
-  document.getElementById('guides-eyebrow').textContent = gData.eyebrow;
-  document.getElementById('h-guides').textContent = `${gData.title}（${gData.guides.length} 篇）`;
-  document.getElementById('guides-lead').textContent = gData.lead;
-
-  const guideModal = document.getElementById('guide-modal');
-  const guideModalCat = document.getElementById('guide-modal-cat');
-  const guideModalTitle = document.getElementById('guide-modal-title');
-  const guideModalBody = document.getElementById('guide-modal-body');
-  const guideRawLink = document.getElementById('guide-raw-link');
+  const guideById = Object.fromEntries(gData.guides.map(g => [g.id, g]));
+  const guideContentCache = new Map();
+  let tocIdCounter = 0;
 
   function formatInlineMd(str) {
     return str
@@ -879,9 +946,10 @@
       });
   }
 
-  function renderMarkdownToHtml(md) {
+  function renderMarkdownToHtml(md, tocScope) {
     const lines = md.replace(/\r\n/g, '\n').split('\n');
     const out = [];
+    const toc = [];
     let i = 0;
     let inList = null;
 
@@ -932,12 +1000,24 @@
         continue;
       }
 
-      // Headings
+      // Headings (record H2 for clickable Chapter TOC)
       const hMatch = line.match(/^(#{1,4})\s+(.*)$/);
       if (hMatch) {
         closeList();
         const lvl = hMatch[1].length;
-        out.push(`<h${lvl}>${formatInlineMd(hMatch[2])}</h${lvl}>`);
+        const rawText = hMatch[2].trim();
+        if (lvl === 2) {
+          const hid = `${tocScope}-h2-${toc.length}`;
+          const plainLabel = rawText
+            .replace(/<[^>]+>/g, '')
+            .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+            .replace(/[*_`]/g, '')
+            .trim();
+          toc.push({ id: hid, label: plainLabel });
+          out.push(`<h2 id="${hid}">${formatInlineMd(rawText)}</h2>`);
+        } else {
+          out.push(`<h${lvl}>${formatInlineMd(rawText)}</h${lvl}>`);
+        }
         i++;
         continue;
       }
@@ -998,17 +1078,40 @@
       i++;
     }
     closeList();
-    return out.join('\n');
+    return { html: out.join('\n'), toc };
   }
 
-  const guideContentCache = new Map();
+  async function renderInlineGuide(container, guideId) {
+    if (!container) return;
+    const guide = guideById[guideId];
+    if (!guide) {
+      container.innerHTML = '';
+      return;
+    }
 
-  async function openGuideReader(guide) {
-    guideModalCat.textContent = guide.category;
-    guideModalTitle.textContent = guide.title;
-    guideRawLink.href = guide.path;
-    guideModalBody.innerHTML = '<p>正在載入專題全文…</p>';
-    guideModal.classList.add('is-open');
+    const token = String(++tocIdCounter);
+    container.dataset.renderToken = token;
+    container.dataset.loadedGuide = guideId;
+
+    container.innerHTML = `
+      <article class="inline-guide-shell">
+        <div class="inline-guide-header">
+          <div class="stack-sm" style="min-width:0;flex:1;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
+              <span class="tag tag-${guide.tone}">${guide.category}</span>
+              ${guide.paperCount > 0 ? `<span class="mono card-meta">${guide.paperCount} 篇同儕審查文獻</span>` : '<span class="mono card-meta">實務評估與鬆動指南</span>'}
+            </div>
+            <h3 class="card-title" style="font-size:1.12rem;">${guide.title}</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+              ${(guide.highlights || []).map(h => `<span class="tag">${h}</span>`).join('')}
+            </div>
+          </div>
+          <a href="${guide.path}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary no-print" style="flex-shrink:0;">原始 MD ↗</a>
+        </div>
+        <div class="inline-guide-body md-prose"><p>正在載入實證專題全文…</p></div>
+      </article>
+    `;
+
     try {
       let mdText = guideContentCache.get(guide.id) || null;
       if (!mdText) {
@@ -1026,76 +1129,151 @@
         mdText = await res.text();
       }
       guideContentCache.set(guide.id, mdText);
-      guideModalBody.innerHTML = renderMarkdownToHtml(mdText);
-      guideModalBody.scrollTop = 0;
+
+      // Guard against stale async completion if user switched selection rapidly
+      if (container.dataset.renderToken !== token) return;
+
+      const tocScope = `g${token}`;
+      const { html, toc } = renderMarkdownToHtml(mdText, tocScope);
+      const tocHtml = toc.length > 0 ? `
+        <div class="guide-toc-bar no-print">
+          <div class="guide-toc-title">快速章節目錄（點擊直接跳轉）</div>
+          <div class="guide-toc-list">
+            ${toc.map(item => `<button type="button" class="guide-toc-btn" data-toc-target="${item.id}">${item.label}</button>`).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const shell = container.querySelector('.inline-guide-shell');
+      const bodyEl = container.querySelector('.inline-guide-body');
+      if (shell && bodyEl) {
+        if (tocHtml) bodyEl.insertAdjacentHTML('beforebegin', tocHtml);
+        bodyEl.innerHTML = html;
+        shell.querySelectorAll('.guide-toc-btn[data-toc-target]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = document.getElementById(btn.dataset.tocTarget);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
     } catch (err) {
-      guideModalBody.innerHTML = `<p style="color:var(--status-danger);">載入全文失敗（${err.message}），請直接前往 GitHub 檢視 <code>${guide.path}</code>。</p>`;
+      if (container.dataset.renderToken !== token) return;
+      const bodyEl = container.querySelector('.inline-guide-body');
+      if (bodyEl) {
+        bodyEl.innerHTML = `<p style="color:var(--status-danger);">載入全文失敗（${err.message}），請直接前往 GitHub 檢視 <code>${guide.path}</code>。</p>`;
+      }
     }
   }
 
-  function closeGuideReader() {
-    guideModal?.classList.remove('is-open');
+  function mountGuideSelector(selectorId, readerId, items, routePrefix) {
+    const selEl = document.getElementById(selectorId);
+    const readerEl = document.getElementById(readerId);
+    if (!selEl || !readerEl || !Array.isArray(items) || items.length === 0) return null;
+
+    let activeId = items[0].id;
+    let mounted = false;
+
+    function selectItem(id, updateHash = false) {
+      const match = items.find(it => it.id === id) || items[0];
+      activeId = match.id;
+      selEl.innerHTML = items.map(it => `
+        <button class="seg-btn" aria-pressed="${it.id === activeId}" data-item-id="${it.id}">${it.label}</button>
+      `).join('');
+      selEl.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => selectItem(btn.dataset.itemId, true));
+      });
+
+      if (!mounted || readerEl.dataset.loadedGuide !== activeId) {
+        mounted = true;
+        renderInlineGuide(readerEl, activeId);
+      }
+      if (updateHash) {
+        const hashStr = `#${routePrefix}/${activeId}`;
+        if (location.hash !== hashStr) history.replaceState(null, '', hashStr);
+      }
+    }
+
+    routeHooks[routePrefix] = itemId => selectItem(itemId || activeId, false);
+    return { selectItem };
   }
-  document.getElementById('close-guide')?.addEventListener('click', closeGuideReader);
-  guideModal?.addEventListener('click', e => { if (e.target === guideModal) closeGuideReader(); });
 
-  const guidesGrid = document.getElementById('guides-grid');
-  const guideFilter = document.getElementById('guide-filter');
-  let activeGuideGroup = 'all';
+  // Mount v3.0 Domain Guide Slots
+  const placements = gData.placements || {};
+  mountGuideSelector('training-muscles-selector', 'training-muscles-reader', placements.training_muscles || [], 'training/muscles');
+  mountGuideSelector('climbing-outdoor-selector', 'climbing-outdoor-reader', placements.climbing_outdoor || [], 'climbing/outdoor');
+  mountGuideSelector('climbing-pop-selector', 'climbing-pop-reader', placements.climbing_populations || [], 'climbing/populations');
 
-  function renderGuideFilters() {
-    if (!guideFilter || !Array.isArray(gData.groups)) return;
-    guideFilter.innerHTML = gData.groups.map(grp => {
-      const cnt = grp.id === 'all'
-        ? gData.guides.length
-        : gData.guides.filter(g => g.group === grp.id).length;
-      return `<button class="seg-btn ${activeGuideGroup === grp.id ? 'is-active' : ''}" data-ggrp="${grp.id}">${grp.label} (${cnt})</button>`;
-    }).join('');
-  }
+  // Single-guide sub-tabs (load lazily when entered)
+  routeHooks['training/peaking'] = () => {
+    const el = document.getElementById('training-peaking-reader');
+    const first = (placements.training_peaking || [])[0];
+    if (el && first && el.dataset.loadedGuide !== first.id) renderInlineGuide(el, first.id);
+  };
+  routeHooks['climbing/tactics'] = () => {
+    const el = document.getElementById('climbing-tactics-reader');
+    const first = (placements.climbing_tactics || [])[0];
+    if (el && first && el.dataset.loadedGuide !== first.id) renderInlineGuide(el, first.id);
+  };
 
-  function renderGuidesGrid() {
-    const list = gData.guides
-      .map((g, idx) => ({ g, idx }))
-      .filter(({ g }) => activeGuideGroup === 'all' || g.group === activeGuideGroup);
-    guidesGrid.innerHTML = list.map(({ g, idx }) => `
-      <article class="card card-interactive stack-sm" data-guide-idx="${idx}" tabindex="0" role="button" style="display:flex;flex-direction:column;">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.4rem;">
-          <span class="tag tag-${g.tone}">${g.category}</span>
-          ${g.paperCount > 0 ? `<span class="mono card-meta">${g.paperCount} 篇文獻</span>` : '<span class="mono card-meta">實務評估指南</span>'}
-        </div>
-        <h3 class="card-title">${g.title}</h3>
-        <p class="card-body">${g.summary}</p>
-        <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.2rem;">
-          ${g.highlights.map(h => `<span class="tag">${h}</span>`).join('')}
-        </div>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.45rem;padding-top:0.65rem;border-top:1px solid var(--border-subtle);margin-top:auto;">
-          <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${g.path}</span>
-          <span style="font-size:0.82rem;font-weight:700;color:var(--accent-primary);white-space:nowrap;">閱讀全文 →</span>
-        </div>
-      </article>
+  // Maintenance > Mobility (6 mobility guides + built-in 'daily' 10-min timer & checklist)
+  const mobilityItems = [
+    ...(placements.maintenance_mobility || []),
+    { id: 'daily', label: '每日 10 分鐘打卡＋計時器' }
+  ];
+  const mobSelEl = document.getElementById('mobility-selector');
+  const mobReaderEl = document.getElementById('mobility-guide-reader');
+  const mobDailyEl = document.getElementById('mobility-daily-panel');
+  let activeMobId = mobilityItems[0]?.id || 'ankle_hip_mob';
+
+  function selectMobilityItem(id, updateHash = false) {
+    if (!mobSelEl) return;
+    const match = mobilityItems.find(it => it.id === id) || mobilityItems[0];
+    activeMobId = match.id;
+
+    mobSelEl.innerHTML = mobilityItems.map(it => `
+      <button class="seg-btn" aria-pressed="${it.id === activeMobId}" data-mob-item="${it.id}">${it.label}</button>
     `).join('');
-  }
+    mobSelEl.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => selectMobilityItem(btn.dataset.mobItem, true));
+    });
 
-  guideFilter?.addEventListener('click', e => {
-    const btn = e.target.closest('[data-ggrp]');
-    if (!btn) return;
-    activeGuideGroup = btn.dataset.ggrp;
-    renderGuideFilters();
-    renderGuidesGrid();
-  });
-  renderGuideFilters();
-  renderGuidesGrid();
-
-  guidesGrid.addEventListener('click', e => {
-    const card = e.target.closest('[data-guide-idx]');
-    if (card) openGuideReader(gData.guides[Number(card.dataset.guideIdx)]);
-  });
-  guidesGrid.addEventListener('keydown', e => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      const card = e.target.closest('[data-guide-idx]');
-      if (card) { e.preventDefault(); openGuideReader(gData.guides[Number(card.dataset.guideIdx)]); }
+    if (activeMobId === 'daily') {
+      if (mobReaderEl) mobReaderEl.style.display = 'none';
+      if (mobDailyEl) mobDailyEl.style.display = '';
+    } else {
+      if (mobDailyEl) mobDailyEl.style.display = 'none';
+      if (mobReaderEl) {
+        mobReaderEl.style.display = '';
+        if (mobReaderEl.dataset.loadedGuide !== activeMobId) {
+          renderInlineGuide(mobReaderEl, activeMobId);
+        }
+      }
     }
-  });
+
+    if (updateHash) {
+      const hashStr = `#maintenance/mobility/${activeMobId}`;
+      if (location.hash !== hashStr) history.replaceState(null, '', hashStr);
+    }
+  }
+  routeHooks['maintenance/mobility'] = itemId => selectMobilityItem(itemId || activeMobId, false);
+
+  // Maintenance > Rehab (10 Prehab Regions + linked full deep-dive rehab guide inline)
+  const prehabGuideEl = document.getElementById('prehab-guide-reader');
+  onPrehabRegionChanged = reg => {
+    if (prehabGuideEl && reg?.guideId) {
+      renderInlineGuide(prehabGuideEl, reg.guideId);
+    }
+  };
+  routeHooks['maintenance/rehab'] = itemId => {
+    if (itemId && mnt.prehabRegions.some(r => r.id === itemId)) {
+      activePrehab = itemId;
+    }
+    const reg = mnt.prehabRegions.find(r => r.id === activePrehab) || mnt.prehabRegions[0];
+    renderPrehabMap(false);
+    if (prehabGuideEl && reg?.guideId && prehabGuideEl.dataset.loadedGuide !== reg.guideId) {
+      renderInlineGuide(prehabGuideEl, reg.guideId);
+    }
+  };
 
   /* ------------------------------------------------------------------------
      11. Research Library (Dynamic from data/papers.json)
@@ -1162,37 +1340,35 @@
   paperSearch?.addEventListener('input', renderPapers);
 
   /* ------------------------------------------------------------------------
-     12. Global Instant Search Modal (Auto-indexed from all data/*.json)
+     12. Global Instant Search Modal (Routes Directly to Exact Sub-Tab & Guide)
      ------------------------------------------------------------------------ */
   const searchModal = document.getElementById('search-modal');
   const searchInput = document.getElementById('search-input');
   const searchResults = document.getElementById('search-results');
 
   const searchIndex = [
-    ...DATA.manifest.pillars.map(p => ({
-      title: p.title, snippet: p.desc, badge: '知識專區', section: p.id
+    ...(DATA.manifest.quickScenarios || []).map(s => ({
+      title: `情境快搜：${s.title}`, snippet: s.desc, badge: s.tag, route: s.route
     })),
     ...gData.guides.map(g => ({
-      title: `深度專題：${g.title}`, snippet: g.summary, badge: '專題長文', section: 'guides',
-      onSelect: () => openGuideReader(g)
+      title: `專題指南：${g.title}`, snippet: g.summary, badge: g.category, route: g.primaryRoute || 'training/muscles'
     })),
     ...mnt.prehabRegions.map(r => ({
-      title: `傷痛防護：${r.label}`, snippet: r.mechanism, badge: '保養防護', section: 'maintenance',
-      onSelect: () => { activePrehab = r.id; renderPrehabMap(); }
+      title: `傷痛復健：${r.label}`, snippet: r.mechanism.replace(/<[^>]+>/g, ''), badge: '保養防護', route: `maintenance/rehab/${r.id}`
     })),
     ...nut.supplements.map(s => ({
-      title: `補劑實證：${s.name}`, snippet: `${s.dose} — ${s.climbingFit}`, badge: s.tierLabel, section: 'nutrition',
+      title: `補劑實證：${s.name}`, snippet: `${s.dose} — ${s.climbingFit}`, badge: s.tierLabel, route: 'nutrition/supplements',
       onSelect: () => { activeSuppTier = s.tier; renderSupplements(); }
     })),
     ...clm.grips.map(g => ({
-      title: `抓握力學：${g.name}`, snippet: `PIP ${g.pipAngle} — ${g.mechanics}`, badge: '攀岩知識', section: 'climbing'
+      title: `抓握力學：${g.name}`, snippet: `PIP ${g.pipAngle} — ${g.mechanics}`, badge: '攀岩知識', route: 'climbing/biomechanics'
     })),
     ...Object.entries(trn.goalTemplates).map(([k, t]) => ({
-      title: `訓練課表範本：${t.name}`, snippet: t.principle, badge: '體能訓練', section: 'training',
+      title: `訓練課表範本：${t.name}`, snippet: t.principle, badge: '課表與週期', route: 'training/plans',
       onSelect: () => { activeGoal = k; renderGoalTemplates(); }
     })),
     ...pap.papers.map(p => ({
-      title: p.title, snippet: p.takeaway, badge: `論文 ${p.year}`, section: 'papers',
+      title: p.title, snippet: p.takeaway, badge: `論文 ${p.year}`, route: 'papers',
       onSelect: () => {
         activePaperCat = 'all';
         renderPaperFilters();
@@ -1236,7 +1412,7 @@
       btn.addEventListener('click', () => {
         const item = matches[idx];
         closeSearch();
-        navigateTo(item.section);
+        navigateTo(item.route);
         if (typeof item.onSelect === 'function') item.onSelect();
       });
     });
@@ -1252,8 +1428,11 @@
     } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
       e.preventDefault(); openSearch();
     } else if (e.key === 'Escape') {
-      if (guideModal?.classList.contains('is-open')) closeGuideReader();
-      else if (searchModal?.classList.contains('is-open')) closeSearch();
+      if (searchModal?.classList.contains('is-open')) closeSearch();
     }
   });
+
+  // Resolve initial URL hash route now that all domain selectors & hooks are mounted
+  const initHash = location.hash.replace(/^#/, '');
+  if (initHash) navigateTo(initHash, false);
 })();

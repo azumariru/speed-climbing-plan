@@ -35,15 +35,15 @@ speed-climbing-plan/
 ├── js/
 │   └── app.js                # 平行載入 data/*.json、渲染各模組、搜尋引擎與互動計算器
 ├── data/                     # ⭐ Sub-Agent 核心編輯區（每人認領一個領域檔）
-│   ├── manifest.json         # 站台標題、版本、更新日期、首頁 6 大模組卡片
+│   ├── manifest.json         # 站台標題、版本、更新日期、首頁今日情境快搜 (quickScenarios) 與 6 大模組卡片
 │   ├── science.json          # [Agent: 運動科學] 能量系統、F-V-P、肌腱力學、統計閱讀
 │   ├── training.json         # [Agent: 體能訓練] 週期化、紀錄方法論、6 大目標課表、通用 8 週範例、自測定義、年度藍圖
-│   ├── maintenance.json      # [Agent: 保養防護] RAMP 熱身、SMR 滾筒／筋膜槍、10 大解剖部位防護圖譜、安全替換、每日 10 分活動度
+│   ├── maintenance.json      # [Agent: 保養防護] RAMP 熱身、SMR 滾筒／筋膜槍、10 大解剖部位防護圖譜 (含 guideId)、安全替換、每日 10 分活動度
 │   ├── nutrition.json        # [Agent: 營養補劑] RED-S 警示、熱量蛋白試算預設、AIS/ISSN Tier A/B/C 補劑矩陣
 │   ├── recovery.json         # [Agent: 身體恢復] 睡眠共識、冰浴 vs 桑拿 vs Zone 2 決策矩陣
 │   ├── climbing.json         # [Agent: 攀岩專項] 三項生理光譜、抓握力學、戰術與臨界力、各級體能常模、速度亮點
-│   ├── guides.json           # [Coordinator 彙整] 深度專題長文索引（目前 18 篇，對應 docs/*.md 與 ankle_hip_mobility_guide.md）
-│   ├── guides/*.json         # [Auto-generated] 由 scripts/validate-data.mjs 自動同步，按篇懶載入（每篇 12–68 KB）
+│   ├── guides.json           # [Coordinator 彙整] 18 篇深度專題索引＋各子分頁歸屬配置 (placements & primaryRoute)
+│   ├── guides/*.json         # [Auto-generated] 由 scripts/validate-data.mjs 自動同步，按篇懶載入（每篇 8–69 KB）
 │   └── papers.json           # [Shared / Coordinator 彙整] 同儕審查論文總表（遞增整數 id，目前 120 篇）
 ├── docs/                     # ⭐ 深度專題長文區（每位研究 Agent 認領一個專題 .md，仿照既有格式）
 │   ├── climbing_upper_body_strength_guide.md

@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>攀岩運動科學與體能管理知識庫 · ClimbScience Lab</title>
-  <meta name="description" content="專為抱石、先鋒難度、戶外野攀與速度攀登岩友打造的實證體能管理知識庫：涵蓋能量代謝、F-V-P 力速分析、週期課表與科學紀錄法、十大傷痛防護圖譜、營養補劑計算、睡眠恢復、18 篇深度專題與 120 篇同儕審查論文。" />
+  <meta name="description" content="專為抱石、先鋒難度、戶外野攀與速度攀登岩友打造的實證體能管理知識庫：依肌群動作、活動度、傷痛復健、課表營養與攀岩專項分層索引，收錄 18 篇深度專題與 120 篇同儕審查論文。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2411c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='white'%3ECS%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=2.8.0" />
+  <link rel="stylesheet" href="css/styles.css?v=3.0.0" />
   <script>
     (function () {
       try {
@@ -37,7 +37,7 @@
       <div class="header-actions no-print">
         <button id="open-search" class="search-trigger" aria-label="開啟全站搜尋">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span class="search-label">搜尋知識、補劑、論文…</span>
+          <span class="search-label">搜尋練法、部位、補劑、論文…</span>
           <span class="kbd">/</span>
         </button>
         <button id="theme-toggle" class="icon-btn" aria-pressed="false">深色模式</button>
@@ -54,7 +54,6 @@
         <button class="nav-tab" role="tab" aria-selected="false" data-section="nutrition">營養補劑</button>
         <button class="nav-tab" role="tab" aria-selected="false" data-section="recovery">身體恢復</button>
         <button class="nav-tab" role="tab" aria-selected="false" data-section="climbing">攀岩知識</button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-section="guides">深度專題 <span id="nav-guide-count" class="nav-count">18</span></button>
         <button class="nav-tab" role="tab" aria-selected="false" data-section="papers">論文庫 <span id="nav-paper-count" class="nav-count">120</span></button>
       </div>
     </nav>
@@ -72,12 +71,12 @@
           <div class="eyebrow">EVIDENCE-BASED CLIMBING CONDITIONING · FOR ALL CLIMBERS</div>
           <h1 id="hero-heading">攀岩運動科學與體能管理全書</h1>
           <p class="hero-lead">
-            專為<strong>抱石、先鋒難度、戶外野攀與速度攀登</strong>岩友整理的實證知識庫。從能量代謝、週期化排課、科學訓練紀錄法、十大傷痛防護圖譜，到營養補劑劑量計算與睡眠恢復——每一項原則皆對照同儕審查論文，手機與電腦皆能流暢查閱。
+            專為<strong>抱石、先鋒難度、戶外野攀與速度攀登</strong>岩友打造的分層實證知識庫。直接從今日訓練需求或卡關部位切入——點選單一肌群／部位即可在頁內展開完整練法、章節目錄與 120 篇同儕審查論文依據。
           </p>
           <div class="hero-cta-row">
-            <button class="btn btn-primary" data-jump="training">規劃訓練課表與自測</button>
-            <button class="btn btn-secondary" data-jump="maintenance">傷痛防護與活動度計時</button>
-            <button class="btn btn-ghost" data-jump="papers">查閱同儕審查論文庫</button>
+            <button class="btn btn-primary" data-jump="training/muscles">找今日肌群練法</button>
+            <button class="btn btn-secondary" data-jump="maintenance/mobility">解活動度 / 查傷痛</button>
+            <button class="btn btn-ghost" data-jump="papers">查閱 120 篇論文庫</button>
           </div>
         </div>
 
@@ -118,41 +117,23 @@
         </div>
       </div>
 
-      <!-- Universal Interactive Tools Quick Bar -->
-      <div class="card stack-md">
-        <div>
-          <div class="eyebrow">INTERACTIVE TOOLKIT · 內建岩友實用互動工具（純本機運算不留個資）</div>
-          <h2 class="card-title" style="font-size:1.1rem;margin-top:0.2rem;">隨時輸入自己的體重與測試數據，立即取得科學化建議</h2>
+      <!-- Quick Scenario Launcher -->
+      <div class="stack-md">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem;">
+          <div>
+            <div class="eyebrow">QUICK LAUNCHER · 今日情境快速入口</div>
+            <h2 style="font-size:1.22rem;font-weight:800;margin-top:0.15rem;">你今天想解決什麼問題？一鍵直達</h2>
+          </div>
+          <span class="card-meta">點擊直接切進對應子分頁與專題全文</span>
         </div>
-        <div class="grid-4">
-          <button class="kpi-box card-interactive" data-jump="science" style="text-align:left;cursor:pointer;">
-            <div class="kpi-label">F-V-P 力速與 1RM</div>
-            <div class="kpi-value" style="font-size:0.98rem;color:var(--accent-primary);">爆發區間試算 →</div>
-            <div class="kpi-note">診斷缺最大力 F0 還是缺轉換</div>
-          </button>
-          <button class="kpi-box card-interactive" data-jump="training" style="text-align:left;cursor:pointer;">
-            <div class="kpi-label">7 項自測 &amp; 疲勞紅燈</div>
-            <div class="kpi-value" style="font-size:0.98rem;color:var(--accent-secondary);">本機紀錄儀表板 →</div>
-            <div class="kpi-note">EUR 彈性比 · sRPE × CMJ</div>
-          </button>
-          <button class="kpi-box card-interactive" data-jump="nutrition" style="text-align:left;cursor:pointer;">
-            <div class="kpi-label">蛋白 / 肌酸 / 咖啡因</div>
-            <div class="kpi-value" style="font-size:0.98rem;color:var(--status-success);">體重劑量計算器 →</div>
-            <div class="kpi-note">含肌腱膠原+維C黃金時機</div>
-          </button>
-          <button class="kpi-box card-interactive" data-jump="maintenance" style="text-align:left;cursor:pointer;">
-            <div class="kpi-label">指力懸吊 &amp; 伸展</div>
-            <div class="kpi-value" style="font-size:0.98rem;color:var(--status-warning);">多模式訓練計時 →</div>
-            <div class="kpi-note">10s Max Hang · 3m 全休 · 呼吸器</div>
-          </button>
-        </div>
+        <div id="quick-scenarios-grid" class="grid-3"></div>
       </div>
 
       <!-- 6 Knowledge Pillars Atlas -->
       <div class="stack-md">
         <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0.5rem;">
-          <h2 style="font-size:1.22rem;font-weight:800;">六大知識模組導覽</h2>
-          <span class="card-meta">點擊任一卡片進入完整指南 · 資料模組化存放於 data/*.json</span>
+          <h2 style="font-size:1.22rem;font-weight:800;">六大知識模組地圖</h2>
+          <span class="card-meta">全站統一二級子分頁 · 純本機運算不收集個資</span>
         </div>
         <div id="pillar-atlas" class="grid-3"></div>
       </div>
@@ -168,69 +149,79 @@
         </div>
       </div>
 
-      <!-- Energy Systems -->
-      <article class="card stack-md">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
-          <h3 class="card-title" style="font-size:1.1rem;">一、攀登能量代謝三系統與組間休息科學</h3>
-          <span id="energy-citation" class="tag tag-teal"></span>
-        </div>
-        <div id="energy-visual" class="stack-sm"></div>
-        <div id="energy-cards" class="grid-3"></div>
-        <div id="energy-callout" class="callout"></div>
-      </article>
+      <div class="subnav-bar no-print" role="tablist" data-subnav="science" aria-label="運動科學子分類">
+        <button class="subnav-btn" role="tab" aria-selected="true" data-subtab="principles">核心原理與肌腱力學</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="fvp">F-V-P 力速計算器</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="stats">看懂論文統計</button>
+      </div>
 
-      <!-- Core Science Topics -->
-      <div id="science-topics" class="grid-2"></div>
-
-      <!-- Interactive F-V-P & 1RM Power Zone Calculator (Universal) -->
-      <article class="card stack-md">
-        <div>
-          <span class="tag tag-primary">全岩友互動分析工具</span>
-          <h3 class="card-title" style="margin-top:0.35rem;">引體 F-V-P 爆發區間 &amp; 下肢 1RM 估算器</h3>
-          <p class="card-meta">輸入你自己的體重、負重引體外掛 1RM 與下肢 5RM，依 Muñoz de la Cruz (2024) 曲線診斷訓練優先順序。</p>
-        </div>
-
-        <div class="grid-3">
-          <label class="field-group">
-            <span class="field-label">你的體重 (kg)</span>
-            <input id="fvp-bw" type="number" inputmode="decimal" step="0.5" value="65" class="input mono" />
-          </label>
-          <label class="field-group">
-            <span class="field-label">負重引體 1RM 外掛重 (kg)</span>
-            <input id="fvp-pull" type="number" inputmode="decimal" step="0.5" value="20" class="input mono" />
-          </label>
-          <label class="field-group">
-            <span class="field-label">六角槓 / 深蹲無痛 5RM (kg)</span>
-            <input id="fvp-squat5" type="number" inputmode="decimal" step="1" value="75" class="input mono" />
-          </label>
-        </div>
-
-        <div class="grid-3">
-          <div class="kpi-box">
-            <div class="kpi-label">引體外掛力量體重比</div>
-            <div id="fvp-pull-ratio" class="kpi-value">—</div>
-            <div class="kpi-note">中階 +15–25% · 進階 +35–50% BW</div>
+      <!-- Sub-view: Principles -->
+      <div class="sub-view is-active" data-subview="science/principles">
+        <article class="card stack-md">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <h3 class="card-title" style="font-size:1.1rem;">一、攀登能量代謝三系統與組間休息科學</h3>
+            <span id="energy-citation" class="tag tag-teal"></span>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-label">自重佔引體 1RM 百分比</div>
-            <div id="fvp-pull-zone" class="kpi-value">—</div>
-            <div class="kpi-note">黃金峰值功率區 ≈ 60% 1RM</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">下肢推估 1RM (體重倍數)</div>
-            <div id="fvp-squat-1rm" class="kpi-value">—</div>
-            <div class="kpi-note">健康起跳與護腰目標 1.3–1.6× BW</div>
-          </div>
-        </div>
+          <div id="energy-visual" class="stack-sm"></div>
+          <div id="energy-cards" class="grid-3"></div>
+          <div id="energy-callout" class="callout"></div>
+        </article>
+        <div id="science-topics" class="grid-2"></div>
+      </div>
 
-        <div id="fvp-verdict" class="callout"></div>
-      </article>
+      <!-- Sub-view: F-V-P Calculator -->
+      <div class="sub-view" data-subview="science/fvp">
+        <article class="card stack-md">
+          <div>
+            <span class="tag tag-primary">全岩友互動分析工具</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">引體 F-V-P 爆發區間 &amp; 下肢 1RM 估算器</h3>
+            <p class="card-meta">輸入你自己的體重、負重引體外掛 1RM 與下肢 5RM，依 Muñoz de la Cruz (2024) 曲線診斷訓練優先順序。</p>
+          </div>
 
-      <!-- Research Literacy Cheat Sheet -->
-      <article class="card stack-md">
-        <h3 class="card-title">1 分鐘看懂運動科學論文裡的 4 個關鍵統計數字</h3>
-        <div id="stats-literacy" class="grid-4"></div>
-      </article>
+          <div class="grid-3">
+            <label class="field-group">
+              <span class="field-label">你的體重 (kg)</span>
+              <input id="fvp-bw" type="number" inputmode="decimal" step="0.5" value="65" class="input mono" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">負重引體 1RM 外掛重 (kg)</span>
+              <input id="fvp-pull" type="number" inputmode="decimal" step="0.5" value="20" class="input mono" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">六角槓 / 深蹲無痛 5RM (kg)</span>
+              <input id="fvp-squat5" type="number" inputmode="decimal" step="1" value="75" class="input mono" />
+            </label>
+          </div>
+
+          <div class="grid-3">
+            <div class="kpi-box">
+              <div class="kpi-label">引體外掛力量體重比</div>
+              <div id="fvp-pull-ratio" class="kpi-value">—</div>
+              <div class="kpi-note">中階 +15–25% · 進階 +35–50% BW</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">自重佔引體 1RM 百分比</div>
+              <div id="fvp-pull-zone" class="kpi-value">—</div>
+              <div class="kpi-note">黃金峰值功率區 ≈ 60% 1RM</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">下肢推估 1RM (體重倍數)</div>
+              <div id="fvp-squat-1rm" class="kpi-value">—</div>
+              <div class="kpi-note">健康起跳與護腰目標 1.3–1.6× BW</div>
+            </div>
+          </div>
+
+          <div id="fvp-verdict" class="callout"></div>
+        </article>
+      </div>
+
+      <!-- Sub-view: Stats Literacy -->
+      <div class="sub-view" data-subview="science/stats">
+        <article class="card stack-md">
+          <h3 class="card-title">1 分鐘看懂運動科學論文裡的 4 個關鍵統計數字</h3>
+          <div id="stats-literacy" class="grid-4"></div>
+        </article>
+      </div>
     </section>
 
     <!-- ==================== 2. TRAINING PROGRAMMING ==================== -->
@@ -243,148 +234,171 @@
         </div>
       </div>
 
-      <!-- Periodization Cards -->
-      <div id="periodization-grid" class="grid-3"></div>
+      <div class="subnav-bar no-print" role="tablist" data-subnav="training" aria-label="體能訓練子分類">
+        <button class="subnav-btn" role="tab" aria-selected="true" data-subtab="muscles">肌群與動作</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="peaking">備賽與減量</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="plans">課表與週期</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="tracking">紀錄與疲勞監控</button>
+      </div>
 
-      <!-- Training Logging Methodology (Inspired by SpeedLog / FitLog) -->
-      <article class="card stack-md">
-        <div>
-          <span id="log-tag" class="tag tag-primary"></span>
-          <h3 id="log-title" class="card-title" style="margin-top:0.35rem;"></h3>
-          <p id="log-lead" class="card-body" style="margin-top:0.3rem;"></p>
-        </div>
-        <div class="table-scroll">
-          <table class="data-table responsive-cards">
-            <thead>
-              <tr>
-                <th>紀錄追蹤型態</th>
-                <th>趨勢圖主指標</th>
-                <th>適用攀岩與體能動作</th>
-                <th>實戰紀錄技巧</th>
-              </tr>
-            </thead>
-            <tbody id="log-types-body"></tbody>
-          </table>
-        </div>
-        <div class="card-subtle">
-          <strong style="font-size:0.88rem;color:var(--ink-primary);">三大動作分類與影像覆盤原則：</strong>
-          <ul id="log-categories-list" class="card-list"></ul>
-        </div>
-      </article>
-
-      <!-- Interactive 5-Goal Weekly Template Builder -->
-      <article class="card stack-md">
-        <div>
-          <span class="tag tag-teal">互動課表範本產生器</span>
-          <h3 class="card-title" style="margin-top:0.35rem;">依攀岩目標與時間預算選擇一週課表架構</h3>
-          <p class="card-meta">涵蓋抱石突破、先鋒臨界力耐力、全能戶外、上班族 3 天高效率版與速度專項。</p>
-        </div>
-        <div id="goal-selector" class="seg-group"></div>
-        <div id="goal-meta" class="callout"></div>
-        <div id="goal-grid" class="grid-3"></div>
-      </article>
-
-      <!-- Universal 8-Week Climbing Strength & Finger Block -->
-      <article class="card stack-md">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;">
+      <!-- Sub-view: Muscles & Movements (Single-select -> Inline Full Guide + TOC) -->
+      <div class="sub-view is-active" data-subview="training/muscles">
+        <article class="card stack-md">
           <div>
-            <span class="tag tag-primary">通用 8 週強指與體能進階範例（W1–W8）</span>
-            <h3 class="card-title" style="margin-top:0.35rem;">3:1 累進減量標準週期（以 %Max 與 RPE 通用處方）</h3>
-            <p class="card-meta">無需綁定特定個人重量；前 4 週肌腱與結構打底，後 4 週轉最大肌力與專項（RFD 或 7:3 耐力）。</p>
+            <span class="tag tag-primary">單選肌群／動作 · 頁內直接展開完整練法</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">選擇今天想練的肌群或動作主題</h3>
+            <p class="card-meta">點選下方任一按鈕，立即展開實證機制、自我基準評估、週期化課表與章節跳轉目錄。</p>
           </div>
-          <span id="week-badge" class="tag tag-teal"></span>
-        </div>
+          <div id="training-muscles-selector" class="seg-group"></div>
+        </article>
+        <div id="training-muscles-reader"></div>
+      </div>
 
-        <div id="week-selector" class="seg-group"></div>
-        <div id="week-summary" class="callout"></div>
-        <div id="schedule-grid" class="grid-2"></div>
-      </article>
+      <!-- Sub-view: Peaking & Tapering -->
+      <div class="sub-view" data-subview="training/peaking">
+        <div id="training-peaking-reader"></div>
+      </div>
 
-      <!-- Universal 7-Item Climbing Diagnostics Tracker -->
-      <article class="card stack-md">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;">
+      <!-- Sub-view: Plans & Periodization -->
+      <div class="sub-view" data-subview="training/plans">
+        <div id="periodization-grid" class="grid-3"></div>
+
+        <article class="card stack-md">
           <div>
-            <span class="tag tag-primary">通用體能自測表 · 本機瀏覽器自動存檔</span>
-            <h3 class="card-title" style="margin-top:0.35rem;">W1 / W4 / W8 攀岩七大核心指標自測紀錄</h3>
-            <p class="card-meta">輸入你的體重與實測數值，資料僅儲存在你自己的裝置，自動計算指力體重比、EUR 彈性比與推估 1RM。</p>
+            <span class="tag tag-teal">互動課表範本產生器</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">依攀岩目標與時間預算選擇一週課表架構</h3>
+            <p class="card-meta">涵蓋抱石突破、先鋒臨界力耐力、全能戶外、上班族 3 天高效率版、速度專項與戶外岩旅。</p>
           </div>
-          <button id="reset-tests" class="btn btn-sm btn-ghost no-print">清空重填</button>
-        </div>
+          <div id="goal-selector" class="seg-group"></div>
+          <div id="goal-meta" class="callout"></div>
+          <div id="goal-grid" class="grid-3"></div>
+        </article>
 
-        <div class="grid-4">
-          <label class="field-group">
-            <span class="field-label">自測參考體重 (kg)</span>
-            <input id="test-bw" type="number" inputmode="decimal" step="0.5" placeholder="例如 65" class="input mono" />
-          </label>
-          <div class="kpi-box">
-            <div class="kpi-label">20mm 指力體重比</div>
-            <div id="calc-finger" class="kpi-value">待輸入</div>
-            <div class="kpi-note">總負荷 ÷ 體重（目標 ≥ 1.25×）</div>
+        <article class="card stack-md">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;">
+            <div>
+              <span class="tag tag-primary">通用 8 週強指與體能進階範例（W1–W8）</span>
+              <h3 class="card-title" style="margin-top:0.35rem;">3:1 累進減量標準週期（以 %Max 與 RPE 通用處方）</h3>
+              <p class="card-meta">無需綁定特定個人重量；前 4 週肌腱與結構打底，後 4 週轉最大肌力與專項（RFD 或 7:3 耐力）。</p>
+            </div>
+            <span id="week-badge" class="tag tag-teal"></span>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-label">跳躍 EUR (CMJ ÷ SJ)</div>
-            <div id="calc-eur" class="kpi-value">待輸入</div>
-            <div id="calc-eur-tip" class="kpi-note">&lt;1.10 缺彈性 · &gt;1.20 缺肌力</div>
+          <div id="week-selector" class="seg-group"></div>
+          <div id="week-summary" class="callout"></div>
+          <div id="schedule-grid" class="grid-2"></div>
+        </article>
+
+        <article class="card stack-md">
+          <div>
+            <h3 class="card-title" style="font-size:1.1rem;">全年／岩季四大階段週期化藍圖（適用抱石・先鋒・戶外・速度）</h3>
+            <p class="card-meta">以板塊週期為骨架，穿插 3:1 安全減量節奏，並在目標完攀或比賽前 10–14 天執行指數型減量。</p>
           </div>
-          <div class="kpi-box">
-            <div class="kpi-label">下肢推估 1RM / 踝對稱</div>
-            <div id="calc-trap" class="kpi-value">待輸入</div>
-            <div id="calc-ankle" class="kpi-note">目標雙腳 ≥ 10 cm、差 &lt;1.5 cm</div>
+          <div id="macrocycle-list" class="stack-sm"></div>
+        </article>
+      </div>
+
+      <!-- Sub-view: Logging, Self-Tests & Fatigue Monitor -->
+      <div class="sub-view" data-subview="training/tracking">
+        <article class="card stack-md">
+          <div>
+            <span id="log-tag" class="tag tag-primary"></span>
+            <h3 id="log-title" class="card-title" style="margin-top:0.35rem;"></h3>
+            <p id="log-lead" class="card-body" style="margin-top:0.3rem;"></p>
           </div>
-        </div>
+          <div class="table-scroll">
+            <table class="data-table responsive-cards">
+              <thead>
+                <tr>
+                  <th>紀錄追蹤型態</th>
+                  <th>趨勢圖主指標</th>
+                  <th>適用攀岩與體能動作</th>
+                  <th>實戰紀錄技巧</th>
+                </tr>
+              </thead>
+              <tbody id="log-types-body"></tbody>
+            </table>
+          </div>
+          <div class="card-subtle">
+            <strong style="font-size:0.88rem;color:var(--ink-primary);">三大動作分類與影像覆盤原則：</strong>
+            <ul id="log-categories-list" class="card-list"></ul>
+          </div>
+        </article>
 
-        <div class="table-scroll">
-          <table class="data-table responsive-cards">
-            <thead>
-              <tr>
-                <th>檢測項目</th>
-                <th>W1 基線</th>
-                <th>W4 期中</th>
-                <th>W8 驗收</th>
-                <th>通用參考標準</th>
-              </tr>
-            </thead>
-            <tbody id="test-rows"></tbody>
-          </table>
-        </div>
-      </article>
+        <article class="card stack-md">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;">
+            <div>
+              <span class="tag tag-primary">通用體能自測表 · 本機瀏覽器自動存檔</span>
+              <h3 class="card-title" style="margin-top:0.35rem;">W1 / W4 / W8 攀岩七大核心指標自測紀錄</h3>
+              <p class="card-meta">輸入你的體重與實測數值，資料僅儲存在你自己的裝置，自動計算指力體重比、EUR 彈性比與推估 1RM。</p>
+            </div>
+            <button id="reset-tests" class="btn btn-sm btn-ghost no-print">清空重填</button>
+          </div>
 
-      <!-- 2-Min Fatigue Monitor (sRPE x CMJ) -->
-      <article class="card stack-md">
-        <div>
-          <span class="tag tag-teal">2026 MDPI sRPE × CMJ 雙指標模型</span>
-          <h3 class="card-title" style="margin-top:0.35rem;">兩分鐘疲勞與神經新鮮度監控器</h3>
-          <p class="card-meta">將主觀訓練負荷（時間 × RPE）與客觀熱身後垂直跳（CMJ）合併判讀，精準避開過度訓練。</p>
-        </div>
-        <div class="grid-4">
-          <label class="field-group">
-            <span class="field-label">今日訓練時間 (分鐘)</span>
-            <input id="srpe-min" type="number" inputmode="numeric" value="70" class="input mono" />
-          </label>
-          <label class="field-group">
-            <span class="field-label">主觀費力 RPE (1–10)</span>
-            <input id="srpe-rpe" type="number" inputmode="numeric" min="1" max="10" value="7" class="input mono" />
-          </label>
-          <label class="field-group">
-            <span class="field-label">平常 CMJ 基線 (cm)</span>
-            <input id="cmj-base" type="number" inputmode="decimal" step="0.1" value="42" class="input mono" />
-          </label>
-          <label class="field-group">
-            <span class="field-label">今日熱身後 CMJ (cm)</span>
-            <input id="cmj-today" type="number" inputmode="decimal" step="0.1" value="41.5" class="input mono" />
-          </label>
-        </div>
-        <div id="fatigue-verdict" class="callout"></div>
-      </article>
+          <div class="grid-4">
+            <label class="field-group">
+              <span class="field-label">自測參考體重 (kg)</span>
+              <input id="test-bw" type="number" inputmode="decimal" step="0.5" placeholder="例如 65" class="input mono" />
+            </label>
+            <div class="kpi-box">
+              <div class="kpi-label">20mm 指力體重比</div>
+              <div id="calc-finger" class="kpi-value">待輸入</div>
+              <div class="kpi-note">總負荷 ÷ 體重（目標 ≥ 1.25×）</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">跳躍 EUR (CMJ ÷ SJ)</div>
+              <div id="calc-eur" class="kpi-value">待輸入</div>
+              <div id="calc-eur-tip" class="kpi-note">&lt;1.10 缺彈性 · &gt;1.20 缺肌力</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">下肢推估 1RM / 踝對稱</div>
+              <div id="calc-trap" class="kpi-value">待輸入</div>
+              <div id="calc-ankle" class="kpi-note">目標雙腳 ≥ 10 cm、差 &lt;1.5 cm</div>
+            </div>
+          </div>
 
-      <!-- Universal 4-Phase Macrocycle -->
-      <article class="card stack-md">
-        <div>
-          <h3 class="card-title" style="font-size:1.1rem;">全年／岩季四大階段週期化藍圖（適用抱石・先鋒・戶外・速度）</h3>
-          <p class="card-meta">以板塊週期為骨架，穿插 3:1 安全減量節奏，並在目標完攀或比賽前 10–14 天執行指數型減量。</p>
-        </div>
-        <div id="macrocycle-list" class="stack-sm"></div>
-      </article>
+          <div class="table-scroll">
+            <table class="data-table responsive-cards">
+              <thead>
+                <tr>
+                  <th>檢測項目</th>
+                  <th>W1 基線</th>
+                  <th>W4 期中</th>
+                  <th>W8 驗收</th>
+                  <th>通用參考標準</th>
+                </tr>
+              </thead>
+              <tbody id="test-rows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card stack-md">
+          <div>
+            <span class="tag tag-teal">2026 MDPI sRPE × CMJ 雙指標模型</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">兩分鐘疲勞與神經新鮮度監控器</h3>
+            <p class="card-meta">將主觀訓練負荷（時間 × RPE）與客觀熱身後垂直跳（CMJ）合併判讀，精準避開過度訓練。</p>
+          </div>
+          <div class="grid-4">
+            <label class="field-group">
+              <span class="field-label">今日訓練時間 (分鐘)</span>
+              <input id="srpe-min" type="number" inputmode="numeric" value="70" class="input mono" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">主觀費力 RPE (1–10)</span>
+              <input id="srpe-rpe" type="number" inputmode="numeric" min="1" max="10" value="7" class="input mono" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">平常 CMJ 基線 (cm)</span>
+              <input id="cmj-base" type="number" inputmode="decimal" step="0.1" value="42" class="input mono" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">今日熱身後 CMJ (cm)</span>
+              <input id="cmj-today" type="number" inputmode="decimal" step="0.1" value="41.5" class="input mono" />
+            </label>
+          </div>
+          <div id="fatigue-verdict" class="callout"></div>
+        </article>
+      </div>
     </section>
 
     <!-- ==================== 3. BODY MAINTENANCE & PREHAB ==================== -->
@@ -397,67 +411,95 @@
         </div>
       </div>
 
-      <!-- RAMP Warm-up vs Post-Workout Cooldown -->
-      <div id="warmup-cooldown-grid" class="grid-2"></div>
+      <div class="subnav-bar no-print" role="tablist" data-subnav="maintenance" aria-label="保養與防護子分類">
+        <button class="subnav-btn" role="tab" aria-selected="true" data-subtab="mobility">提升活動度</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="rehab">傷痛防護與復健</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="warmup">熱身與放鬆工具</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="swaps">安全重訓替換</button>
+      </div>
 
-      <!-- Interactive 10-Region Climbing Prehab Body Map -->
-      <article class="card stack-md">
-        <div>
-          <span class="tag tag-danger">互動攀岩傷痛防護圖譜</span>
-          <h3 class="card-title" style="margin-top:0.35rem;">點選部位查看受傷力學、紅黃燈警訊與實證保養 SOP</h3>
-          <p class="card-meta">涵蓋攀岩者最常發生過勞或急性傷害的十大解剖區域。</p>
-        </div>
-        <div id="prehab-selector" class="seg-group"></div>
-        <div id="prehab-detail" class="card-subtle"></div>
-      </article>
-
-      <!-- Safe Strength Exercise Substitutions -->
-      <article class="card stack-md">
-        <div>
-          <span class="tag tag-warning">腰椎與薦髂關節 (SIJ) 安全重訓替換表</span>
-          <h3 class="card-title" style="margin-top:0.35rem;">想把下肢與核心練強、又不傷下背的安全替代方案</h3>
-          <p class="card-meta">攀岩者重訓的目的是輔助牆上表現與防傷；若下背或骨盆曾拉傷，用以下安全動作能練到同等甚至更高的攀岩遷移度。</p>
-        </div>
-        <div class="table-scroll">
-          <table class="data-table responsive-cards">
-            <thead>
-              <tr>
-                <th>高風險傳統動作</th>
-                <th>安全升級替代動作</th>
-                <th>生物力學與攀岩優勢</th>
-              </tr>
-            </thead>
-            <tbody id="safe-swaps-body"></tbody>
-          </table>
-        </div>
-      </article>
-
-      <!-- Daily 10-Min Mobility + Multi-Mode Interval Timer -->
-      <article class="card stack-md">
-        <div>
-          <span class="tag tag-success">每日 10 分鐘全身活動度菜單（當日自動記憶打卡）</span>
-          <h3 class="card-title" style="margin-top:0.35rem;">攀岩者居家保養清單 ＋ 多模式倒數計時器</h3>
-          <p class="card-meta">整合指力懸吊、7:3 間歇概念、滾筒、伸展與組間 3 分鐘 PCr 全休快捷計時。</p>
-        </div>
-
-        <div class="timer-shell no-print">
+      <!-- Sub-view: Mobility Improvement -->
+      <div class="sub-view is-active" data-subview="maintenance/mobility">
+        <article class="card stack-md">
           <div>
-            <div id="timer-mode-label" class="card-meta">選擇快捷模式開始計時</div>
-            <div id="timer-display" class="timer-readout">00:45</div>
+            <span class="tag tag-teal">單選卡關動作或部位 · 直接展開解鎖指南</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">選擇想提升的活動度主題（或進入每日 10 分鐘計時打卡）</h3>
+            <p class="card-meta">包含深蹲／踩高點（踝＋髖鬆動）、腳踝、髖部、胸椎／確保頸、肩膀、足部大拇趾，以及每日保養打卡與倒數計時器。</p>
           </div>
-          <div class="seg-group">
-            <button class="btn btn-sm btn-primary" data-timer-sec="10" data-timer-label="20mm 指力 Max Hang (10s)">10s 指力</button>
-            <button class="btn btn-sm btn-secondary" data-timer-sec="7" data-timer-label="7:3 間歇懸吊發力 (7s)">7s 間歇</button>
-            <button class="btn btn-sm btn-secondary" data-timer-sec="30" data-timer-label="滾筒／拮抗放鬆 (30s)">30s 滾筒</button>
-            <button class="btn btn-sm btn-secondary" data-timer-sec="45" data-timer-label="單邊靜態伸展 (45s)">45s 伸展</button>
-            <button class="btn btn-sm btn-secondary" data-timer-sec="60" data-timer-label="深層開髖／PNF (60s)">60s 開髖</button>
-            <button class="btn btn-sm btn-secondary" data-timer-sec="180" data-timer-label="組間 ATP-PCr 全休 (3m)">3m 全休</button>
-            <button id="timer-stop" class="btn btn-sm btn-ghost">暫停</button>
-          </div>
-        </div>
+          <div id="mobility-selector" class="seg-group"></div>
+        </article>
 
-        <div id="daily-mobility-grid" class="grid-2"></div>
-      </article>
+        <div id="mobility-guide-reader"></div>
+
+        <!-- Daily 10-Min Mobility + Multi-Mode Interval Timer (shown when 'daily' selected) -->
+        <article id="mobility-daily-panel" class="card stack-md" style="display:none;">
+          <div>
+            <span class="tag tag-success">每日 10 分鐘全身活動度菜單（當日自動記憶打卡）</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">攀岩者居家保養清單 ＋ 多模式倒數計時器</h3>
+            <p class="card-meta">整合指力懸吊、7:3 間歇概念、滾筒、伸展與組間 3 分鐘 PCr 全休快捷計時。</p>
+          </div>
+
+          <div class="timer-shell no-print">
+            <div>
+              <div id="timer-mode-label" class="card-meta">選擇快捷模式開始計時</div>
+              <div id="timer-display" class="timer-readout">00:45</div>
+            </div>
+            <div class="seg-group">
+              <button class="btn btn-sm btn-primary" data-timer-sec="10" data-timer-label="20mm 指力 Max Hang (10s)">10s 指力</button>
+              <button class="btn btn-sm btn-secondary" data-timer-sec="7" data-timer-label="7:3 間歇懸吊發力 (7s)">7s 間歇</button>
+              <button class="btn btn-sm btn-secondary" data-timer-sec="30" data-timer-label="滾筒／拮抗放鬆 (30s)">30s 滾筒</button>
+              <button class="btn btn-sm btn-secondary" data-timer-sec="45" data-timer-label="單邊靜態伸展 (45s)">45s 伸展</button>
+              <button class="btn btn-sm btn-secondary" data-timer-sec="60" data-timer-label="深層開髖／PNF (60s)">60s 開髖</button>
+              <button class="btn btn-sm btn-secondary" data-timer-sec="180" data-timer-label="組間 ATP-PCr 全休 (3m)">3m 全休</button>
+              <button id="timer-stop" class="btn btn-sm btn-ghost">暫停</button>
+            </div>
+          </div>
+
+          <div id="daily-mobility-grid" class="grid-2"></div>
+        </article>
+      </div>
+
+      <!-- Sub-view: Injury Prehab & Rehab (10 Regions + Inline Deep Rehab Guide) -->
+      <div class="sub-view" data-subview="maintenance/rehab">
+        <article class="card stack-md">
+          <div>
+            <span class="tag tag-danger">互動攀岩十大傷痛防護與復健圖譜</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">點選不適部位：速查紅黃燈警訊 ＋ 展開完整復健長文</h3>
+            <p class="card-meta">涵蓋攀岩者最常發生過勞或急性傷害的十大解剖區域，點選後即時顯示精要 SOP 與下方對應實證專題全文。</p>
+          </div>
+          <div id="prehab-selector" class="seg-group"></div>
+          <div id="prehab-detail" class="card-subtle"></div>
+        </article>
+        <div id="prehab-guide-reader"></div>
+      </div>
+
+      <!-- Sub-view: Warm-up & SMR Tools -->
+      <div class="sub-view" data-subview="maintenance/warmup">
+        <div id="warmup-cooldown-grid" class="grid-2"></div>
+      </div>
+
+      <!-- Sub-view: Safe Strength Swaps -->
+      <div class="sub-view" data-subview="maintenance/swaps">
+        <article class="card stack-md">
+          <div>
+            <span class="tag tag-warning">腰椎與薦髂關節 (SIJ) 安全重訓替換表</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">想把下肢與核心練強、又不傷下背的安全替代方案</h3>
+            <p class="card-meta">攀岩者重訓的目的是輔助牆上表現與防傷；若下背或骨盆曾拉傷，用以下安全動作能練到同等甚至更高的攀岩遷移度。</p>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table responsive-cards">
+              <thead>
+                <tr>
+                  <th>高風險傳統動作</th>
+                  <th>安全升級替代動作</th>
+                  <th>生物力學與攀岩優勢</th>
+                </tr>
+              </thead>
+              <tbody id="safe-swaps-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- ==================== 4. NUTRITION & SUPPLEMENTS ==================== -->
@@ -470,40 +512,49 @@
         </div>
       </div>
 
-      <div id="reds-warning" class="callout callout-danger"></div>
+      <div class="subnav-bar no-print" role="tablist" data-subnav="nutrition" aria-label="營養補劑子分類">
+        <button class="subnav-btn" role="tab" aria-selected="true" data-subtab="calc">熱量與補劑試算</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="supplements">實證補劑矩陣 (11)</button>
+      </div>
 
-      <!-- Interactive Nutrition & Supplement Dosage Calculator -->
-      <article class="card stack-md">
-        <div>
-          <span class="tag tag-primary">個人營養與補劑劑量試算器</span>
-          <h3 class="card-title" style="margin-top:0.35rem;">輸入體重與當日訓練型態，自動計算實證建議量</h3>
-          <p class="card-meta">依據 ISSN 立場聲明、Michael et al. (2019) 與 Shaw et al. (2017) 肌腱膠原協議計算。</p>
-        </div>
+      <!-- Sub-view: Calculator & RED-S -->
+      <div class="sub-view is-active" data-subview="nutrition/calc">
+        <div id="reds-warning" class="callout callout-danger"></div>
 
-        <div class="grid-2">
-          <label class="field-group">
-            <span class="field-label">你的體重 (kg)</span>
-            <input id="nutri-bw" type="number" inputmode="decimal" step="0.5" value="65" class="input mono" />
-          </label>
-          <label class="field-group">
-            <span class="field-label">當日／當週訓練型態</span>
-            <select id="nutri-goal" class="input"></select>
-          </label>
-        </div>
-
-        <div id="nutri-output"></div>
-      </article>
-
-      <!-- AIS / ISSN Supplement Tier Matrix -->
-      <div class="stack-md">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+        <article class="card stack-md">
           <div>
-            <h3 style="font-size:1.15rem;font-weight:800;">運動補充品實證分級矩陣（AIS / ISSN 標準）</h3>
-            <p class="card-meta">2022 調查指出 77.3% 攀岩者使用補劑，卻很少選到真正具攀岩實證的成分。點選分級快速篩選：</p>
+            <span class="tag tag-primary">個人營養與補劑劑量試算器</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">輸入體重與當日訓練型態，自動計算實證建議量</h3>
+            <p class="card-meta">依據 ISSN 立場聲明、Michael et al. (2019) 與 Shaw et al. (2017) 肌腱膠原協議計算。</p>
           </div>
-          <div id="supp-filter" class="seg-group"></div>
+
+          <div class="grid-2">
+            <label class="field-group">
+              <span class="field-label">你的體重 (kg)</span>
+              <input id="nutri-bw" type="number" inputmode="decimal" step="0.5" value="65" class="input mono" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">當日／當週訓練型態</span>
+              <select id="nutri-goal" class="input"></select>
+            </label>
+          </div>
+
+          <div id="nutri-output"></div>
+        </article>
+      </div>
+
+      <!-- Sub-view: Supplements Matrix -->
+      <div class="sub-view" data-subview="nutrition/supplements">
+        <div class="stack-md">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <div>
+              <h3 style="font-size:1.15rem;font-weight:800;">運動補充品實證分級矩陣（AIS / ISSN 標準）</h3>
+              <p class="card-meta">2022 調查指出 77.3% 攀岩者使用補劑，卻很少選到真正具攀岩實證的成分。點選分級快速篩選：</p>
+            </div>
+            <div id="supp-filter" class="seg-group"></div>
+          </div>
+          <div id="supp-grid" class="grid-2"></div>
         </div>
-        <div id="supp-grid" class="grid-2"></div>
       </div>
     </section>
 
@@ -517,78 +568,91 @@
         </div>
       </div>
 
-      <div class="grid-2">
+      <div class="subnav-bar no-print" role="tablist" data-subnav="recovery" aria-label="身體恢復子分類">
+        <button class="subnav-btn" role="tab" aria-selected="true" data-subtab="sleep">睡眠與恢復金字塔</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="modalities">冰浴 vs 桑拿決策</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="breathing">副交感呼吸節拍器</button>
+      </div>
+
+      <!-- Sub-view: Sleep & Pyramid -->
+      <div class="sub-view is-active" data-subview="recovery/sleep">
+        <div class="grid-2">
+          <article class="card stack-md">
+            <h3 class="card-title">運動科學「恢復效益金字塔」</h3>
+            <svg viewBox="0 0 380 245" width="100%" role="img" aria-label="恢復效益金字塔：底層睡眠與營養、中層負荷與減量、上層主動恢復與心理調節、頂層冷熱療按摩">
+              <polygon points="22,226 358,226 330,174 50,174" fill="var(--accent-primary-soft)" stroke="var(--accent-primary)" stroke-width="1.3"/>
+              <text x="190" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-primary)">1. 睡眠品質與時數 ＋ 足量營養水分</text>
+              <text x="190" y="216" text-anchor="middle" font-size="9.2" fill="var(--ink-secondary)">決定 ~75% 恢復成效 · 荷爾蒙、肌腱修復與神經重整</text>
+
+              <polygon points="56,166 324,166 296,118 84,118" fill="var(--accent-secondary-soft)" stroke="var(--accent-secondary)" stroke-width="1.3"/>
+              <text x="190" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-secondary)">2. 課表負荷管理 &amp; 3:1 減量週</text>
+              <text x="190" y="157" text-anchor="middle" font-size="9" fill="var(--ink-secondary)">高低 CNS 錯開 · sRPE × CMJ 監控</text>
+
+              <polygon points="90,110 290,110 262,64 118,64" fill="var(--status-success-soft)" stroke="var(--status-success)" stroke-width="1.3"/>
+              <text x="190" y="85" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--status-success)">3. 主動恢復 &amp; 副交感呼吸</text>
+              <text x="190" y="101" text-anchor="middle" font-size="9" fill="var(--ink-secondary)">Zone 2 低強度有氧 · 壓力調節</text>
+
+              <polygon points="116,58 264,58 190,10" fill="var(--status-warning-soft)" stroke="var(--status-warning)" stroke-width="1.3"/>
+              <text x="190" y="39" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--status-warning)">4. 冷熱療／按摩</text>
+              <text x="190" y="52" text-anchor="middle" font-size="8.6" fill="var(--ink-secondary)">約 10%</text>
+            </svg>
+          </article>
+
+          <article class="card stack-sm">
+            <span class="tag tag-primary">BJSM 2021 睡眠專家共識 (Walsh et al.)</span>
+            <h3 class="card-title">睡眠：最強且免費的合成代謝修復工具</h3>
+            <ul id="sleep-points-list" class="card-list"></ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- Sub-view: Modalities -->
+      <div class="sub-view" data-subview="recovery/modalities">
         <article class="card stack-md">
-          <h3 class="card-title">運動科學「恢復效益金字塔」</h3>
-          <svg viewBox="0 0 380 245" width="100%" role="img" aria-label="恢復效益金字塔：底層睡眠與營養、中層負荷與減量、上層主動恢復與心理調節、頂層冷熱療按摩">
-            <polygon points="22,226 358,226 330,174 50,174" fill="var(--accent-primary-soft)" stroke="var(--accent-primary)" stroke-width="1.3"/>
-            <text x="190" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-primary)">1. 睡眠品質與時數 ＋ 足量營養水分</text>
-            <text x="190" y="216" text-anchor="middle" font-size="9.2" fill="var(--ink-secondary)">決定 ~75% 恢復成效 · 荷爾蒙、肌腱修復與神經重整</text>
-
-            <polygon points="56,166 324,166 296,118 84,118" fill="var(--accent-secondary-soft)" stroke="var(--accent-secondary)" stroke-width="1.3"/>
-            <text x="190" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-secondary)">2. 課表負荷管理 &amp; 3:1 減量週</text>
-            <text x="190" y="157" text-anchor="middle" font-size="9" fill="var(--ink-secondary)">高低 CNS 錯開 · sRPE × CMJ 監控</text>
-
-            <polygon points="90,110 290,110 262,64 118,64" fill="var(--status-success-soft)" stroke="var(--status-success)" stroke-width="1.3"/>
-            <text x="190" y="85" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--status-success)">3. 主動恢復 &amp; 副交感呼吸</text>
-            <text x="190" y="101" text-anchor="middle" font-size="9" fill="var(--ink-secondary)">Zone 2 低強度有氧 · 壓力調節</text>
-
-            <polygon points="116,58 264,58 190,10" fill="var(--status-warning-soft)" stroke="var(--status-warning)" stroke-width="1.3"/>
-            <text x="190" y="39" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--status-warning)">4. 冷熱療／按摩</text>
-            <text x="190" y="52" text-anchor="middle" font-size="8.6" fill="var(--ink-secondary)">約 10%</text>
-          </svg>
-        </article>
-
-        <article class="card stack-sm">
-          <span class="tag tag-primary">BJSM 2021 睡眠專家共識 (Walsh et al.)</span>
-          <h3 class="card-title">睡眠：最強且免費的合成代謝修復工具</h3>
-          <ul id="sleep-points-list" class="card-list"></ul>
+          <div>
+            <span class="tag tag-danger">關鍵論文勘誤 · Roberts 2015 &amp; Piñero 2024 統合分析</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">冰浴（冷水浸泡）vs 熱療桑拿 vs 主動恢復：選對時機才有效</h3>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table responsive-cards">
+              <thead>
+                <tr>
+                  <th>恢復手段</th>
+                  <th>生理機制與實證結論</th>
+                  <th>什麼時候該用？</th>
+                  <th>什麼時候應避免？</th>
+                </tr>
+              </thead>
+              <tbody id="recovery-modalities-body"></tbody>
+            </table>
+          </div>
         </article>
       </div>
 
-      <!-- CWI Cold Plunge vs Sauna vs Active Recovery Decision Matrix -->
-      <article class="card stack-md">
-        <div>
-          <span class="tag tag-danger">關鍵論文勘誤 · Roberts 2015 &amp; Piñero 2024 統合分析</span>
-          <h3 class="card-title" style="margin-top:0.35rem;">冰浴（冷水浸泡）vs 熱療桑拿 vs 主動恢復：選對時機才有效</h3>
-        </div>
-        <div class="table-scroll">
-          <table class="data-table responsive-cards">
-            <thead>
-              <tr>
-                <th>恢復手段</th>
-                <th>生理機制與實證結論</th>
-                <th>什麼時候該用？</th>
-                <th>什麼時候應避免？</th>
-              </tr>
-            </thead>
-            <tbody id="recovery-modalities-body"></tbody>
-          </table>
-        </div>
-      </article>
-
-      <!-- Interactive Parasympathetic Breathing Pacer -->
-      <article class="card stack-md">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
-          <div>
-            <span class="tag tag-teal">互動自主神經切換工具</span>
-            <h3 class="card-title" style="margin-top:0.35rem;">練後／睡前副交感呼吸節拍器</h3>
-            <p class="card-meta">拉長吐氣能直接透過迷走神經降低心率與交感張力，讓晚間爬岩的身體提早進入修復模式。</p>
+      <!-- Sub-view: Breathing Pacer -->
+      <div class="sub-view" data-subview="recovery/breathing">
+        <article class="card stack-md">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+            <div>
+              <span class="tag tag-teal">互動自主神經切換工具</span>
+              <h3 class="card-title" style="margin-top:0.35rem;">練後／睡前副交感呼吸節拍器</h3>
+              <p class="card-meta">拉長吐氣能直接透過迷走神經降低心率與交感張力，讓晚間爬岩的身體提早進入修復模式。</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
+              <select id="breath-mode" class="input input-sm" style="width:auto;">
+                <option value="sigh">生理嘆息（2+1s 雙吸 → 6s 長吐）</option>
+                <option value="box">盒式呼吸（4-4-4-4 穩定專注）</option>
+              </select>
+              <button id="breath-toggle" class="btn btn-sm btn-primary">開始引導</button>
+            </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;">
-            <select id="breath-mode" class="input input-sm" style="width:auto;">
-              <option value="sigh">生理嘆息（2+1s 雙吸 → 6s 長吐）</option>
-              <option value="box">盒式呼吸（4-4-4-4 穩定專注）</option>
-            </select>
-            <button id="breath-toggle" class="btn btn-sm btn-primary">開始引導</button>
-          </div>
-        </div>
 
-        <div class="breath-box">
-          <div id="breath-orb" class="breath-orb" aria-live="polite">準備</div>
-          <div id="breath-phase" class="card-body">按下開始，花 2 分鐘在練後或睡前把交感神經切換回修復模式。</div>
-        </div>
-      </article>
+          <div class="breath-box">
+            <div id="breath-orb" class="breath-orb" aria-live="polite">準備</div>
+            <div id="breath-phase" class="card-body">按下開始，花 2 分鐘在練後或睡前把交感神經切換回修復模式。</div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- ==================== 6. COMPREHENSIVE CLIMBING KNOWLEDGE ==================== -->
@@ -601,84 +665,106 @@
         </div>
       </div>
 
-      <!-- Three Disciplines Spectrum Table -->
-      <article class="card stack-md">
-        <h3 class="card-title">一、三大現代競技攀岩項目的生理與訓練光譜</h3>
-        <div class="table-scroll">
-          <table class="data-table responsive-cards">
-            <thead>
-              <tr>
-                <th>維度</th>
-                <th>抱石 (Bouldering)</th>
-                <th>先鋒難度 (Lead)</th>
-                <th>速度攀登 (Speed 15m)</th>
-              </tr>
-            </thead>
-            <tbody id="disciplines-body"></tbody>
-          </table>
-        </div>
-      </article>
-
-      <!-- Grip Biomechanics & Pulley Stress Visualizer -->
-      <div class="stack-md">
-        <div>
-          <h3 style="font-size:1.15rem;font-weight:800;">二、攀岩抓握生物力學與滑車受力比對（2024 光學動捕實測）</h3>
-          <p class="card-meta">引用 PMC11048272 (2024) 與 PMC10503502 (2022)：PIP 屈曲角度越高，A2/A4 滑車弓弦剪力越大。</p>
-        </div>
-        <div id="grip-grid" class="grid-2"></div>
+      <div class="subnav-bar no-print" role="tablist" data-subnav="climbing" aria-label="攀岩知識子分類">
+        <button class="subnav-btn" role="tab" aria-selected="true" data-subtab="biomechanics">專項與抓握力學</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="tactics">心理讀線與戰術</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="outdoor">戶外野攀與岩鞋</button>
+        <button class="subnav-btn" role="tab" aria-selected="false" data-subtab="populations">專項族群健康</button>
       </div>
 
-      <!-- Movement Efficiency & Critical Force -->
-      <div id="tactics-grid" class="grid-2"></div>
+      <!-- Sub-view: Disciplines, Grips, Norms & Speed -->
+      <div class="sub-view is-active" data-subview="climbing/biomechanics">
+        <article class="card stack-md">
+          <h3 class="card-title">一、三大現代競技攀岩項目的生理與訓練光譜</h3>
+          <div class="table-scroll">
+            <table class="data-table responsive-cards">
+              <thead>
+                <tr>
+                  <th>維度</th>
+                  <th>抱石 (Bouldering)</th>
+                  <th>先鋒難度 (Lead)</th>
+                  <th>速度攀登 (Speed 15m)</th>
+                </tr>
+              </thead>
+              <tbody id="disciplines-body"></tbody>
+            </table>
+          </div>
+        </article>
 
-      <!-- Universal Grade Strength Reference Norms -->
-      <article class="card stack-md">
-        <div>
-          <span class="tag tag-teal">全岩友通用體能參考常模</span>
-          <h3 class="card-title" style="margin-top:0.35rem;">三、各級別攀岩者體能區間參考與優先訓練方向</h3>
-          <p class="card-meta">綜合 Stien (2022)、PMC11576708 (2024) 與 Muñoz (2024) 文獻整理之大致區間（僅供自我診斷短板，非絕對門檻）。</p>
+        <div class="stack-md">
+          <div>
+            <h3 style="font-size:1.15rem;font-weight:800;">二、攀岩抓握生物力學與滑車受力比對（2024 光學動捕實測）</h3>
+            <p class="card-meta">引用 PMC11048272 (2024) 與 PMC10503502 (2022)：PIP 屈曲角度越高，A2/A4 滑車弓弦剪力越大。</p>
+          </div>
+          <div id="grip-grid" class="grid-2"></div>
         </div>
-        <div class="table-scroll">
-          <table class="data-table responsive-cards">
-            <thead>
-              <tr>
-                <th>攀登程度區間</th>
-                <th>20mm 10s 指力總負荷</th>
-                <th>負重引體 1RM</th>
-                <th>下肢最大肌力</th>
-                <th>最值得優先投資的訓練重點</th>
-              </tr>
-            </thead>
-            <tbody id="norms-body"></tbody>
-          </table>
-        </div>
-      </article>
 
-      <!-- Modern Speed Climbing Tech Highlights (Balanced Equal Feature) -->
-      <article class="card stack-md">
-        <div>
-          <span class="tag">專項補充 · 現代速度攀登三大技術亮點</span>
-          <h3 class="card-title" style="margin-top:0.35rem;">15m 標準道現代動作演進與四模組分段法</h3>
-          <p class="card-meta">依據 Chou &amp; Kaplan (2025, 952人) 與 Pandurevic et al. (2025, 900趟世界盃 AI 分析)：現代改動作建議拆成四模組單獨練到 ≥85% 成功率再串聯。</p>
-        </div>
-        <div id="speed-highlights-grid" class="grid-3"></div>
-      </article>
-    </section>
+        <article class="card stack-md">
+          <div>
+            <span class="tag tag-teal">全岩友通用體能參考常模</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">三、各級別攀岩者體能區間參考與優先訓練方向</h3>
+            <p class="card-meta">綜合 Stien (2022)、PMC11576708 (2024) 與 Muñoz (2024) 文獻整理之大致區間（僅供自我診斷短板，非絕對門檻）。</p>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table responsive-cards">
+              <thead>
+                <tr>
+                  <th>攀登程度區間</th>
+                  <th>20mm 10s 指力總負荷</th>
+                  <th>負重引體 1RM</th>
+                  <th>下肢最大肌力</th>
+                  <th>最值得優先投資的訓練重點</th>
+                </tr>
+              </thead>
+              <tbody id="norms-body"></tbody>
+            </table>
+          </div>
+        </article>
 
-    <!-- ==================== 7. DEEP-DIVE RESEARCH GUIDES ==================== -->
-    <section id="sec-guides" class="section-view stack-lg" aria-labelledby="h-guides">
-      <div class="section-header">
-        <div>
-          <div id="guides-eyebrow" class="eyebrow"></div>
-          <h2 id="h-guides"></h2>
-          <p id="guides-lead"></p>
-        </div>
+        <article class="card stack-md">
+          <div>
+            <span class="tag">專項補充 · 現代速度攀登三大技術亮點</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">15m 標準道現代動作演進與四模組分段法</h3>
+            <p class="card-meta">依據 Chou &amp; Kaplan (2025, 952人) 與 Pandurevic et al. (2025, 900趟世界盃 AI 分析)：現代改動作建議拆成四模組單獨練到 ≥85% 成功率再串聯。</p>
+          </div>
+          <div id="speed-highlights-grid" class="grid-3"></div>
+        </article>
       </div>
-      <div id="guide-filter" class="seg-group" aria-label="深度專題分類篩選"></div>
-      <div id="guides-grid" class="grid-2"></div>
+
+      <!-- Sub-view: Psychology, Route Reading & Tactics -->
+      <div class="sub-view" data-subview="climbing/tactics">
+        <div id="tactics-grid" class="grid-2"></div>
+        <div id="climbing-tactics-reader"></div>
+      </div>
+
+      <!-- Sub-view: Outdoor Skin, Friction & Climbing Shoes -->
+      <div class="sub-view" data-subview="climbing/outdoor">
+        <article class="card stack-md">
+          <div>
+            <span class="tag tag-primary">單選專題 · 頁內直接展開</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">戶外野攀指皮摩擦、多繩距耐力與攀岩鞋力學</h3>
+            <p class="card-meta">切換下方主題，查閱實證摩擦係數、鎂粉與抗汗劑指南、高海拔補給與攀岩鞋選鞋生物力學。</p>
+          </div>
+          <div id="climbing-outdoor-selector" class="seg-group"></div>
+        </article>
+        <div id="climbing-outdoor-reader"></div>
+      </div>
+
+      <!-- Sub-view: Special Populations (Female/Youth & Masters) -->
+      <div class="sub-view" data-subview="climbing/populations">
+        <article class="card stack-md">
+          <div>
+            <span class="tag tag-teal">單選族群 · 頁內直接展開</span>
+            <h3 class="card-title" style="margin-top:0.35rem;">女性、青少年與熟齡長青（35–60+ 歲）專項健康指南</h3>
+            <p class="card-meta">針對不同生理階段提供實證保護邊界、骨關節與生長板紅旗、以及營養與週期調整建議。</p>
+          </div>
+          <div id="climbing-pop-selector" class="seg-group"></div>
+        </article>
+        <div id="climbing-pop-reader"></div>
+      </div>
     </section>
 
-    <!-- ==================== 8. PEER-REVIEWED RESEARCH LIBRARY ==================== -->
+    <!-- ==================== 7. PEER-REVIEWED RESEARCH LIBRARY ==================== -->
     <section id="sec-papers" class="section-view stack-lg" aria-labelledby="h-papers">
       <div class="section-header">
         <div>
@@ -714,31 +800,14 @@
   <div id="search-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-label="全站搜尋">
     <div class="modal-panel">
       <div class="modal-search-bar">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="search-input" type="search" class="modal-search-input" placeholder="搜尋任意主題、補劑、傷痛部位、專題或論文…" autocomplete="off" />
-        <button id="close-search" class="btn btn-sm btn-ghost">ESC</button>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="search-input" type="search" placeholder="輸入關鍵字（例如：指力、引體、深蹲、滑車、TFCC、肌酸、冰浴、讀線…）" autocomplete="off" />
+        <button id="close-search" class="btn btn-sm btn-ghost">關閉</button>
       </div>
       <div id="search-results" class="modal-results"></div>
     </div>
   </div>
 
-  <!-- ==================== Deep-Dive Markdown Guide Reader Modal ==================== -->
-  <div id="guide-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-label="深度專題全文閱讀器">
-    <div class="guide-modal-panel">
-      <div class="guide-modal-header">
-        <div style="min-width:0;">
-          <div id="guide-modal-cat" class="eyebrow"></div>
-          <h3 id="guide-modal-title" class="card-title" style="font-size:1rem;margin-top:0.15rem;"></h3>
-        </div>
-        <div style="display:flex;align-items:center;gap:0.4rem;flex-shrink:0;">
-          <a id="guide-raw-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary hide-mobile">原始 MD ↗</a>
-          <button id="close-guide" class="btn btn-sm btn-ghost">關閉</button>
-        </div>
-      </div>
-      <div id="guide-modal-body" class="guide-modal-body md-prose">載入全文中…</div>
-    </div>
-  </div>
-
-  <script src="js/app.js?v=2.8.0"></script>
+  <script src="js/app.js?v=3.0.0"></script>
 </body>
 </html>

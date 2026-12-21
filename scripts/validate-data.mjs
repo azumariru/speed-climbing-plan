@@ -181,7 +181,17 @@ if (loaded['guides.json']) {
       fs.unlinkSync(path.join(guidesOutDir, f));
     }
   }
-  ok(`Validated ${guides.length} deep-dive markdown guides & synced data/guides/*.json`);
+  // Verify all placement IDs exist in guides[]
+  const validGuideIds = new Set(guides.map(g => g.id));
+  const placements = loaded['guides.json'].placements || {};
+  for (const [slot, items] of Object.entries(placements)) {
+    for (const it of items || []) {
+      if (!validGuideIds.has(it.id)) {
+        fail(`Guide placement "${slot}" references unknown guide id: "${it.id}"`);
+      }
+    }
+  }
+  ok(`Validated ${guides.length} deep-dive markdown guides, placements & synced data/guides/*.json`);
 }
 
 if (errors > 0) {

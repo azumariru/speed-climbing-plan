@@ -9,10 +9,43 @@
     { "id": "rehab", "label": "傷痛防護・復健與活動度" },
     { "id": "special", "label": "心理・戶外與專項族群" }
   ],
+  "placements": {
+    "training_muscles": [
+      { "id": "fingerboard_rfd_cf", "label": "指力與微邊 (RFD/CF)" },
+      { "id": "upper_body", "label": "引體與上肢極限" },
+      { "id": "shoulder_scapula", "label": "肩膀與過頭穩定" },
+      { "id": "hip_glute", "label": "髖臀與下肢發力" },
+      { "id": "calf_plyo", "label": "小腿彈性與跳躍" },
+      { "id": "core_tension", "label": "全身核心張力" }
+    ],
+    "training_peaking": [
+      { "id": "competition_peaking_tapering", "label": "賽前減量・賽間恢復與紅點衝刺" }
+    ],
+    "maintenance_mobility": [
+      { "id": "ankle_hip_mob", "label": "深蹲／踩高點（踝＋髖）" },
+      { "id": "calf_plyo", "label": "腳踝背屈與小腿彈性" },
+      { "id": "hip_glute", "label": "髖關節與臀腿開展" },
+      { "id": "neck_thoracic_breathing", "label": "胸椎活動度與確保頸" },
+      { "id": "shoulder_scapula", "label": "肩膀與過頭舉臂" },
+      { "id": "foot_shoe_biomechanics", "label": "足部大拇趾與足弓" }
+    ],
+    "climbing_tactics": [
+      { "id": "psychology_cognition", "label": "墜落恐懼與視覺讀線" }
+    ],
+    "climbing_outdoor": [
+      { "id": "outdoor_skin_friction", "label": "指皮摩擦・鎂粉與多繩距耐力" },
+      { "id": "foot_shoe_biomechanics", "label": "攀岩鞋生物力學與選鞋防護" }
+    ],
+    "climbing_populations": [
+      { "id": "female_youth_health", "label": "女性生理週期與青少年生長板" },
+      { "id": "masters_longevity", "label": "熟齡與長青攀岩管理 (35–60+)" }
+    ]
+  },
   "guides": [
     {
       "id": "upper_body",
       "group": "strength",
+      "primaryRoute": "training/muscles/upper_body",
       "category": "上肢極限肌力與指力",
       "tone": "primary",
       "title": "攀岩上肢極限肌力實證指南（16 週週期・恢復與營養）",
@@ -24,6 +57,7 @@
     {
       "id": "shoulder_scapula",
       "group": "strength",
+      "primaryRoute": "training/muscles/shoulder_scapula",
       "category": "肩膀與肩胛穩定",
       "tone": "teal",
       "title": "肩膀、肩胛穩定與過頭力量實證指南（12 週護肩課表）",
@@ -35,6 +69,7 @@
     {
       "id": "hip_glute",
       "group": "strength",
+      "primaryRoute": "training/muscles/hip_glute",
       "category": "髖發力與臀肌引擎",
       "tone": "success",
       "title": "髖發力、臀肌引擎與攀岩下肢力量指南（12 週課表）",
@@ -46,6 +81,7 @@
     {
       "id": "calf_plyo",
       "group": "strength",
+      "primaryRoute": "training/muscles/calf_plyo",
       "category": "小腿彈性與增強式跳躍",
       "tone": "warning",
       "title": "小腿彈性、阿基里斯腱剛性與增強式訓練實證指南（12 週）",
@@ -57,6 +93,7 @@
     {
       "id": "core_tension",
       "group": "strength",
+      "primaryRoute": "training/muscles/core_tension",
       "category": "全身張力與核心穩定",
       "tone": "primary",
       "title": "攀岩全身張力（Body Tension）與多平面核心實證指南",
@@ -68,6 +105,7 @@
     {
       "id": "fingerboard_rfd_cf",
       "group": "strength",
+      "primaryRoute": "training/muscles/fingerboard_rfd_cf",
       "category": "指力週期、RFD 與臨界力",
       "tone": "primary",
       "title": "指力板週期化、RFD 快速發力與臨界力（CF）訓練實證全攻略（12 週課表）",
@@ -79,6 +117,7 @@
     {
       "id": "pulley_rehab_campus",
       "group": "rehab",
+      "primaryRoute": "maintenance/rehab/pulley",
       "category": "滑車復健與校園板進階",
       "tone": "danger",
       "title": "手指滑車（A2／A4）撕裂實證分級復健、重返岩牆 SOP 與校園板安全指南（12 週）",
@@ -90,6 +129,7 @@
     {
       "id": "neck_thoracic_breathing",
       "group": "rehab",
+      "primaryRoute": "maintenance/rehab/neck_thoracic",
       "category": "頸胸椎與呼吸力學",
       "tone": "teal",
       "title": "確保者頸椎（Belayer's Neck）、胸椎活動度與呼吸力學實證指南（12 週）",
@@ -101,6 +141,7 @@
     {
       "id": "knee_meniscus",
       "group": "rehab",
+      "primaryRoute": "maintenance/rehab/knee_meniscus",
       "category": "膝蓋半月板與 Heel Hook",
       "tone": "danger",
       "title": "攀岩膝蓋半月板、Heel Hook／Drop Knee 防護與重返岩牆指南（12 週）",
@@ -112,6 +153,7 @@
     {
       "id": "wrist_tfcc",
       "group": "rehab",
+      "primaryRoute": "maintenance/rehab/wrist_tfcc",
       "category": "手腕 TFCC 與前臂神經",
       "tone": "warning",
       "title": "手腕 TFCC、尺側腕痛與前臂神經滑動實證指南（12 週護腕課表）",
@@ -123,6 +165,7 @@
     {
       "id": "elbow_tendinopathy",
       "group": "rehab",
+      "primaryRoute": "maintenance/rehab/elbow",
       "category": "手肘肌腱病變與重返鎖臂",
       "tone": "danger",
       "title": "攀岩者手肘肌腱病變（高爾夫球肘、網球肘與肱肌攀岩肘）實證鑑別、HSR 復健與安全重返鎖臂指南（12 週）",
@@ -134,6 +177,7 @@
     {
       "id": "foot_shoe_biomechanics",
       "group": "rehab",
+      "primaryRoute": "maintenance/rehab/foot_hallux",
       "category": "岩鞋力學與足部防護",
       "tone": "warning",
       "title": "攀岩鞋生物力學、足部內在肌與拇趾外翻／足底筋膜防護指南（12 週課表）",
@@ -145,6 +189,7 @@
     {
       "id": "ankle_hip_mob",
       "group": "rehab",
+      "primaryRoute": "maintenance/mobility/ankle_hip_mob",
       "category": "踝髖鬆動與衛教",
       "tone": "teal",
       "title": "腳踝與髖關節活動度改善：放鬆、彈力帶鬆動與衛教指南",
@@ -156,6 +201,7 @@
     {
       "id": "competition_peaking_tapering",
       "group": "special",
+      "primaryRoute": "training/peaking/competition_peaking_tapering",
       "category": "賽前減量・賽間恢復與紅點衝刺",
       "tone": "primary",
       "title": "攀岩賽前巔峰減量（Tapering）、單日多輪賽間恢復與戶外紅點衝刺指南（4 週＋賽日 SOP）",
@@ -167,6 +213,7 @@
     {
       "id": "outdoor_skin_friction",
       "group": "special",
+      "primaryRoute": "climbing/outdoor/outdoor_skin_friction",
       "category": "戶外指皮摩擦與多繩距",
       "tone": "primary",
       "title": "戶外野攀指皮皮膚學、鎂粉摩擦力與多繩距／高海拔耐力指南（8–12 週）",
@@ -178,6 +225,7 @@
     {
       "id": "psychology_cognition",
       "group": "special",
+      "primaryRoute": "climbing/tactics/psychology_cognition",
       "category": "心理抗壓與視覺讀線",
       "tone": "success",
       "title": "攀岩墜落恐懼、焦慮調控與視覺讀線認知科學指南（8–12 週）",
@@ -189,6 +237,7 @@
     {
       "id": "female_youth_health",
       "group": "special",
+      "primaryRoute": "climbing/populations/female_youth_health",
       "category": "女性與青少年專項健康",
       "tone": "teal",
       "title": "女性攀岩者生理週期・鐵與骨健康 ＋ 青少年生長板安全負荷指南",
@@ -200,6 +249,7 @@
     {
       "id": "masters_longevity",
       "group": "special",
+      "primaryRoute": "climbing/populations/masters_longevity",
       "category": "熟齡與長青攀岩管理",
       "tone": "success",
       "title": "熟齡與長青攀岩者（35–60+ 歲）肌力維持、手指骨關節炎與肌腱恢復實證指南（12 週）",
