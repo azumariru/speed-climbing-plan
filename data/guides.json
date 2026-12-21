@@ -1,0 +1,68 @@
+{
+  "sectionId": "guides",
+  "eyebrow": "DEEP-DIVE MONOGRAPHS · 實證專題研究長文",
+  "title": "攀岩肌力、動作與保養深度專題指南",
+  "lead": "本站彙整由運動科學研究流程產出之長篇實證專題，完整涵蓋生物力學圖表、自我基準評估（Test-Retest）、12–16 週週期化課表與原始論文清單，點選即可在站內直接閱讀。",
+  "guides": [
+    {
+      "id": "upper_body",
+      "category": "上肢極限肌力與指力",
+      "tone": "primary",
+      "title": "攀岩上肢極限肌力實證指南（16 週週期・恢復與營養）",
+      "path": "docs/climbing_upper_body_strength_guide.md",
+      "paperCount": 42,
+      "summary": "深度拆解負重引體、單手引體（OAP）、暴力上槓、前水平、5mm 微邊與單指引體六大指標；涵蓋 Baar 6 小時肌腱不反應期、蚓狀肌防撕裂、MAW→MED 序列與 16 週課表。",
+      "highlights": ["MAW→MED 指力序列", "單吊環滑輪 OAP", "42 篇論文實證"]
+    },
+    {
+      "id": "shoulder_scapula",
+      "category": "肩膀與肩胛穩定",
+      "tone": "teal",
+      "title": "肩膀、肩胛穩定與過頭力量實證指南（12 週護肩課表）",
+      "path": "docs/shoulder_scapula_overhead_guide.md",
+      "paperCount": 18,
+      "summary": "解析攀岩者 GH:ST 肩肱節律偏移（3.7:1）、ER:IR 失衡（0.79）、無症狀菁英 3-T MRI 迷思、Wall Angel 等 5 項自評，以及整合 OSTRC 與 BMJ 離心復健的 12 週課表。",
+      "highlights": ["GH:ST 節律偏移", "OSTRC 降傷 28%", "18 篇論文實證"]
+    },
+    {
+      "id": "hip_glute",
+      "category": "髖發力與臀肌引擎",
+      "tone": "success",
+      "title": "髖發力、臀肌引擎與攀岩下肢力量指南（12 週課表）",
+      "path": "docs/hip_glute_power_guide.md",
+      "paperCount": 17,
+      "summary": "整合臀推 vs 深蹲 MRI 肌肥大實證、攀岩四大急性膝傷機制（Heel Hook 40.3% / Drop Knee 16.9%）、膕繩肌雙軌防傷（Nordic -51%）、後斜向護腰鏈與 12 週下肢 RFD 課表。",
+      "highlights": ["Heel Hook 護膝腿", "臀推 MRI 實證", "17 篇論文實證"]
+    },
+    {
+      "id": "calf_plyo",
+      "category": "小腿彈性與增強式跳躍",
+      "tone": "warning",
+      "title": "小腿彈性、阿基里斯腱剛性與增強式訓練實證指南（12 週）",
+      "path": "docs/calf_ankle_plyometrics_guide.md",
+      "paperCount": 20,
+      "summary": "區分腓腸肌（直膝）vs 比目魚肌（屈膝吸震）、阿基里斯腱 HSR 重負荷剛性重塑、抱石墜落 67% 下肢／40% 踝傷防護、快慢 SSC 與 <250 次／週觸地安全上限。",
+      "highlights": ["站姿 vs 坐姿 MRI", "HSR 肌腱剛性", "20 篇論文實證"]
+    },
+    {
+      "id": "core_tension",
+      "category": "全身張力與核心穩定",
+      "tone": "primary",
+      "title": "攀岩全身張力（Body Tension）與多平面核心實證指南",
+      "path": "docs/core_body_tension_guide.md",
+      "paperCount": 8,
+      "summary": "對照攀岩 10 週動態 vs 等長核心 RCT、2024 超音波深層核心排行（鳥狗式／側棒式居冠）、McGill 護腰穩定與 12 週仰角不脫腳進階課表。",
+      "highlights": ["動態+等長雙軌", "超音波排行實證", "12 週抗動作課表"]
+    },
+    {
+      "id": "ankle_hip_mob",
+      "category": "踝髖鬆動與衛教",
+      "tone": "teal",
+      "title": "腳踝與髖關節活動度改善：放鬆、彈力帶鬆動與衛教指南",
+      "path": "ankle_hip_mobility_guide.md",
+      "paperCount": 0,
+      "summary": "依據關節相鄰假說拆解踝髖卡關如何害腰椎代償；提供貼牆背屈、仰躺抱膝、90/90 自評表，以及寬彈力帶距骨後滑、髖關節囊鬆動與動作啟動整合 SOP。",
+      "highlights": ["關節相鄰假說", "寬彈力帶關節鬆動", "筋膜槍禁區守則"]
+    }
+  ]
+}

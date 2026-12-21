@@ -42,9 +42,16 @@ speed-climbing-plan/
 │   ├── nutrition.json        # [Agent: 營養補劑] RED-S 警示、熱量蛋白試算預設、AIS/ISSN Tier A/B/C 補劑矩陣
 │   ├── recovery.json         # [Agent: 身體恢復] 睡眠共識、冰浴 vs 桑拿 vs Zone 2 決策矩陣
 │   ├── climbing.json         # [Agent: 攀岩專項] 三項生理光譜、抓握力學、戰術與臨界力、各級體能常模、速度亮點
-│   └── papers.json           # [Shared / Coordinator 彙整] 同儕審查論文總表（遞增整數 id）
+│   ├── guides.json           # [Coordinator 彙整] 深度專題長文索引（對應 docs/*.md，站內閱讀器自動渲染）
+│   └── papers.json           # [Shared / Coordinator 彙整] 同儕審查論文總表（遞增整數 id，目前 60+ 篇）
+├── docs/                     # ⭐ 深度專題長文區（每位研究 Agent 認領一個專題 .md，仿照既有五部格式）
+│   ├── climbing_upper_body_strength_guide.md
+│   ├── shoulder_scapula_overhead_guide.md
+│   ├── hip_glute_power_guide.md
+│   ├── calf_ankle_plyometrics_guide.md
+│   └── core_body_tension_guide.md
 └── scripts/
-    └── validate-data.mjs     # 零依賴 Node.js 驗證腳本（檢查 JSON Schema、重複 ID、連結格式與隱私紅線）
+    └── validate-data.mjs     # 零依賴 Node.js 驗證腳本（檢查 JSON Schema、重複 ID、連結格式、專題檔案與隱私紅線）
 ```
 
 > **多 Agent 並行編輯 `data/papers.json` 規範**：若有多位 Sub-Agent 同時研究新論文，建議每位 Sub-Agent 先在各自回報中列出待加入的論文 JSON 陣列，由 **Coordinator（總控 Agent）** 統一分配遞增 `id` 合併寫入 `data/papers.json`，徹底杜絕衝突與 ID 碰撞。

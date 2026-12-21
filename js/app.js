@@ -72,7 +72,7 @@
 
   let DATA = {};
   try {
-    const [manifest, science, training, maintenance, nutrition, recovery, climbing, papers] =
+    const [manifest, science, training, maintenance, nutrition, recovery, climbing, papers, guides] =
       await Promise.all([
         loadJson('data/manifest.json'),
         loadJson('data/science.json'),
@@ -81,9 +81,10 @@
         loadJson('data/nutrition.json'),
         loadJson('data/recovery.json'),
         loadJson('data/climbing.json'),
-        loadJson('data/papers.json')
+        loadJson('data/papers.json'),
+        loadJson('data/guides.json')
       ]);
-    DATA = { manifest, science, training, maintenance, nutrition, recovery, climbing, papers };
+    DATA = { manifest, science, training, maintenance, nutrition, recovery, climbing, papers, guides };
   } catch (err) {
     const errBox = document.getElementById('load-error');
     if (errBox) {
@@ -93,9 +94,11 @@
     return;
   }
 
-  // Update footer version & nav paper badge
+  // Update footer version & nav badges
   const navPaperCount = document.getElementById('nav-paper-count');
   if (navPaperCount) navPaperCount.textContent = String(DATA.papers.papers.length);
+  const navGuideCount = document.getElementById('nav-guide-count');
+  if (navGuideCount) navGuideCount.textContent = String(DATA.guides.guides.length);
   const footerMeta = document.getElementById('footer-meta');
   if (footerMeta) {
     footerMeta.textContent = `v${DATA.manifest.version} · 更新於 ${DATA.manifest.lastUpdated} · 本機運算不收集個資`;
@@ -824,6 +827,237 @@
   `).join('');
 
   /* ------------------------------------------------------------------------
+     10b. Deep-Dive Research Guides Section & Lightweight Markdown Reader
+     ------------------------------------------------------------------------ */
+  const gData = DATA.guides;
+  document.getElementById('guides-eyebrow').textContent = gData.eyebrow;
+  document.getElementById('h-guides').textContent = `${gData.title}（${gData.guides.length} 篇）`;
+  document.getElementById('guides-lead').textContent = gData.lead;
+
+  const guideModal = document.getElementById('guide-modal');
+  const guideModalCat = document.getElementById('guide-modal-cat');
+  const guideModalTitle = document.getElementById('guide-modal-title');
+  const guideModalBody = document.getElementById('guide-modal-body');
+  const guideRawLink = document.getElementById('guide-raw-link');
+
+  function formatInlineMd(str) {
+    return str
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/&lt;a id=&quot;([^&]+)&quot;&gt;&lt;\/a&gt;/g, '<span id="$1"></span>')
+      .replace(/&lt;a id="([^"]+)"&gt;&lt;\/a&gt;/g, '<span id="$1"></span>')
+      .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+      .replace(/\[\[(\d+)\]\]\(#ref-\d+\)/g, '<sup>[$1]</sup>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>')
+      .replace(/\[([^\]]+)\]\((#[^)]+)\)/g, '<span>$1</span>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/\$([^$]+)\$/g, (_, expr) => {
+        const clean = expr
+          .replace(/\\text\{([^}]+)\}/g, '$1')
+          .replace(/\\ge(q)?\b/g, '≥')
+          .replace(/\\le(q)?\b/g, '≤')
+          .replace(/\\pm\b/g, '±')
+          .replace(/\\times\b/g, '×')
+          .replace(/\\cdot\b/g, '·')
+          .replace(/\\sim\b/g, '~')
+          .replace(/\\approx\b/g, '≈')
+          .replace(/\\tau\b/g, 'τ')
+          .replace(/\\eta_p\^2/g, 'ηp²')
+          .replace(/\\%/g, '%');
+        return `<span class="mono">${clean}</span>`;
+      });
+  }
+
+  function renderMarkdownToHtml(md) {
+    const lines = md.replace(/\r\n/g, '\n').split('\n');
+    const out = [];
+    let i = 0;
+    let inList = null;
+
+    function closeList() {
+      if (inList) { out.push(`</${inList}>`); inList = null; }
+    }
+
+    while (i < lines.length) {
+      const line = lines[i];
+
+      // Fenced code / mermaid block
+      if (line.trim().startsWith('```')) {
+        closeList();
+        const lang = line.trim().slice(3).trim();
+        const block = [];
+        i++;
+        while (i < lines.length && !lines[i].trim().startsWith('```')) {
+          block.push(lines[i]);
+          i++;
+        }
+        i++;
+        const label = lang === 'mermaid' ? '【流程圖結構摘要（於 GitHub 可見圖形化版本）】\n' : '';
+        const escaped = block.join('\n').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        out.push(`<pre class="md-diagram-note">${label}${escaped}</pre>`);
+        continue;
+      }
+
+      // Markdown table
+      if (line.trim().startsWith('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
+        closeList();
+        const splitRow = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+        const headers = splitRow(line);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].trim().startsWith('|')) {
+          rows.push(splitRow(lines[i]));
+          i++;
+        }
+        out.push(`<div class="md-table-wrap"><table><thead><tr>${headers.map(h => `<th>${formatInlineMd(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${formatInlineMd(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+        continue;
+      }
+
+      // Horizontal rule
+      if (/^\s*---+\s*$/.test(line)) {
+        closeList();
+        out.push('<hr>');
+        i++;
+        continue;
+      }
+
+      // Headings
+      const hMatch = line.match(/^(#{1,4})\s+(.*)$/);
+      if (hMatch) {
+        closeList();
+        const lvl = hMatch[1].length;
+        out.push(`<h${lvl}>${formatInlineMd(hMatch[2])}</h${lvl}>`);
+        i++;
+        continue;
+      }
+
+      // Blockquote / GitHub Alert
+      if (line.trim().startsWith('>')) {
+        closeList();
+        const qLines = [];
+        while (i < lines.length && lines[i].trim().startsWith('>')) {
+          qLines.push(lines[i].replace(/^\s*>\s?/, ''));
+          i++;
+        }
+        const alertLabels = {
+          IMPORTANT: '重點提醒', NOTE: '補充說明', TIP: '實戰技巧', WARNING: '注意事項', CAUTION: '安全警示'
+        };
+        const cleaned = qLines
+          .map(l => {
+            const m = l.match(/^\[!(IMPORTANT|NOTE|TIP|WARNING|CAUTION)\]\s*(.*)$/i);
+            if (m) {
+              const key = m[1].toUpperCase();
+              return `<strong>【${alertLabels[key] || key}】</strong>${formatInlineMd(m[2])}`;
+            }
+            return formatInlineMd(l);
+          })
+          .join('<br>');
+        out.push(`<blockquote>${cleaned}</blockquote>`);
+        continue;
+      }
+
+      // Unordered list
+      const ulMatch = line.match(/^\s*[-*]\s+(.*)$/);
+      if (ulMatch) {
+        if (inList !== 'ul') { closeList(); out.push('<ul>'); inList = 'ul'; }
+        out.push(`<li>${formatInlineMd(ulMatch[1])}</li>`);
+        i++;
+        continue;
+      }
+
+      // Ordered list
+      const olMatch = line.match(/^\s*\d+\.\s+(.*)$/);
+      if (olMatch) {
+        if (inList !== 'ol') { closeList(); out.push('<ol>'); inList = 'ol'; }
+        out.push(`<li>${formatInlineMd(olMatch[1])}</li>`);
+        i++;
+        continue;
+      }
+
+      // Blank line
+      if (!line.trim()) {
+        closeList();
+        i++;
+        continue;
+      }
+
+      // Normal paragraph
+      closeList();
+      out.push(`<p>${formatInlineMd(line)}</p>`);
+      i++;
+    }
+    closeList();
+    return out.join('\n');
+  }
+
+  let guidesBundleCache = null;
+
+  async function openGuideReader(guide) {
+    guideModalCat.textContent = guide.category;
+    guideModalTitle.textContent = guide.title;
+    guideRawLink.href = guide.path;
+    guideModalBody.innerHTML = '<p>正在載入專題全文…</p>';
+    guideModal.classList.add('is-open');
+    try {
+      let mdText = null;
+      if (!guidesBundleCache) {
+        try {
+          const bRes = await fetch('data/guides-content.json');
+          if (bRes.ok) guidesBundleCache = await bRes.json();
+        } catch (e) {}
+      }
+      if (guidesBundleCache && guidesBundleCache[guide.id]) {
+        mdText = guidesBundleCache[guide.id];
+      } else {
+        const res = await fetch(guide.path);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        mdText = await res.text();
+      }
+      guideModalBody.innerHTML = renderMarkdownToHtml(mdText);
+      guideModalBody.scrollTop = 0;
+    } catch (err) {
+      guideModalBody.innerHTML = `<p style="color:var(--status-danger);">載入全文失敗（${err.message}），請直接前往 GitHub 檢視 <code>${guide.path}</code>。</p>`;
+    }
+  }
+
+  function closeGuideReader() {
+    guideModal?.classList.remove('is-open');
+  }
+  document.getElementById('close-guide')?.addEventListener('click', closeGuideReader);
+  guideModal?.addEventListener('click', e => { if (e.target === guideModal) closeGuideReader(); });
+
+  const guidesGrid = document.getElementById('guides-grid');
+  guidesGrid.innerHTML = gData.guides.map((g, idx) => `
+    <article class="card card-interactive stack-sm" data-guide-idx="${idx}" tabindex="0" role="button" style="display:flex;flex-direction:column;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.4rem;">
+        <span class="tag tag-${g.tone}">${g.category}</span>
+        ${g.paperCount > 0 ? `<span class="mono card-meta">${g.paperCount} 篇文獻</span>` : '<span class="mono card-meta">實務評估指南</span>'}
+      </div>
+      <h3 class="card-title">${g.title}</h3>
+      <p class="card-body">${g.summary}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.2rem;">
+        ${g.highlights.map(h => `<span class="tag">${h}</span>`).join('')}
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.45rem;padding-top:0.65rem;border-top:1px solid var(--border-subtle);margin-top:auto;">
+        <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${g.path}</span>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--accent-primary);white-space:nowrap;">閱讀全文 →</span>
+      </div>
+    </article>
+  `).join('');
+
+  guidesGrid.addEventListener('click', e => {
+    const card = e.target.closest('[data-guide-idx]');
+    if (card) openGuideReader(gData.guides[Number(card.dataset.guideIdx)]);
+  });
+  guidesGrid.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const card = e.target.closest('[data-guide-idx]');
+      if (card) { e.preventDefault(); openGuideReader(gData.guides[Number(card.dataset.guideIdx)]); }
+    }
+  });
+
+  /* ------------------------------------------------------------------------
      11. Research Library (Dynamic from data/papers.json)
      ------------------------------------------------------------------------ */
   const pap = DATA.papers;
@@ -897,6 +1131,10 @@
   const searchIndex = [
     ...DATA.manifest.pillars.map(p => ({
       title: p.title, snippet: p.desc, badge: '知識專區', section: p.id
+    })),
+    ...gData.guides.map(g => ({
+      title: `深度專題：${g.title}`, snippet: g.summary, badge: '專題長文', section: 'guides',
+      onSelect: () => openGuideReader(g)
     })),
     ...mnt.prehabRegions.map(r => ({
       title: `傷痛防護：${r.label}`, snippet: r.mechanism, badge: '保養防護', section: 'maintenance',
@@ -973,8 +1211,9 @@
       e.preventDefault(); openSearch();
     } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
       e.preventDefault(); openSearch();
-    } else if (e.key === 'Escape' && searchModal?.classList.contains('is-open')) {
-      closeSearch();
+    } else if (e.key === 'Escape') {
+      if (guideModal?.classList.contains('is-open')) closeGuideReader();
+      else if (searchModal?.classList.contains('is-open')) closeSearch();
     }
   });
 })();

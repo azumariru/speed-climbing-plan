@@ -2,7 +2,7 @@
   "sectionId": "science",
   "eyebrow": "01 · SPORTS SCIENCE FUNDAMENTALS",
   "title": "運動科學核心知識",
-  "lead": "攀岩不是「拉到力竭就會變強」。理解能量代謝、神經徵召、力－速－功率曲線（F-V-P）與肌腱適應時程，才能用最少受傷風險換取長期穩定的實力成長。",
+  "lead": "攀岩不是「拉到力竭就會變強」。理解能量代謝、神經徵召、力－速－功率曲線（F-V-P）、肌腱膠原不反應期與關節相鄰假說，才能用最低受傷風險換取長期實力成長。",
   "energySystems": {
     "citation": "Frontiers in Physiology 2022 · Askari Hosseini 2023",
     "breakdown": [
@@ -33,23 +33,23 @@
     {
       "tag": "神經肌肉與力－速－功率 (F-V-P)",
       "tone": "primary",
-      "title": "最大肌力 (F0)、發力率 (RFD) 與 PAPE",
+      "title": "最大肌力 (F0)、收縮模式差異與 PAPE",
       "points": [
-        "<strong>尺寸原則與 RFD</strong>：攀岩抓住難點或瞬間起跳往往只有 <strong>0.2–0.4 秒</strong>，勝負不在「能不能慢慢拉起」，而在「前 200 毫秒能爆出多少力（發力率 RFD）」。訓練應結合大重量（推高 F0）與「意圖最快速度」發力。",
-        "<strong>黃金 60% 功率點（Muñoz 2024）</strong>：高水準攀登者的引體峰值功率約出現在 <strong>60% 1RM</strong>（一般水準多落在 70%+）。拉高最大力量上限後，自身體重會自動落回更輕快、易爆發的區間。",
-        "<strong>PAPE 活化後增益（Sas-Nowosielski 2022）</strong>：先做一組 <strong>5RM 負重引體</strong>、休 3–4 分鐘再做爆發拍高（Power Slap），拍高距離顯著提升 <strong>+7.4 cm（p&lt;0.001）</strong>、輸出功率暴增 <strong>+84 W</strong>。",
+        "<strong>為什麼只爬牆不夠（Stien 2023 統合分析）</strong>：在常規攀岩外加入結構化低量高強度阻力訓練，可顯著提升整體攀岩表現（SDM=0.57）、最大指力（0.41）、發力率 RFD（0.91）與前臂耐力（1.23）。",
+        "<strong>引體三種收縮模式實證（Vigouroux &amp; Devise 2024）</strong>：超負荷離心（ECC）最能推高 1RM（<strong>+5.0%</strong>）並擴大 ROM（+13.4%）；增強式爆發（PLYO）大幅提升總機械功（<strong>+21.9%</strong>）；等長鎖定（ISO）強化肌腱剛性並提升 SSC 功率（+15.6%）。",
+        "<strong>黃金 60% 功率點 &amp; PAPE</strong>：頂尖選手引體峰值功率約在 <strong>60% 1RM</strong>（Muñoz 2024）；先做一組 <strong>5RM 負重引體</strong>、休 3–4 分鐘再做爆發拍高（PAPE），距離顯著 <strong>+7.4 cm</strong>、功率 <strong>+84 W</strong>（Sas-Nowosielski 2022）。",
         "<strong>彈性利用率 EUR（CMJ ÷ SJ）</strong>：1.10–1.20 為黃金平衡；&lt;1.10 偏缺肌腱彈性（多練增強式跳躍），&gt;1.20 偏缺純下肢肌力（先衝六角槓／深蹲最大力）。"
       ]
     },
     {
       "tag": "結締組織機械生物學",
       "tone": "teal",
-      "title": "為什麼「肌肉變強了，手指卻受傷了」？",
+      "title": "肌腱適應時間差與「10 分鐘微刺激＋6 小時不反應期」",
       "points": [
-        "<strong>適應時間差陷阱</strong>：神經驅動與肌力在 <strong>2–4 週</strong>就能明顯上升；但肌腱與 A2/A4 滑車血管少、代謝慢，需要 <strong>8–12 週以上</strong>才能顯著增厚並提高剛性。傷害常發生在「剛覺得變強就狂加小點難度」的第 4–6 週。",
-        "<strong>肌腱需要高張力慢速刺激</strong>：研究顯示高負荷（70–90% MVC）、慢速離心或等長負荷（如 10 秒 Max Hang / Heavy Slow Resistance）才能穿透「應力遮蔽」，刺激肌腱細胞合成第一型膠原蛋白。",
-        "<strong>膠原合成的黃金頻率</strong>：單次重負荷後，肌腱膠原合成在 24–36 小時達高峰，因此高強度指力板每週安排 <strong>2 次（間隔 ≥ 48 小時）</strong>效益最佳，天天硬掛反而分解大於合成。",
-        "<strong>24 小時晨僵監控</strong>：肌腱保養允許執行時微感緊繃（≤ 2–3/10），但<strong>隔天早上的指節或手肘僵硬絕不可惡化</strong>。"
+        "<strong>高風險窗口期（第 4–10 週）</strong>：神經驅動（2–4 週）與肌肥大（4–8 週）遠快於肌腱與滑車結構重塑（<strong>12–24+ 週</strong>）。Bohm (2015) 27 篇統合分析證實：必須施加 <strong>&gt;70% MVC 高負荷且持續 ≥12 週</strong>，肌腱剛性（SMD=0.70）才會穩固成長。",
+        "<strong>Baar (2017) 細胞不反應期鐵則</strong>：肌腱／韌帶細胞在受載後 <strong>10 分鐘內</strong>即達膠原合成訊號峰值，之後訊號關閉並進入長達 <strong>6 小時不反應期</strong>。一次硬掛兩小時指力板只會累積微損傷，反而可利用間隔 ≥6 小時的 5–10 分鐘「亞最大無痛等長輕拉（No-Hangs）」額外觸發膠原合成！",
+        "<strong>關節相鄰假說（Joint-by-Joint）</strong>：<strong>腳踝、髖關節與胸椎</strong>天生需要高活動度；<strong>膝蓋與腰椎</strong>需要高穩定度。一旦踝背屈或髖活動度卡死，深蹲、六角槓或高腳踩踏時身體就會強迫腰椎彎曲代償而拉傷。",
+        "<strong>24 小時晨僵監控</strong>：肌腱負荷允許執行時微感緊繃（≤ 2–3/10），但<strong>隔日早晨指節或肘部僵硬超過 15 分鐘即屬過載黃燈</strong>。"
       ]
     }
   ],
@@ -70,9 +70,9 @@
       "desc": "<strong>|r| &gt; 0.7</strong> 為極強相關；<strong>R² = 81%</strong> 表示單靠該指標（如垂直跳高度）即可解釋選手間 81% 的表現落差。"
     },
     {
-      "code": "效應量 Cohen's d",
+      "code": "效應量 SMD / d",
       "colorVar": "--status-success",
-      "desc": "比 p 值更實用，衡量「實際效果大不大」：0.2 小、0.5 中、<strong>≥ 0.8 大效應</strong>（如 β-丙胺酸攀岩實驗達 d = 1.44–1.55）。"
+      "desc": "比 p 值更能判斷「實際效益有多大」：0.2 小、0.5 中、<strong>≥ 0.8 大效應</strong>（如指力阻力訓練對 RFD 效應量達 SDM = 0.91）。"
     }
   ]
 }

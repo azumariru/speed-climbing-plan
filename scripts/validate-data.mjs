@@ -20,7 +20,8 @@ const requiredFiles = [
   'nutrition.json',
   'recovery.json',
   'climbing.json',
-  'papers.json'
+  'papers.json',
+  'guides.json'
 ];
 
 let errors = 0;
@@ -143,6 +144,26 @@ if (loaded['training.json']) {
     fail(`Expected 8 general training weeks, found ${weeks.length}`);
   }
   ok(`Validated ${tplCount} goal templates & ${weeks.length}-week universal block`);
+}
+
+// 7. Schema checks for guides.json & linked markdown files + sync data/guides-content.json
+if (loaded['guides.json']) {
+  const guides = loaded['guides.json'].guides || [];
+  const bundle = {};
+  for (const g of guides) {
+    if (!g.id || !g.title || !g.path) {
+      fail(`Invalid guide entry: ${g.id || '(unnamed)'}`);
+      continue;
+    }
+    const mdFull = path.join(rootDir, g.path);
+    if (!fs.existsSync(mdFull)) {
+      fail(`Guide "${g.id}" references missing markdown file: ${g.path}`);
+    } else {
+      bundle[g.id] = fs.readFileSync(mdFull, 'utf8');
+    }
+  }
+  fs.writeFileSync(path.join(dataDir, 'guides-content.json'), JSON.stringify(bundle));
+  ok(`Validated ${guides.length} deep-dive markdown guides & synced data/guides-content.json`);
 }
 
 if (errors > 0) {
