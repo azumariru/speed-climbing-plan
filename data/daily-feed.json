@@ -1,10 +1,19 @@
 {
-  "updatedDate": "2026-12-22",
+  "updatedDate": "2026-12-23",
   "scheduleNote": "每日台灣時間 07:00 自動更新",
-  "paperTotal": 122,
+  "paperTotal": 124,
   "guideTotal": 18,
-  "newlyAddedToday": 0,
+  "newlyAddedToday": 2,
   "latestTopics": [
+    {
+      "id": "elbow_tendinopathy",
+      "category": "手肘肌腱病變與重返鎖臂",
+      "tone": "danger",
+      "title": "攀岩者手肘肌腱病變（高爾夫球肘、網球肘與肱肌攀岩肘）實證鑑別、HSR 復健與安全重返鎖臂指南（12 週）",
+      "paperCount": 30,
+      "route": "maintenance/rehab/elbow",
+      "tagline": "三大肘痛鑑別＋紅旗 · 破除類固醇反噬迷思 · HSR/吊環鎖臂 12 週"
+    },
     {
       "id": "masters_longevity",
       "category": "熟齡與長青攀岩管理",
@@ -31,7 +40,9 @@
       "paperCount": 32,
       "route": "training/muscles/fingerboard_rfd_cf",
       "tagline": "五大指力模式實證 · 4 分鐘 CF 與 W' 自測 · 抱石/先鋒 12 週課表"
-    },
+    }
+  ],
+  "randomTopics": [
     {
       "id": "neck_thoracic_breathing",
       "category": "頸胸椎與呼吸力學",
@@ -40,26 +51,15 @@
       "paperCount": 29,
       "route": "maintenance/rehab/neck_thoracic",
       "tagline": "稜鏡眼鏡與紅旗分流 · 攀岩背肩胸連動 · 動態呼氣＋29 篇實證"
-    }
-  ],
-  "randomTopics": [
-    {
-      "id": "upper_body",
-      "category": "上肢極限肌力與指力",
-      "tone": "primary",
-      "title": "攀岩上肢極限肌力實證指南（16 週週期・恢復與營養）",
-      "paperCount": 42,
-      "route": "training/muscles/upper_body",
-      "tagline": "MAW→MED 指力序列 · 單吊環滑輪 OAP · 42 篇論文實證"
     },
     {
-      "id": "elbow_tendinopathy",
-      "category": "手肘肌腱病變與重返鎖臂",
-      "tone": "danger",
-      "title": "攀岩者手肘肌腱病變（高爾夫球肘、網球肘與肱肌攀岩肘）實證鑑別、HSR 復健與安全重返鎖臂指南（12 週）",
-      "paperCount": 30,
-      "route": "maintenance/rehab/elbow",
-      "tagline": "三大肘痛鑑別＋紅旗 · 破除類固醇反噬迷思 · HSR/吊環鎖臂 12 週"
+      "id": "psychology_cognition",
+      "category": "心理抗壓與視覺讀線",
+      "tone": "success",
+      "title": "攀岩墜落恐懼、焦慮調控與視覺讀線認知科學指南（8–12 週）",
+      "paperCount": 22,
+      "route": "climbing/tactics/psychology_cognition",
+      "tagline": "5 階段墜落訓練 · 眼動讀線四大策略 · 22 篇論文實證"
     },
     {
       "id": "calf_plyo",
@@ -71,16 +71,32 @@
       "tagline": "站姿 vs 坐姿 MRI · HSR 肌腱剛性 · 20 篇論文實證"
     },
     {
-      "id": "knee_meniscus",
-      "category": "膝蓋半月板與 Heel Hook",
+      "id": "pulley_rehab_campus",
+      "category": "滑車復健與校園板進階",
       "tone": "danger",
-      "title": "攀岩膝蓋半月板、Heel Hook／Drop Knee 防護與重返岩牆指南（12 週）",
-      "paperCount": 19,
-      "route": "maintenance/rehab/knee_meniscus",
-      "tagline": "Heel Hook／Drop Knee · 2025 重返岩牆標準 · 19 篇論文實證"
+      "title": "手指滑車（A2／A4）撕裂實證分級復健、重返岩牆 SOP 與校園板安全指南（12 週）",
+      "paperCount": 30,
+      "route": "maintenance/rehab/pulley",
+      "tagline": "超音波 TB 閾值／PPS · Phase 1–5 與 LSI 門檻 · 校園板安全進階"
     }
   ],
   "newestPapers": [
+    {
+      "id": 124,
+      "year": 2026,
+      "category": "climbing",
+      "title": "Woods et al. (2026) · Watch Out Below! A Comparison of Hiking and Rock Climbing Falls at a Level I Trauma Center",
+      "journal": "Prehospital emergency care",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43210802/"
+    },
+    {
+      "id": 123,
+      "year": 2027,
+      "category": "nutrition",
+      "title": "Wentz et al. (2027) · Rock Climbing and Nutrition: How Diet and Anthropometric Factors Influence Performance",
+      "journal": "Journal of strength and conditioning research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43019555/"
+    },
     {
       "id": 122,
       "year": 2026,
@@ -88,22 +104,6 @@
       "title": "Kaar et al. (2026) · Therapeutic Climbing in Pediatric Practice: Therapist Perspectives on Mechanisms, Delivery, and Contextual Factors - A Qualitative Study",
       "journal": "Occupational therapy in health care",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42848022/"
-    },
-    {
-      "id": 121,
-      "year": 2026,
-      "category": "maintenance",
-      "title": "Schöffl et al. (2026) · Training composition and finger injuries in sport climbing: a 6-year multicenter registry analysis of 488 climbers",
-      "journal": "Frontiers in sports and active living",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43080250/"
-    },
-    {
-      "id": 120,
-      "year": 2024,
-      "category": "recovery",
-      "title": "Gáspari et al. (2024) · Recovery Markers in Elite Climbers After National Boulder Championship",
-      "journal": "Frontiers in Sports and Active Living",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10885134/"
     }
   ]
 }
