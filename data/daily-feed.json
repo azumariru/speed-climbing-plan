@@ -1,0 +1,109 @@
+{
+  "updatedDate": "2026-12-22",
+  "scheduleNote": "每日台灣時間 07:00 自動更新",
+  "paperTotal": 122,
+  "guideTotal": 18,
+  "newlyAddedToday": 0,
+  "latestTopics": [
+    {
+      "id": "masters_longevity",
+      "category": "熟齡與長青攀岩管理",
+      "tone": "success",
+      "title": "熟齡與長青攀岩者（35–60+ 歲）肌力維持、手指骨關節炎與肌腱恢復實證指南（12 週）",
+      "paperCount": 26,
+      "route": "climbing/populations/masters_longevity",
+      "tagline": "10 年手指 OA 實證 · 0.4 g/kg 抗合成阻抗 · 3:1 減量 12 週課表"
+    },
+    {
+      "id": "foot_shoe_biomechanics",
+      "category": "岩鞋力學與足部防護",
+      "tone": "warning",
+      "title": "攀岩鞋生物力學、足部內在肌與拇趾外翻／足底筋膜防護指南（12 週課表）",
+      "paperCount": 24,
+      "route": "maintenance/rehab/foot_hallux",
+      "tagline": "過度縮碼與軟硬鞋權衡 · Rathleff 足底高負荷 · 24 篇論文＋12 週課表"
+    },
+    {
+      "id": "fingerboard_rfd_cf",
+      "category": "指力週期、RFD 與臨界力",
+      "tone": "primary",
+      "title": "指力板週期化、RFD 快速發力與臨界力（CF）訓練實證全攻略（12 週課表）",
+      "paperCount": 32,
+      "route": "training/muscles/fingerboard_rfd_cf",
+      "tagline": "五大指力模式實證 · 4 分鐘 CF 與 W' 自測 · 抱石/先鋒 12 週課表"
+    },
+    {
+      "id": "neck_thoracic_breathing",
+      "category": "頸胸椎與呼吸力學",
+      "tone": "teal",
+      "title": "確保者頸椎（Belayer's Neck）、胸椎活動度與呼吸力學實證指南（12 週）",
+      "paperCount": 29,
+      "route": "maintenance/rehab/neck_thoracic",
+      "tagline": "稜鏡眼鏡與紅旗分流 · 攀岩背肩胸連動 · 動態呼氣＋29 篇實證"
+    }
+  ],
+  "randomTopics": [
+    {
+      "id": "upper_body",
+      "category": "上肢極限肌力與指力",
+      "tone": "primary",
+      "title": "攀岩上肢極限肌力實證指南（16 週週期・恢復與營養）",
+      "paperCount": 42,
+      "route": "training/muscles/upper_body",
+      "tagline": "MAW→MED 指力序列 · 單吊環滑輪 OAP · 42 篇論文實證"
+    },
+    {
+      "id": "elbow_tendinopathy",
+      "category": "手肘肌腱病變與重返鎖臂",
+      "tone": "danger",
+      "title": "攀岩者手肘肌腱病變（高爾夫球肘、網球肘與肱肌攀岩肘）實證鑑別、HSR 復健與安全重返鎖臂指南（12 週）",
+      "paperCount": 30,
+      "route": "maintenance/rehab/elbow",
+      "tagline": "三大肘痛鑑別＋紅旗 · 破除類固醇反噬迷思 · HSR/吊環鎖臂 12 週"
+    },
+    {
+      "id": "calf_plyo",
+      "category": "小腿彈性與增強式跳躍",
+      "tone": "warning",
+      "title": "小腿彈性、阿基里斯腱剛性與增強式訓練實證指南（12 週）",
+      "paperCount": 20,
+      "route": "training/muscles/calf_plyo",
+      "tagline": "站姿 vs 坐姿 MRI · HSR 肌腱剛性 · 20 篇論文實證"
+    },
+    {
+      "id": "knee_meniscus",
+      "category": "膝蓋半月板與 Heel Hook",
+      "tone": "danger",
+      "title": "攀岩膝蓋半月板、Heel Hook／Drop Knee 防護與重返岩牆指南（12 週）",
+      "paperCount": 19,
+      "route": "maintenance/rehab/knee_meniscus",
+      "tagline": "Heel Hook／Drop Knee · 2025 重返岩牆標準 · 19 篇論文實證"
+    }
+  ],
+  "newestPapers": [
+    {
+      "id": 122,
+      "year": 2026,
+      "category": "climbing",
+      "title": "Kaar et al. (2026) · Therapeutic Climbing in Pediatric Practice: Therapist Perspectives on Mechanisms, Delivery, and Contextual Factors - A Qualitative Study",
+      "journal": "Occupational therapy in health care",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42848022/"
+    },
+    {
+      "id": 121,
+      "year": 2026,
+      "category": "maintenance",
+      "title": "Schöffl et al. (2026) · Training composition and finger injuries in sport climbing: a 6-year multicenter registry analysis of 488 climbers",
+      "journal": "Frontiers in sports and active living",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43080250/"
+    },
+    {
+      "id": 120,
+      "year": 2024,
+      "category": "recovery",
+      "title": "Gáspari et al. (2024) · Recovery Markers in Elite Climbers After National Boulder Championship",
+      "journal": "Frontiers in Sports and Active Living",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10885134/"
+    }
+  ]
+}

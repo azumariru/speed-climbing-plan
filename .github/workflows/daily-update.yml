@@ -1,0 +1,43 @@
+name: Daily ClimbScience Knowledge & Homepage Update (07:00 UTC+8)
+
+on:
+  schedule:
+    # 23:00 UTC = 07:00 Asia/Taipei (UTC+8) every day
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  daily-update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Update PubMed knowledge base & homepage daily feed
+        run: node scripts/daily-update.mjs
+
+      - name: Validate data schema, privacy guardrails & JS syntax
+        run: |
+          node scripts/validate-data.mjs
+          node --check js/app.js
+
+      - name: Commit and push daily update if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain)" ]; then
+            TODAY=$(TZ=Asia/Taipei date +%Y-%m-%d)
+            git add data/manifest.json data/papers.json data/daily-feed.json data/guides/
+            git commit -m "chore(daily): 07:00 UTC+8 knowledge & homepage refresh (${TODAY})"
+            git push
+          else
+            echo "No changes to commit today."
+          fi

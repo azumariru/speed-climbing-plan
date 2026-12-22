@@ -4,855 +4,1137 @@
   "title": "同儕審查論文與官方共識資料庫",
   "lead": "本站所有運動科學數據、課表邏輯、傷痛防護、營養補劑與恢復建議皆可溯源至以下同儕審查文獻，點擊即可直達 PMC / PubMed / BJSM / MDPI / arXiv 原文。",
   "categories": [
-    { "id": "all", "label": "全部" },
-    { "id": "training", "label": "訓練與指力" },
-    { "id": "science", "label": "運動科學" },
-    { "id": "climbing", "label": "抓握與專項" },
-    { "id": "maintenance", "label": "保養與防護" },
-    { "id": "nutrition", "label": "營養與補劑" },
-    { "id": "recovery", "label": "恢復與睡眠" },
-    { "id": "speed", "label": "速度攀登" }
+    {
+      "id": "all",
+      "label": "全部"
+    },
+    {
+      "id": "training",
+      "label": "訓練與指力"
+    },
+    {
+      "id": "science",
+      "label": "運動科學"
+    },
+    {
+      "id": "climbing",
+      "label": "抓握與專項"
+    },
+    {
+      "id": "maintenance",
+      "label": "保養與防護"
+    },
+    {
+      "id": "nutrition",
+      "label": "營養與補劑"
+    },
+    {
+      "id": "recovery",
+      "label": "恢復與睡眠"
+    },
+    {
+      "id": "speed",
+      "label": "速度攀登"
+    }
   ],
   "papers": [
     {
-      "id": 1, "category": "training", "year": 2025,
+      "id": 1,
+      "category": "training",
+      "year": 2025,
       "title": "Reliability of Finger Strength Assessment Methods in Climbing: A Systematic Review (2025)",
       "journal": "PMC / PRISMA Systematic Review",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12521219/",
       "takeaway": "系統回顧 15 篇指力測試研究：固定深度 20–23 mm 邊緣最大等長指力測試（MIFS）再測信度極高（中位 ICC 0.85–0.99），應作為標準監控工具。"
     },
     {
-      "id": 2, "category": "training", "year": 2022,
+      "id": 2,
+      "category": "training",
+      "year": 2022,
       "title": "The Effects of 10 Weeks Hangboard Training on Climbing-Specific Strength (2022)",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9092147/",
       "takeaway": "10 週結構化指力板訓練搭配常規攀岩，使 23mm 峰值指力 +17%、平均力 +18%、發力率 RFD +28%、懸吊耐力 +12%（ES 0.73–1.12），純爬岩組則無顯著進步。"
     },
     {
-      "id": 3, "category": "training", "year": 2021,
+      "id": 3,
+      "category": "training",
+      "year": 2021,
       "title": "Mundry et al. (2021) · Hangboard Training in Advanced Climbers: A Randomized Controlled Trial",
       "journal": "Scientific Reports",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8241953/",
       "takeaway": "隨機對照試驗證實：每週漸進加重（+1.25 kg）的 8 週指力板懸吊組，整體握力與捏點力量進步顯著優於單純常規攀爬對照組（p=0.032）。"
     },
     {
-      "id": 4, "category": "training", "year": 2024,
+      "id": 4,
+      "category": "training",
+      "year": 2024,
       "title": "Effects of Different Loading Programs on Finger Strength in Rock Climbers (2024)",
       "journal": "Sports Medicine - Open / PMC",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576708/",
       "takeaway": "分析超過 500 名攀岩者指力訓練數據：20mm 半開放 Max Hangs（高強度短秒）與亞最大高頻訓練（Abrahangs）皆可顯著提升指力體重比。"
     },
     {
-      "id": 5, "category": "science", "year": 2024,
+      "id": 5,
+      "category": "science",
+      "year": 2024,
       "title": "Measuring Critical Force in Sport Climbers: Validation of the 4-Minute All-Out Test (2024)",
       "journal": "European Journal of Applied Physiology / PMC",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11365833/",
       "takeaway": "驗證 4 分鐘 7:3 全力前臂臨界力（Critical Force, CF）測試，可單次精準畫出每位攀岩者的前臂有氧穩態上限與酸化閾值。"
     },
     {
-      "id": 6, "category": "science", "year": 2022,
+      "id": 6,
+      "category": "science",
+      "year": 2022,
       "title": "Optimization of an Intermittent Finger Endurance Test for Climbers (2022)",
       "journal": "Int J Environ Res Public Health / PMC",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9168274/",
       "takeaway": "60% MVC 採 7 秒拉／2 秒休間歇指力測試結合最大指力，可解釋男性 46.3% 與女性 31.5% 的先鋒攀登能力差異。"
     },
     {
-      "id": 7, "category": "science", "year": 2022,
+      "id": 7,
+      "category": "science",
+      "year": 2022,
       "title": "Climbing-Specific Exercise Tests: Energy System Contributions (2022)",
       "journal": "Frontiers in Physiology",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8819085/",
       "takeaway": "定量測量全力攀登三大能量系統佔比：無氧非乳酸 ATP-PCr（62.4%）、無氧糖解（18.2%）與有氧氧化（19.4%）。"
     },
     {
-      "id": 8, "category": "science", "year": 2022,
+      "id": 8,
+      "category": "science",
+      "year": 2022,
       "title": "Sas-Nowosielski & Kandzia (2022) · Acute Effects of PAPE of 5RM Weighted Pull-Ups",
       "journal": "Journal of Human Kinetics",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9679189/",
       "takeaway": "先做一組 5RM 負重引體休息 3–4 分鐘作為 PAPE 喚醒，可讓攀岩爆發拍高距離顯著 +7.4 cm（p<0.001）、輸出功率暴增 +84 W。"
     },
     {
-      "id": 9, "category": "science", "year": 2020,
+      "id": 9,
+      "category": "science",
+      "year": 2020,
       "title": "Levernier, Samozino & Laffaye (2020) · Force-Velocity-Power Profile in High-Elite Climbers",
       "journal": "Int J Sports Physiol Perform (IJSPP)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/32570210/",
       "takeaway": "系統比較抱石、先鋒與速度三項頂尖攀岩者上肢引體 F-V-P 力速曲線，協助判斷選手屬於「缺最大肌力 F0」還是「缺高速爆發 V0」。"
     },
     {
-      "id": 10, "category": "training", "year": 2023,
+      "id": 10,
+      "category": "training",
+      "year": 2023,
       "title": "Stien, Riiser, Saeterbakken & Andersen (2023) · Climbing & Resistance Training Meta-Analysis",
       "journal": "Biology of Sport",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9806751/",
       "takeaway": "統合 11 篇介入研究證實：結構化攀岩阻力訓練顯著優於純攀岩（整體表現 SDM=0.57、最大指力 0.41、發力率 RFD 0.91、前臂耐力 1.23）。"
     },
     {
-      "id": 11, "category": "climbing", "year": 2024,
+      "id": 11,
+      "category": "climbing",
+      "year": 2024,
       "title": "Motion Analysis of the Wrist and Finger Joints in Sport Climbing (2024)",
       "journal": "Sensors / PMC",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048272/",
       "takeaway": "光學動捕量化三種抓握 PIP 屈曲角度：全扣 87°±12°、半開放 70°±14°、開放抓 39°±27°；復健期開放抓避開小指可降滑車負荷。"
     },
     {
-      "id": 12, "category": "climbing", "year": 2022,
+      "id": 12,
+      "category": "climbing",
+      "year": 2022,
       "title": "Reliability and Validity of Functional Grip Strength Across Multiple Hold Types (2022)",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10503502/",
       "takeaway": "跨邊緣與斜點（Sloper）等多元岩點測試（ICC ≥ 0.88），證明全方位抓點力量變異能力與 On-Sight 成績高度相關。"
     },
     {
-      "id": 13, "category": "maintenance", "year": 2023,
+      "id": 13,
+      "category": "maintenance",
+      "year": 2023,
       "title": "Schöffl et al. (2003) & Systematic Review (2023) · Flexor Tendon Pulley Injuries in Climbers",
       "journal": "Wilderness & Environmental Medicine / Arch Plast Surg",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10495204/",
       "takeaway": "確立攀岩滑車 1–4 級分級準則：Grade 1–3 採保守復健與保護性貼紮，Grade 4 多重撕裂伴弓弦位移需評估手術重建。"
     },
     {
-      "id": 14, "category": "maintenance", "year": 2019,
+      "id": 14,
+      "category": "maintenance",
+      "year": 2019,
       "title": "Wiewelhove et al. (2019) · A Meta-Analysis of the Effects of Foam Rolling on Performance & Recovery",
       "journal": "Frontiers in Physiology",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6465761/",
       "takeaway": "統合分析證實滾筒放鬆可短期提升關節活動度（ROM）且不損力量與跳躍，練後使用亦能減輕主觀 DOMS 延遲性肌肉痠痛。"
     },
     {
-      "id": 15, "category": "maintenance", "year": 2023,
+      "id": 15,
+      "category": "maintenance",
+      "year": 2023,
       "title": "Ferreira et al. (2023) · The Effects of Massage Guns on Performance and Recovery",
       "journal": "Journal of Functional Morphology and Kinesiology",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10532323/",
       "takeaway": "系統性回顧指出筋膜槍適合訓練後降低僵硬與改善短期活動度，但「不建議」緊接在爆發力、敏捷與最大力量活動前過度使用。"
     },
     {
-      "id": 16, "category": "nutrition", "year": 2017,
+      "id": 16,
+      "category": "nutrition",
+      "year": 2017,
       "title": "Kreider et al. (2017) · ISSN Position Stand: Safety and Efficacy of Creatine Supplementation",
       "journal": "Journal of the International Society of Sports Nutrition",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/",
       "takeaway": "國際運動營養學會立場聲明：每日 3–5 g 一水肌酸為最具安全性與實證效力的高強度爆發力與肌力增補劑。"
     },
     {
-      "id": 17, "category": "nutrition", "year": 2021,
+      "id": 17,
+      "category": "nutrition",
+      "year": 2021,
       "title": "Guest et al. (2021) · ISSN Position Stand: Caffeine and Exercise Performance",
       "journal": "Journal of the International Society of Sports Nutrition",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221/",
       "takeaway": "3–6 mg/kg 咖啡因（賽前 45–60 分鐘）穩定提升肌耐力、爆發輸出、反應速度與專注度，但應控管晚間攝取以保護睡眠。"
     },
     {
-      "id": 18, "category": "nutrition", "year": 2021,
+      "id": 18,
+      "category": "nutrition",
+      "year": 2021,
       "title": "Sas-Nowosielski et al. (2021) · Beta-Alanine Supplementation and Sport Climbing Performance",
       "journal": "Int J Environ Res Public Health (MDPI)",
       "url": "https://www.mdpi.com/1660-4601/18/10/5370",
       "takeaway": "攀岩選手雙盲實驗：每日 4 g β-丙胺酸連續 4 週，讓持續 1 分鐘橫渡力竭時間 +32 秒（+9.5 手，d=1.44）、校園板總拍高大增（d=1.55）。"
     },
     {
-      "id": 19, "category": "nutrition", "year": 2017,
+      "id": 19,
+      "category": "nutrition",
+      "year": 2017,
       "title": "Shaw, Baar et al. (2017) · Vitamin C–Enriched Gelatin Supplementation Augments Collagen Synthesis",
       "journal": "American Journal of Clinical Nutrition",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5183725/",
       "takeaway": "間歇機械負荷前 1 小時攝取 15 g 含維生素 C（~50 mg）明膠／膠原蛋白，顯著倍增血液膠原合成指標 PINP（遠勝 5 g）。"
     },
     {
-      "id": 20, "category": "nutrition", "year": 2024,
+      "id": 20,
+      "category": "nutrition",
+      "year": 2024,
       "title": "Nutritional Assessment, Body Composition, and Low Energy Availability in Climbers (2024)",
       "journal": "Nutrients / PMC",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11397518/",
       "takeaway": "實測攀岩者平均能量可用性僅 33.01 kcal/kg FFM/d：55.6% 處於次佳狀態、35.6% 達低能量可用性（LEA），57.8% 碳水不足、31.1% 蛋白不足。"
     },
     {
-      "id": 21, "category": "nutrition", "year": 2025,
+      "id": 21,
+      "category": "nutrition",
+      "year": 2025,
       "title": "Application of the IOC Relative Energy Deficiency in Sport (REDs) CAT2 Tool (2025)",
       "journal": "British Journal of Sports Medicine (BJSM)",
       "url": "https://bjsm.bmj.com/content/59/1/24",
       "takeaway": "國際奧會 REDs 最新臨床工具驗證：能量不足同時影響男女運動員荷爾蒙與骨密度，並直接預測未來應力性骨傷害風險。"
     },
     {
-      "id": 22, "category": "recovery", "year": 2021,
+      "id": 22,
+      "category": "recovery",
+      "year": 2021,
       "title": "Walsh et al. (2021) · Sleep and the Athlete: Narrative Review & Expert Consensus",
       "journal": "British Journal of Sports Medicine (BJSM)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/33144349/",
       "takeaway": "BJSM 睡眠專家共識：習慣性睡眠 <7 小時顯著增加感染風險；建議個人化睡眠管理、善用 20–30 分午睡與賽前「存睡眠 (Sleep Banking)」。"
     },
     {
-      "id": 23, "category": "recovery", "year": 2024,
+      "id": 23,
+      "category": "recovery",
+      "year": 2024,
       "title": "Roberts et al. (2015) & Piñero et al. (2024) · Cold Water Immersion Attenuates Muscle Hypertrophy",
       "journal": "Journal of Physiology / European Journal of Sport Science",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11235606/",
       "takeaway": "重訓後規律使用冰水浴（CWI）會抑制急性合成訊號（mTOR／衛星細胞）並減弱長期肌肥大成長；冰浴應保留給多輪賽期急需回血時使用。"
     },
     {
-      "id": 24, "category": "speed", "year": 2025,
+      "id": 24,
+      "category": "speed",
+      "year": 2025,
       "title": "Draga et al. (2025) · Morphology of Male World Cup and Elite Speed Climbers",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12611891/",
       "takeaway": "世界盃與國家級速度攀登選手體型對比：中胚層結實度 6.08 vs 4.63 (p=0.003)、去脂體重 68.7 vs 64.0 kg，證明爆發型攀登重視高肌肉量而非一味減重。"
     },
     {
-      "id": 25, "category": "speed", "year": 2024,
+      "id": 25,
+      "category": "speed",
+      "year": 2024,
       "title": "Muñoz de la Cruz et al. (2024) · Road to Paris 2024: Force-Velocity Profile in Speed Climbers",
       "journal": "Biology of Sport",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10955744/",
       "takeaway": "負重引體 1RM (r=-0.74) 與 F0 (r=-0.70) 顯著區分層級；國際級峰值功率出現在 59.7% 1RM；下肢深蹲達 1.40–1.60× BW。"
     },
     {
-      "id": 26, "category": "speed", "year": 2023,
+      "id": 26,
+      "category": "speed",
+      "year": 2023,
       "title": "Askari Hosseini & Wolf (2023) · Performance Indicators in Speed Climbing",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10766694/",
       "takeaway": "解析 5 秒 ATP-PCr 斷層、腳步失誤佔比高達 56.3%，並引用心率與 PCr 回補差距證實高強度組間必須休足 3–5 分鐘。"
     },
     {
-      "id": 27, "category": "speed", "year": 2025,
+      "id": 27,
+      "category": "speed",
+      "year": 2025,
       "title": "Pandurevic et al. (2025) · Performance Insights in Speed Climbing (900 IFSC Runs)",
       "journal": "Bioengineering",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12467755/",
       "takeaway": "AI 視覺分析近 900 趟世界盃賽事：越近頂端單點停留時間從 0.39s 拉長至 0.45s，下肢諧波協調與再加速能力決定勝負。"
     },
     {
-      "id": 28, "category": "training", "year": 2026,
+      "id": 28,
+      "category": "training",
+      "year": 2026,
       "title": "Optimizing Pre-Competition Taper Strategies in Climbing (2026)",
       "journal": "Applied Sciences (MDPI)",
       "url": "https://www.mdpi.com/2076-3417/16/15/7692",
       "takeaway": "建立 sRPE 主觀負荷 × 熱身後 CMJ 跳高的雙指標疲勞監控與賽前 10–14 天指數型減量（Taper）模型，適用各類競技攀岩備賽。"
     },
     {
-      "id": 29, "category": "science", "year": 2015,
+      "id": 29,
+      "category": "science",
+      "year": 2015,
       "title": "Bohm, Mersmann & Arampatzis (2015) · Human Tendon Adaptation to Mechanical Loading (Meta-Analysis)",
       "journal": "Sports Medicine - Open",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4532714/",
       "takeaway": "統合 27 篇活體肌腱研究證實：須施加高負荷（>70% MVC）且持續 ≥12 週，肌腱剛性（SMD=0.70）與楊氏模數（SMD=0.69）才會顯著強化。"
     },
     {
-      "id": 30, "category": "science", "year": 2017,
+      "id": 30,
+      "category": "science",
+      "year": 2017,
       "title": "Baar (2017) · Minimizing Injury & Maximizing Return to Play: Lessons from Engineered Ligaments",
       "journal": "Sports Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5371618/",
       "takeaway": "揭露肌腱／韌帶細胞在受載 10 分鐘內達膠原合成訊號峰值，之後進入 6 小時不反應期；支持「間隔 ≥6 小時的 5–10 分鐘低疲勞微刺激保養」。"
     },
     {
-      "id": 31, "category": "training", "year": 2024,
+      "id": 31,
+      "category": "training",
+      "year": 2024,
       "title": "Vigouroux & Devise (2024) · Pull-Up Performance Across Eccentric, Plyometric & Isometric Regimens",
       "journal": "Bioengineering",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10813506/",
       "takeaway": "30 名進階攀岩者 5 週 RCT：超負荷離心對 1RM 增幅最大（+5.0%）、增強式爆發大幅提高總功（+21.9%, p=0.015）、等長鎖定提升 SSC 峰值功率（+15.6%）。"
     },
     {
-      "id": 32, "category": "climbing", "year": 2006,
+      "id": 32,
+      "category": "climbing",
+      "year": 2006,
       "title": "Vigouroux et al. (2006) · Finger Muscle Tendon Tensions & Pulley Forces in Climbing Grips",
       "journal": "Journal of Biomechanics",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16225880/",
       "takeaway": "建立攀岩握法肌腱與滑車受力生物力學模型：封閉全扣（Full Crimp）對 A2 滑車剪力負荷比開放手高出 36 倍、A4 高 4 倍，FDP:FDS 達 1.75:1。"
     },
     {
-      "id": 33, "category": "maintenance", "year": 2026,
+      "id": 33,
+      "category": "maintenance",
+      "year": 2026,
       "title": "Schöffl et al. (2026) · Training Composition & Finger Injuries: 6-Year Registry of 488 Climbers",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13793008/",
       "takeaway": "德國 6 年 488 名攀岩患者登錄：滑車傷佔 34.2%、關節囊炎 28.1%、腱鞘炎 26.2%、蚓狀肌撕裂翻倍至 8.0%；68% 屬過勞，無結構化課表者滑車傷率顯著更高。"
     },
     {
-      "id": 34, "category": "maintenance", "year": 2003,
+      "id": 34,
+      "category": "maintenance",
+      "year": 2003,
       "title": "Schweizer (2003) · Lumbrical Tears in Rock Climbers (Quadriga Effect)",
       "journal": "Journal of Hand Surgery (Br)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/12631495/",
       "takeaway": "首次揭露單指／雙指口袋時若把相鄰非負重手指用力捲入掌心，FDP 肌腱相對錯移會像剪刀般扯斷第 3／4 蚓狀肌；單指訓練相鄰指須保持自然伸展。"
     },
     {
-      "id": 35, "category": "maintenance", "year": 2022,
+      "id": 35,
+      "category": "maintenance",
+      "year": 2022,
       "title": "Larsson et al. (2022) · To Tape or Not to Tape: Annular Pulley Injuries Systematic Review",
       "journal": "BMC Sports Science, Medicine and Rehabilitation",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9344739/",
       "takeaway": "系統性回顧破解白貼迷思：健康手指纏白貼不增最大指力且無法預防初次斷裂；僅傷後復健採 H-Taping 可有效減少 15–22% 肌腱弓弦位移。"
     },
     {
-      "id": 36, "category": "maintenance", "year": 2023,
+      "id": 36,
+      "category": "maintenance",
+      "year": 2023,
       "title": "Devise, Vigouroux & Lechaptois (2023) · Finger Flexion to Extension Ratio in Healthy Climbers",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10701375/",
       "takeaway": "實測 78 名攀岩者指屈肌平均為指伸肌的 6.27 倍（>8.75 倍達警戒區），證實每週 2 次高阻力獨立伸指等長訓練（5s/6s）可有效矯正失衡。"
     },
     {
-      "id": 37, "category": "science", "year": 2023,
+      "id": 37,
+      "category": "science",
+      "year": 2023,
       "title": "Exel et al. (2023) · Neuromechanics of Finger Hangs with Arm Lock-Offs",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10623130/",
       "takeaway": "量化不同屈肘角度鎖定（全伸、135°、90°）關節力矩：屈肘鎖定使肘屈曲力矩與肩水平力矩暴增 3 倍以上（p<0.001），解釋單手引體與高鎖臂肘肩過勞風險。"
     },
     {
-      "id": 38, "category": "recovery", "year": 2014,
+      "id": 38,
+      "category": "recovery",
+      "year": 2014,
       "title": "Milewski et al. (2014) · Chronic Lack of Sleep Is Associated with Increased Sports Injuries",
       "journal": "Journal of Pediatric Orthopaedics",
       "url": "https://pubmed.ncbi.nlm.nih.gov/25028798/",
       "takeaway": "運動員睡眠與傷病追蹤證實：平均每晚睡眠少於 8 小時者，運動傷害風險顯著高出 1.7 倍，凸顯睡眠為所有防傷課表的最底層基石。"
     },
     {
-      "id": 39, "category": "recovery", "year": 2018,
+      "id": 39,
+      "category": "recovery",
+      "year": 2018,
       "title": "Kodejška, Baláš & Draper (2018) · Cold-Water Immersion on Handgrip Performance in Rock Climbers",
       "journal": "Int J Sports Physiol Perform (IJSPP)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29466027/",
       "takeaway": "攀岩專項冷水實驗證實：多次反覆攀爬間歇中，15°C 冷水浸泡前臂在維持後續握力表現上顯著優於 8°C 極冷水與靜態休息（極冷反致僵硬降傳導）。"
     },
     {
-      "id": 40, "category": "nutrition", "year": 2018,
+      "id": 40,
+      "category": "nutrition",
+      "year": 2018,
       "title": "Morton et al. (2018) · Protein Supplementation & Resistance Training Gains (Meta-Analysis)",
       "journal": "British Journal of Sports Medicine (BJSM)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/",
       "takeaway": "統合 49 篇 RCT（1,863 人）：每日總蛋白質達 ~1.62 g/kg 即可最大化阻力訓練帶來的去脂體重與 1RM 最大肌力增益。"
     },
     {
-      "id": 41, "category": "maintenance", "year": 2022,
+      "id": 41,
+      "category": "maintenance",
+      "year": 2022,
       "title": "Cooper et al. (2022) · Shoulder Pathology on MRI in Asymptomatic Elite-Level Rock Climbers",
       "journal": "Orthopaedic Journal of Sports Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8842184/",
       "takeaway": "掃描 50 名無肩痛菁英攀岩者（100 側 3-T MRI）：80% 有旋轉肌袖病變、69% 盂唇異常、73% 二頭長頭病變；提醒臨床應以症狀與功能為本，切忌單憑影像過度治療。"
     },
     {
-      "id": 42, "category": "climbing", "year": 2009,
+      "id": 42,
+      "category": "climbing",
+      "year": 2009,
       "title": "Wong & Ng (2009) · Strength Profiles of Shoulder Rotators in Healthy Sport Climbers",
       "journal": "Journal of Athletic Training",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2742463/",
       "takeaway": "攀岩者肩內旋肌力達常人 1.81 倍、外旋僅 1.37 倍，導致向心 ER:IR 降至 0.79（常人 1.03）、功能性離心 ER:向心 IR 降至 1.05，需系統補強肩外旋與離心煞車力。"
     },
     {
-      "id": 43, "category": "climbing", "year": 2007,
+      "id": 43,
+      "category": "climbing",
+      "year": 2007,
       "title": "Roseborrough & Lebec (2007) · Static Scapular Position & GH:ST Ratio in Rock Climbers",
       "journal": "North American Journal of Sports Physical Therapy",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2953287/",
       "takeaway": "資深攀岩者最大過頭舉臂時盂肱／肩胛胸壁比顯著偏高（GH:ST 3.7:1 vs 常人 2.8:1，p<0.017），主因肩胛向上旋轉不足（35.3° vs 41.1°）。"
     },
     {
-      "id": 44, "category": "maintenance", "year": 2015,
+      "id": 44,
+      "category": "maintenance",
+      "year": 2015,
       "title": "Cools et al. (2015) · Prevention of Shoulder Injuries in Overhead Athletes: Science-Based Approach",
       "journal": "Brazilian Journal of Physical Therapy",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4647145/",
       "takeaway": "建立過頭運動員肩傷預防框架：監控旋轉肌比（警戒線 66%）與肩胛控制，處方 90° 外展離心外旋、反應式減速與低上斜方比（UT/LT）強化動作。"
     },
     {
-      "id": 45, "category": "maintenance", "year": 2017,
+      "id": 45,
+      "category": "maintenance",
+      "year": 2017,
       "title": "Andersson et al. (2017) · Preventing Overuse Shoulder Injuries: OSTRC Cluster-RCT (660 Athletes)",
       "journal": "British Journal of Sports Medicine (BJSM)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27313171/",
       "takeaway": "660 名過頭運動員 7 個月 RCT 證實：每週 3 次於暖身加入 10 分鐘肩旋轉、外旋肌力、肩胛穩定與胸椎活動度計畫，可使賽季肩部問題風險顯著降 28%（p=0.038）。"
     },
     {
-      "id": 46, "category": "maintenance", "year": 2012,
+      "id": 46,
+      "category": "maintenance",
+      "year": 2012,
       "title": "Holmgren et al. (2012) · Specific Eccentric Rotator Cuff & Scapular Exercise Reduces Surgery Need",
       "journal": "BMJ",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3282676/",
       "takeaway": "102 名長期肩峰下夾擠待手術患者 12 週 RCT：特定旋轉肌袖離心搭配肩胛穩定訓練使功能大升，並將最終選擇手術率由 63% 壓低至 20%（p<0.001）。"
     },
     {
-      "id": 47, "category": "training", "year": 2020,
+      "id": 47,
+      "category": "training",
+      "year": 2020,
       "title": "Krause Neto et al. (2020) · Gluteus Maximus Activation during Strength & Hypertrophy Exercises",
       "journal": "Journal of Sports Science and Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033/",
       "takeaway": "系統回顧 16 篇肌電研究：登階（Step-Up）誘發最高臀大肌活化（>100% MVIC），高位六角槓硬舉、槓鈴臀推與分腿蹲皆達極高活化（>60% MVIC）。"
     },
     {
-      "id": 48, "category": "science", "year": 2023,
+      "id": 48,
+      "category": "science",
+      "year": 2023,
       "title": "Plotkin et al. (2023) · Hip Thrust vs. Back Squat: MRI Gluteus Muscle Hypertrophy (RCT)",
       "journal": "Frontiers in Physiology",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10593473/",
       "takeaway": "9 週 RCT 結合 MRI 證實：臀推與背蹲帶來相近的臀大肌成長與硬舉遷移（+16% vs +15%），但臀推幾乎不額外增加股四頭與內收肌體積，極利攀岩力量體重比。"
     },
     {
-      "id": 49, "category": "maintenance", "year": 2020,
+      "id": 49,
+      "category": "maintenance",
+      "year": 2020,
       "title": "Lutter et al. (2020) · Mechanisms of Acute Knee Injuries in Bouldering & Rock Climbing Athletes",
       "journal": "American Journal of Sports Medicine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/32004071/",
       "takeaway": "4 年追蹤 77 起攀岩急性膝傷：四大機制依序為 Heel Hook（40.3%）、落地摔傷（22.1%）、High Step（20.8%）與 Drop Knee（16.9%），內側半月板撕裂居首（28.6%）。"
     },
     {
-      "id": 50, "category": "maintenance", "year": 2020,
+      "id": 50,
+      "category": "maintenance",
+      "year": 2020,
       "title": "Ehiogu, Stephens, Jones & Schöffl (2020) · Acute Hamstring Muscle Tears in Climbers",
       "journal": "Wilderness & Environmental Medicine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/33189522/",
       "takeaway": "攀岩 Heel Hook 造成的膕繩肌拉傷源於高強度向心與等長屈膝負荷（集中於股二頭肌），防傷與復健須雙軌結合離心與專項向心／等長勾腳強化。"
     },
     {
-      "id": 51, "category": "maintenance", "year": 2019,
+      "id": 51,
+      "category": "maintenance",
+      "year": 2019,
       "title": "van Dyk, Behan & Whiteley (2019) · Nordic Hamstring Exercise Halves Hamstring Injury Rates",
       "journal": "British Journal of Sports Medicine (BJSM)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/30808663/",
       "takeaway": "統合 15 篇研究（8,459 名運動員）：將北歐腿後肌離心（Nordic）納入防傷課表，可顯著降低高達 51% 的膕繩肌拉傷風險（RR=0.49, p=0.0008）。"
     },
     {
-      "id": 52, "category": "science", "year": 2012,
+      "id": 52,
+      "category": "science",
+      "year": 2012,
       "title": "Willard, Vleeming et al. (2012) · The Thoracolumbar Fascia: Anatomy & Clinical Function",
       "journal": "Journal of Anatomy",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3512278/",
       "takeaway": "建立三層胸腰筋膜解剖模型：闡明對側闊背肌、腹橫肌與同側臀大肌如何透過後斜向筋膜鏈產生薦髂關節（SIJ）力閉合，穩定骨盆並無損傳導對角力量。"
     },
     {
-      "id": 53, "category": "science", "year": 2023,
+      "id": 53,
+      "category": "science",
+      "year": 2023,
       "title": "Kinoshita et al. (2023) · Standing vs. Seated Calf-Raise Triceps Surae Hypertrophy (MRI)",
       "journal": "Frontiers in Physiology",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835/",
       "takeaway": "12 週 MRI 對照證實：站姿直膝提踵對外側腓腸肌（+12.4% vs +1.7%）與內側腓腸肌（+9.2% vs +0.6%）肌肥大遠勝坐姿屈膝，比目魚肌則兩者相近。"
     },
     {
-      "id": 54, "category": "science", "year": 2022,
+      "id": 54,
+      "category": "science",
+      "year": 2022,
       "title": "Lazarczuk et al. (2022) · Lower Limb Tendon Mechanical & Material Adaptations (Meta-Analysis)",
       "journal": "Sports Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9474511/",
       "takeaway": "統合 61 篇研究（含 33 篇阿基里斯腱）：高應變阻力訓練對肌腱剛性（SMD=1.04, p=0.007）與楊氏模數（SMD=0.82）提升顯著優於低應變方案。"
     },
     {
-      "id": 55, "category": "maintenance", "year": 2015,
+      "id": 55,
+      "category": "maintenance",
+      "year": 2015,
       "title": "Beyer, Kongsgaard et al. (2015) · Heavy Slow Resistance vs. Eccentric for Achilles Tendinopathy",
       "journal": "American Journal of Sports Medicine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/26018970/",
       "takeaway": "58 名慢性阿基里斯腱病變 RCT：每週 3 次高負荷慢速阻力（HSR）在 12 週與 52 週之疼痛與功能改善與每日兩次離心同等優異，且滿意度與順從度更高。"
     },
     {
-      "id": 56, "category": "maintenance", "year": 2025,
+      "id": 56,
+      "category": "maintenance",
+      "year": 2025,
       "title": "Beurienne et al. (2025) · Fall Scenarios Associated with Bouldering Injuries",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12312403/",
       "takeaway": "分析 245 名室內抱石墜落傷患（94% 落於軟墊）：67% 傷及下肢、踝關節居首（40%），85% 屬非自願墜落且 62% 伴空中旋轉，中位停爬長達 90 天。"
     },
     {
-      "id": 57, "category": "training", "year": 2023,
+      "id": 57,
+      "category": "training",
+      "year": 2023,
       "title": "Ramirez-Campillo et al. (2023) · Plyometric Jump Training Effects on Reactive Strength Index",
       "journal": "Sports Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10115703/",
       "takeaway": "統合 61 篇研究（2,576 人）：增強式跳躍訓練顯著提升反應肌力指數 RSI（ES=0.54, p<0.001），週期 >7 週與總課次 >14 次效益最顯著。"
     },
     {
-      "id": 58, "category": "training", "year": 2023,
+      "id": 58,
+      "category": "training",
+      "year": 2023,
       "title": "Moran et al. (2023) · Plyometric Jump Training & Lower-Limb Stiffness Dose-Response",
       "journal": "Journal of Sport and Health Science",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10105022/",
       "takeaway": "統合分析證實提升下肢剛性以「低週量（<250 次跳躍／週，ES=0.50）、≤2 次／週、>7 週」最佳；超過 500 次／週反呈負向效應（ES=-0.22）。"
     },
     {
-      "id": 59, "category": "training", "year": 2018,
+      "id": 59,
+      "category": "training",
+      "year": 2018,
       "title": "Saeterbakken et al. (2018) · Dynamic vs. Isometric Core Training in Highly Trained Climbers",
       "journal": "PLoS ONE",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179192/",
       "takeaway": "10 週攀岩核心 RCT：等長組顯著提升攀岩懸吊抬身表現（+29.6%, p=0.037），動態組顯著強化左右旋轉斜肌（+8.2–14.9%），建議攀岩者雙軌併用。"
     },
     {
-      "id": 60, "category": "science", "year": 2024,
+      "id": 60,
+      "category": "science",
+      "year": 2024,
       "title": "Ultrasound Comparison of Core Stability Exercises & Deep Trunk Muscle Thickness (2024)",
       "journal": "Sports / MDPI",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11036226/",
       "takeaway": "超音波量化 7 種核心動作對腹橫肌、腹內斜肌與多裂肌之活化：鳥狗式與側棒式並列第一（顯著勝過普通棒式 p<0.001），其次為死蟲式與野獸爬行。"
     },
     {
-      "id": 61, "category": "maintenance", "year": 2023,
+      "id": 61,
+      "category": "maintenance",
+      "year": 2023,
       "title": "Schöffl et al. (2023) · Wrist Injuries in Climbers (2-Year Clinical Outcomes)",
       "journal": "American Journal of Sports Medicine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37800447/",
       "takeaway": "追蹤 69 名攀岩者 78 例腕傷（69.2% 慢性過勞、尺側傷害居冠）：保守與手術後 PRWE 由 53.6 降至 10.3（p<0.001），但延遲就醫越久預後越差（r=-0.351）。"
     },
     {
-      "id": 62, "category": "climbing", "year": 2023,
+      "id": 62,
+      "category": "climbing",
+      "year": 2023,
       "title": "Ferrer-Uris et al. (2023) · Forearm Muscle Coordination in Sloper vs. Crimp Dead-Hangs",
       "journal": "PeerJ",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10249616/",
       "takeaway": "25 名攀岩者肌電實驗證實：斜點（Sloper）可承受最高絕對負荷並最強烈徵召 FCR 屈腕肌（d≥1.05），但 EDC 伸指拮抗活性較低，斜點訓練需同步補強腕穩定與伸肌平衡。"
     },
     {
-      "id": 63, "category": "maintenance", "year": 2022,
+      "id": 63,
+      "category": "maintenance",
+      "year": 2022,
       "title": "Asmus et al. (2022) · Wrist Brace Increases Weight-Bearing Capacity in TFCC Lesions",
       "journal": "Journal of Hand Therapy",
       "url": "https://pubmed.ncbi.nlm.nih.gov/34011468/",
       "takeaway": "23 名關節鏡確診 TFCC 傷患撐壓測試：患側負重遠低於健側（16 vs 36 kg），配戴尺側穩定護腕（WristWidget）可立即將相對撐壓能力由 48% 提升至 59%。"
     },
     {
-      "id": 64, "category": "maintenance", "year": 2021,
+      "id": 64,
+      "category": "maintenance",
+      "year": 2021,
       "title": "Chen (2021) · Wrist Sensorimotor Rehabilitation Program (WSRP) for TFCC Injuries",
       "journal": "Hand Therapy",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10584051/",
       "takeaway": "四階段 TFCC 感覺動作復健（針對旋前方肌 PQ、尺側伸腕肌 ECU、飛鏢投擲平面 DTM 與 PNF）：100% 疼痛達顯著改善（d=2.81），握力與撐壓負重大幅回升。"
     },
     {
-      "id": 65, "category": "maintenance", "year": 2023,
+      "id": 65,
+      "category": "maintenance",
+      "year": 2023,
       "title": "Zaheer & Ahmed (2023) · Neurodynamic Techniques for Carpal Tunnel Syndrome (Meta-Analysis)",
       "journal": "Journal of Clinical Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419623/",
       "takeaway": "統合 12 項 RCT（1,003 人）證實：神經動力學滑動技術可顯著降低腕隧道症狀嚴重度（MD=-1.20）與功能障礙（MD=-1.06, p<0.00001），並改善正中神經傳導速度。"
     },
     {
-      "id": 66, "category": "climbing", "year": 2025,
+      "id": 66,
+      "category": "climbing",
+      "year": 2025,
       "title": "Swinarska et al. (2025) · Anxiety Levels & Physiological Responses in Top-Rope vs. Lead Climbing",
       "journal": "BMC Sports Science, Medicine and Rehabilitation",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12859972/",
       "takeaway": "實測 100 名攀岩者：先鋒狀態焦慮顯著高於頂繩（STAI 40.1 vs 33.1, p<0.0001），46% 在先鋒達高焦慮（頂繩僅 9%），直接放大心率與過度抓握耗能。"
     },
     {
-      "id": 67, "category": "climbing", "year": 2024,
+      "id": 67,
+      "category": "climbing",
+      "year": 2024,
       "title": "Luis-del Campo, Morenas Martín, Musculus & Raab (2024) · Embodied Planning in Climbing",
       "journal": "Frontiers in Psychology",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10911288/",
       "takeaway": "眼動追蹤證實攀前視覺預覽凝視過的岩點，實攀時使用頻率高達未凝視岩點的 2 倍；高經驗攀岩者更少在無效岩點浪費凝視時間且動作更流暢。"
     },
     {
-      "id": 68, "category": "climbing", "year": 2017,
+      "id": 68,
+      "category": "climbing",
+      "year": 2017,
       "title": "Seifert, Cordier, Orth, Courtine & Croft (2017) · Route Previewing Strategies & Fluency",
       "journal": "PLoS ONE",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5404847/",
       "takeaway": "結合眼動儀與 5 顆 IMU 定義四大讀線策略（片段式、由下而上、Z 字型、區塊序列法）；平均讀線 105.4 秒（74% 凝視落於岩點），掃描策略顯著影響流暢度。"
     },
     {
-      "id": 69, "category": "science", "year": 2021,
+      "id": 69,
+      "category": "science",
+      "year": 2021,
       "title": "Chua, Jimenez-Diaz, Lewthwaite, Kim & Wulf (2021) · External Attentional Focus Meta-Analysis",
       "journal": "Psychological Bulletin",
       "url": "https://pubmed.ncbi.nlm.nih.gov/34843301/",
       "takeaway": "統合 73 篇表現、40 篇學習與 12 篇肌電研究：外部專注（如「把腳尖輕放在點上」）在表現、學習保留與降低無效肌電負荷（g=0.833）全面勝過內部專注。"
     },
     {
-      "id": 70, "category": "recovery", "year": 2023,
+      "id": 70,
+      "category": "recovery",
+      "year": 2023,
       "title": "Balban, Spiegel & Huberman et al. (2023) · Cyclic Sighing & Physiological Arousal RCT",
       "journal": "Cell Reports Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/",
       "takeaway": "隨機對照試驗證實每日 5 分鐘強調延長吐氣的「循環生理嘆息（雙吸長吐）」在改善情緒與降低基礎呼吸頻率／生理喚起度上顯著勝過正念冥想（p<0.05）。"
     },
     {
-      "id": 71, "category": "maintenance", "year": 2025,
+      "id": 71,
+      "category": "maintenance",
+      "year": 2025,
       "title": "Vagy, Schöffl, Ohde, Petersen & Lutter (2025) · ACL Rehabilitation & Return to Sport in Climbers",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12507873/",
       "takeaway": "首套攀岩專屬六階段膝傷復健與重返岩牆協議：整合多角度 Heel Hook、地面模擬 Drop Knee、四步落地滾翻，並以肌力與跳躍 LSI ≥90%、ACL-RSI ≥75 為重返門檻。"
     },
     {
-      "id": 72, "category": "maintenance", "year": 2025,
+      "id": 72,
+      "category": "maintenance",
+      "year": 2025,
       "title": "Cruz, Chew, Mok & Lee (2025) · Complex Knee Injuries from Bouldering: A Case Series",
       "journal": "Journal of ISAKOS",
       "url": "https://pubmed.ncbi.nlm.nih.gov/40850398/",
       "takeaway": "追蹤 19 名抱石落地膝傷攀岩者：78.9% 合併 ACL 與半月板撕裂、21.1% 出現半月板根部撕裂且 94.7% 需手術，複雜膝傷比例顯著高於足球與籃球。"
     },
     {
-      "id": 73, "category": "maintenance", "year": 2025,
+      "id": 73,
+      "category": "maintenance",
+      "year": 2025,
       "title": "Prill, Ma, Wong et al. (2025) · Formal EU-US Meniscus Rehabilitation 2024 Consensus",
       "journal": "Orthopaedic Journal of Sports Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163282/",
       "takeaway": "67 位歐美專家共識：非手術物理治療為退化性半月板病變第一線首選（Grade A）且適用於部分急性撕裂，重返運動須兼採「客觀功能指標＋生物癒合時間」雙軌評核。"
     },
     {
-      "id": 74, "category": "maintenance", "year": 2022,
+      "id": 74,
+      "category": "maintenance",
+      "year": 2022,
       "title": "Skou et al. (2022) · Early Surgery vs. Exercise & Education for Meniscal Tears (DREAM RCT)",
       "journal": "NEJM Evidence",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38319181/",
       "takeaway": "121 名 18–40 歲年輕成人半月板撕裂 RCT：12 週監督神經肌肉與肌力訓練搭配衛教，12 個月功能改善與早期手術無顯著差異，且運動組僅約四分之一最終轉手術。"
     },
     {
-      "id": 75, "category": "science", "year": 2016,
+      "id": 75,
+      "category": "science",
+      "year": 2016,
       "title": "Bedi, Warren, Wojtys et al. (2016) · Restriction in Hip Internal Rotation & Knee ACL Risk",
       "journal": "Knee Surgery, Sports Traumatology, Arthroscopy",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6388720/",
       "takeaway": "檢驗 324 名運動員並結合模擬證實：髖內旋每減少 30°，同側與對側膝 ACL 受傷勝算比暴增 4.06 倍與 5.29 倍；顯示開髖與 Drop Knee 膝蓋保護密不可分。"
     },
     {
-      "id": 76, "category": "science", "year": 2020,
+      "id": 76,
+      "category": "science",
+      "year": 2020,
       "title": "McNulty et al. (2020) · Menstrual Cycle Phase & Exercise Performance (Meta-Analysis)",
       "journal": "Sports Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7497427/",
       "takeaway": "統合 78 篇研究證實早濾泡期表現僅呈極微幅下降（ES=-0.06）且個體差異極大；不支持僵化日曆式週期課表，應依個人症狀日誌彈性微調負荷。"
     },
     {
-      "id": 77, "category": "nutrition", "year": 2020,
+      "id": 77,
+      "category": "nutrition",
+      "year": 2020,
       "title": "Gibson-Smith, Storey & Ranchordas (2020) · Dietary Intake & Iron Status in Elite Climbers",
       "journal": "Frontiers in Nutrition",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7419595/",
       "takeaway": "實測 40 名進階至菁英攀岩者：77.5% 熱量不足、80% 女性膳食鐵未達標、45% 女性鐵狀態次佳且 30% 達缺鐵；素食女性鐵蛋白顯著較低（33.2 vs 57.5 μg/L）。"
     },
     {
-      "id": 78, "category": "nutrition", "year": 2022,
+      "id": 78,
+      "category": "nutrition",
+      "year": 2022,
       "title": "Joubert et al. (2022) · Prevalence of Amenorrhea in Elite Female Competitive Climbers",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9400828/",
       "takeaway": "調查 114 名高階競技女性攀岩者：15.8% 現正無月經、12.3% 週期異常，且無月經組平均 BMI 仍達 19.9±2.4，證實單靠低 BMI 篩檢無法排除 REDs 與骨密度危機。"
     },
     {
-      "id": 79, "category": "maintenance", "year": 2020,
+      "id": 79,
+      "category": "maintenance",
+      "year": 2020,
       "title": "Meyers, Hobbs, Howell & Provance (2020) · Youth Climber Awareness of Growth Plate Injuries",
       "journal": "Int J Environ Res Public Health",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7037851/",
       "takeaway": "調查 267 名 8–18 歲青少年攀岩者：僅 15% 知曉生長板傷害為青少年頭號攀岩傷、僅 5.7% 知道雙手校園板建議滿 18 歲，卻有 76.2% 已在練校園板。"
     },
     {
-      "id": 80, "category": "maintenance", "year": 2025,
+      "id": 80,
+      "category": "maintenance",
+      "year": 2025,
       "title": "Schöffl et al. (2025) · Prospective Analysis of Injuries in Adolescent Climbers",
       "journal": "BMJ Open Sport & Exercise Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11848689/",
       "takeaway": "前瞻追蹤 95 名未滿 18 歲傷患（137 例）：指骨生長板應力傷（PPSI）單項即佔 45.3% 居冠（與成人分布顯著不同 p<0.001），74% 須停爬平均 60.4 天。"
     },
     {
-      "id": 81, "category": "maintenance", "year": 2016,
+      "id": 81,
+      "category": "maintenance",
+      "year": 2016,
       "title": "Schneeberger & Schweizer (2016) · Conservative Pulley Rupture Treatment with Pulley-Protection Splint (47 Cases)",
       "journal": "Wilderness & Environmental Medicine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27067301/",
       "takeaway": "追蹤 47 例完全滑車斷裂配戴客製熱塑保護環（PPS）：A2 平均肌腱指骨距離（TB）由 4.4±1.0 mm 降至 2.3±0.6 mm、A4 由 2.9 降至 2.1 mm，88.4% 於平均 8.8 個月重返原攀爬等級。"
     },
     {
-      "id": 82, "category": "maintenance", "year": 2023,
+      "id": 82,
+      "category": "maintenance",
+      "year": 2023,
       "title": "Iruretagoiena, Schöffl et al. (2023) · Ultrasound Tendon-to-Bone Distances in Partial & Complete A2 Pulley Ruptures",
       "journal": "Frontiers in Bioengineering and Biotechnology",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10282126/",
       "takeaway": "盲測模擬不同長度 A2 撕裂量化超音波中位 TB 距離：無傷 0.95 mm、5 mm 撕裂 2.11 mm、15 mm 高階部分撕裂 3.06 mm、全斷 3.66 mm；確立 >1.6 mm 疑部分撕裂與 >3.0 mm 疑高階或全斷界線。"
     },
     {
-      "id": 83, "category": "maintenance", "year": 2023,
+      "id": 83,
+      "category": "maintenance",
+      "year": 2023,
       "title": "Ehiogu, Schöffl & Jones (2023) · Rehabilitation of Annular Pulley Injuries of the Fingers in Climbers",
       "journal": "Current Sports Medicine Reports",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37800745/",
       "takeaway": "提出以肌力體能科學為核心的環狀滑車漸進載重復健框架，強調精準等長刺激膠原重塑、依序解鎖握法（最後才回引入全捏點）及客觀雙側力量對稱重返門檻。"
     },
     {
-      "id": 84, "category": "science", "year": 2009,
+      "id": 84,
+      "category": "science",
+      "year": 2009,
       "title": "Schöffl et al. (2009) · Concentric vs. Eccentric Loading on the Finger Pulley System",
       "journal": "Journal of Biomechanics",
       "url": "https://pubmed.ncbi.nlm.nih.gov/19646704/",
       "takeaway": "39 根大體手指等速測試證實：離心拉開狀態（模擬腳滑／動態失控接點）有 59% 直接發生 A2 滑車斷裂，且斷裂負荷顯著低於向心組，揭示離心衝擊下的致傷機制。"
     },
     {
-      "id": 85, "category": "training", "year": 2021,
+      "id": 85,
+      "category": "training",
+      "year": 2021,
       "title": "Stien et al. (2021) · Two vs. Four Weekly Campus Board Training Sessions in Advanced & Elite Climbers",
       "journal": "Journal of Sports Science and Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8256519/",
       "takeaway": "5 週等總量校園板 RCT（全程禁 Full Crimp 且零傷發生）：4 次／週短課顯著提升 RFD +23.1% 與 RFD100 +29.6%（ES=1.68），2 次／週長課顯著提升抱石表現（ES=2.01）。"
     },
     {
-      "id": 86, "category": "climbing", "year": 2012,
+      "id": 86,
+      "category": "climbing",
+      "year": 2012,
       "title": "Amca et al. (2012) · Effect of Chalk on Finger-Hold Friction Coefficient on Natural Rock",
       "journal": "Sports Biomechanics",
       "url": "https://pubmed.ncbi.nlm.nih.gov/23259237/",
       "takeaway": "42 場真實戶外懸吊實測證實：碳酸鎂使指岩靜摩擦係數顯著提升（石灰岩 +18.7%、砂岩 +21.6%, p<0.001），且砂岩摩擦係數高於石灰岩 15.6–18.4%。"
     },
     {
-      "id": 87, "category": "science", "year": 2025,
+      "id": 87,
+      "category": "science",
+      "year": 2025,
       "title": "Infante et al. (2025) · Role of Skin Hydration & Deformability in Fingertip Tactile Friction",
       "journal": "Scientific Reports",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11929835/",
       "takeaway": "非侵入式光學量測 60 名受試者指腹證實：皮膚生理參數可解釋 70–74% 粗糙硬面摩擦變異，其中角質層水合度權重（約 30%）為皮膚變形度（約 15%）的兩倍。"
     },
     {
-      "id": 88, "category": "climbing", "year": 2021,
+      "id": 88,
+      "category": "climbing",
+      "year": 2021,
       "title": "McAuley et al. (2021) · Liquid Chalk as an Antiseptic Against Respiratory Viruses",
       "journal": "mSphere",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8265647/",
       "takeaway": "證實含 40–80% 酒精與碳酸鎂之液態鎂粉在接觸病毒前後皆能顯著降低 SARS-CoV-2 與 A 型流感病毒感染力，但對無套膜諾羅病毒無效，仍須搭配攀後肥皂洗手與脂質護手。"
     },
     {
-      "id": 89, "category": "maintenance", "year": 2021,
+      "id": 89,
+      "category": "maintenance",
+      "year": 2021,
       "title": "Nuutila & Eriksson (2021) · Moist Wound Healing with Commonly Available Dressings",
       "journal": "Advances in Wound Care",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8568799/",
       "takeaway": "系統綜述破除「破皮風乾結痂」迷思：受控濕潤癒合微環境可促進角質細胞遷移、將組織壞死深度降低近 40%，並較傳統乾燥敷料降低約 50% 感染率。"
     },
     {
-      "id": 90, "category": "nutrition", "year": 2024,
+      "id": 90,
+      "category": "nutrition",
+      "year": 2024,
       "title": "Karpęcka-Gałka & Frączek (2024) · Nutrition, Hydration & Supplementation for High-Altitude Mountaineers",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11582915/",
       "takeaway": "統整高海拔（>2,500 m）攀登代謝需求（40–70 kcal/kg/day、攀登日碳水 ≥6 g/kg/day、補水 400–800 mL/hr 含 0.5–1.0 g Na/L），並提出對抗高山厭食與低溫凍硬點心的實戰補給策略。"
     },
     {
-      "id": 91, "category": "training", "year": 2022,
+      "id": 91,
+      "category": "training",
+      "year": 2022,
       "title": "Devise, Lechaptois, Berton & Vigouroux (2022) · Hangboard Training Intensities (F100/F80/F60) RCT",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9039162/",
       "takeaway": "54 名進階攀岩者 4 週 RCT：F100 最大指力 +14.3% 但耐力未升；F80 間歇重複（70% 掉幅停組）同步提升最大指力 +12.4%、抗疲勞 Stamina（29.5%→60.4%）與 Endurance（63.2%→79.2%）；F60 專攻耐力但不顯著增最大力。"
     },
     {
-      "id": 92, "category": "science", "year": 2021,
+      "id": 92,
+      "category": "science",
+      "year": 2021,
       "title": "Giles et al. (2021) · An All-Out Test to Determine Finger Flexor Critical Force in Rock Climbers",
       "journal": "Int J Sports Physiol Perform (IJSPP)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/33647876/",
       "takeaway": "實測 129 名攀岩者建立 4 分鐘 7:3 全力指力測試：相對體重臨界力 CF 解釋 61% 先鋒與 26% 抱石表現，無氧儲備 W' 解釋 34% 抱石與 7% 先鋒表現，兩者合併模型可解釋 66% 先鋒與 44% 抱石成績。"
     },
     {
-      "id": 93, "category": "training", "year": 2019,
+      "id": 93,
+      "category": "training",
+      "year": 2019,
       "title": "Levernier & Laffaye (2019) · 4 Weeks of Finger Grip Training Increases RFD & Maximal Force in Elite Climbers",
       "journal": "Journal of Strength and Conditioning Research",
       "url": "https://pubmed.ncbi.nlm.nih.gov/28945641/",
       "takeaway": "法國國家隊菁英 4 週對照試驗：每週 2 次單手小點高張力訓練使前 200 ms 快速發力率 RFD 顯著飆升 +27.5–32%、開放抓最大力 +8%，且早期 RFD 神經增益可跨握法遷移至捏點表現。"
     },
     {
-      "id": 94, "category": "climbing", "year": 2022,
+      "id": 94,
+      "category": "climbing",
+      "year": 2022,
       "title": "Labott et al. (2022) · Validity & Reliability of the Tindeq Progressor Commercial Force Sensor",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9353027/",
       "takeaway": "以 Kistler 實驗室測力板為基準驗證便攜式 Tindeq Progressor 測力計：單手指力拉與單臂鎖定之裝置間效度達 ICC=0.99，日內信度 ICC=0.90–0.98、日間再測信度 ICC=0.95–0.98，適用長期縱向訓練監控。"
     },
     {
-      "id": 95, "category": "climbing", "year": 2025,
+      "id": 95,
+      "category": "climbing",
+      "year": 2025,
       "title": "Berta, Michailov et al. (2025) · Validity & Normative Scores of Finger Strength & Endurance in 307 Climbers",
       "journal": "Journal of Sports Sciences",
       "url": "https://pubmed.ncbi.nlm.nih.gov/39754511/",
       "takeaway": "大樣本實測 185 男與 122 女攀岩者：最大指力解釋 68%（男）與 64%（女）攀登表現（間歇耐力佔 28–34%），且傳統死吊秒數有 65–80% 取決於最大指力而非純耐力；體重標準化後男女指力與耐力無顯著差異。"
     },
     {
-      "id": 96, "category": "climbing", "year": 2009,
+      "id": 96,
+      "category": "climbing",
+      "year": 2009,
       "title": "Förster, Penka, Bösl & Schöffl (2009) · Climber's Back: Thoracolumbar Spine Form & Mobility in High-Ability Climbers",
       "journal": "International Journal of Sports Medicine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/18651371/",
       "takeaway": "以 SpinalMouse 量測 80 名競技男性攀岩者 vs 34 名休閒對照組：競技組與頂尖組站立胸椎後凸顯著更大並呈等級劑量效應，且與胸肌縮短及腰椎前凸代償高度相關。"
     },
     {
-      "id": 97, "category": "maintenance", "year": 2020,
+      "id": 97,
+      "category": "maintenance",
+      "year": 2020,
       "title": "Tsiringakis et al. (2020) · Motor Control Training of Deep Neck Flexors with Biofeedback (Meta-Analysis)",
       "journal": "Musculoskeletal Science and Practice",
       "url": "https://pubmed.ncbi.nlm.nih.gov/32827852/",
       "takeaway": "系統回顧 17 篇（10 篇量化統合）：低負荷深層頸屈肌動作控制訓練在減輕頸痛（Hedges' g=0.323）與改善頸部失能（g=0.401）顯著優於一般頸部肌力耐力訓練。"
     },
     {
-      "id": 98, "category": "maintenance", "year": 2025,
+      "id": 98,
+      "category": "maintenance",
+      "year": 2025,
       "title": "Robles-Pérez et al. (2025) · Thoracic Manual Therapy With or Without Exercise for Subacromial Pain Syndrome",
       "journal": "Healthcare (Basel)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12523727/",
       "takeaway": "PRISMA 系統回顧 7 篇 RCT（n=393）證實區域相依性：在肩部復健加入胸椎鬆動與胸椎伸展運動，能顯著改善肩峰下疼痛症候群之短期疼痛、失能與過頭活動度。"
     },
     {
-      "id": 99, "category": "science", "year": 2006,
+      "id": 99,
+      "category": "science",
+      "year": 2006,
       "title": "Li & Laskin (2006) · Influences of Ventilation on Maximal Isometric Force of the Finger Flexors",
       "journal": "Muscle & Nerve",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16770794/",
       "takeaway": "直接量測最大等長指屈肌握力：動態強制呼氣較強制吸氣顯著提升最大指力約 10%，且 Valsalva 憋氣相較強制呼氣並無任何額外指力增益，支持攀岩發力以短促吐氣取代長時間憋氣。"
     },
     {
-      "id": 100, "category": "science", "year": 2025,
+      "id": 100,
+      "category": "science",
+      "year": 2025,
       "title": "Ristovski et al. (2025) · Acute Effects of Diaphragmatic Breathing on Trunk, Thoracic & Shoulder Mobility (RCT)",
       "journal": "Journal of Functional Morphology and Kinesiology",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12452328/",
       "takeaway": "隨機對照試驗（n=26）證實仰躺夾球慢速橫膈呼吸（3–4s 吸／5–7s 吐）單次介入即顯著提升胸廓擴張 +22.2%、胸椎旋轉 +21.7–23.3%、肩帶活動度 +20.2–21.5% 與用力肺活量 +4.7%（p≤0.01）。"
     },
     {
-      "id": 101, "category": "maintenance", "year": 2013,
+      "id": 101,
+      "category": "maintenance",
+      "year": 2013,
       "title": "Schöffl & Küpper (2013) · Feet Injuries in Rock Climbers",
       "journal": "World Journal of Orthopedics",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3801241/",
       "takeaway": "綜述攀岩急慢性足傷並透過 X 光實證緊窄岩鞋迫使腳趾「全扣捲曲」與外翻對位；高階攀岩者平均縮碼 2.3 歐碼、87% 出現慢性足部問題與疼痛，拇趾外翻、拇趾僵硬與趾背壓痕極為普遍。"
     },
     {
-      "id": 102, "category": "maintenance", "year": 2022,
+      "id": 102,
+      "category": "maintenance",
+      "year": 2022,
       "title": "Cobos-Moreno, Astasio-Picado & Gómez-Martín (2022) · Epidemiological Study of Foot Injuries in Sport Climbing",
       "journal": "Int J Environ Res Public Health",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8998933/",
       "takeaway": "臨床檢查 53 名攀岩者：超過 70% 有足部結構異常、45% 攀爬時大拇趾疼痛；高發病變為第一趾滑囊炎（62%）、爪狀趾（59%）、拇趾活動受限（52%）與拇趾外翻（40%），且與攀齡顯著相關（p=0.035）。"
     },
     {
-      "id": 103, "category": "science", "year": 2023,
+      "id": 103,
+      "category": "science",
+      "year": 2023,
       "title": "Jaffri, Koldenhoven, Saliba & Hertel (2023) · Intrinsic Foot Muscle Training & Foot Function (Meta-Analysis)",
       "journal": "Journal of Athletic Training",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10784881/",
       "takeaway": "統合 13 篇隨機對照試驗證實：足部內在肌強化顯著降低舟狀骨下沉（SMD=0.37–1.83）與足姿指數（SMD=1.03–1.69）、提升動態平衡與肌力，其中以縮足運動（SFE）綜合效益最佳。"
     },
     {
-      "id": 104, "category": "maintenance", "year": 2015,
+      "id": 104,
+      "category": "maintenance",
+      "year": 2015,
       "title": "Rathleff et al. (2015) · High-Load Strength Training vs. Stretching for Plantar Fasciitis (12-Month RCT)",
       "journal": "Scandinavian Journal of Medicine & Science in Sports",
       "url": "https://pubmed.ncbi.nlm.nih.gov/25145882/",
       "takeaway": "48 名超音波確診足底筋膜病變 RCT：隔日執行捲毛巾墊腳趾之慢速高負荷單腳提踵（3-2-3 節奏，觸發 Windlass 機制），第 3 個月足部功能指數 FFI 顯著優於每日拉筋組 29 分（p=0.016）。"
     },
     {
-      "id": 105, "category": "maintenance", "year": 2021,
+      "id": 105,
+      "category": "maintenance",
+      "year": 2021,
       "title": "Kwan, Yick, Yip & Tse (2021) · Hallux Valgus Orthosis Characteristics & Effectiveness (Meta-Analysis)",
       "journal": "BMJ Open",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8375760/",
       "takeaway": "統合 9 篇介入研究（含 7 篇 RCT）證實：含分趾器（Toe Separator）設計之足部輔具在縮減拇趾外翻角（SMD=0.50，減少 2.1°–5.79°）與減痛最具實證效力，並建議運動員優先保守處置。"
     },
     {
-      "id": 106, "category": "maintenance", "year": 2022,
+      "id": 106,
+      "category": "maintenance",
+      "year": 2022,
       "title": "Pastor et al. (2022) · 10-Year Follow-Up of Finger Cortical Thickness, Osteophytes & OA in Elite Climbers",
       "journal": "Frontiers in Physiology",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9203125/",
       "takeaway": "10 年追蹤 31 名平均 48.3 歲、逾 25 年攀齡菁英：指骨皮質持續增厚（較同齡對照厚 0.86 mm, p<0.001），DIP 骨贅由 93.5% 升至 100%、K-L ≥2 影像 OA 於 DIP 升至 74.2%、PIP 升至 64.5%。"
     },
     {
-      "id": 107, "category": "maintenance", "year": 2026,
+      "id": 107,
+      "category": "maintenance",
+      "year": 2026,
       "title": "Schmid, Fröhlich, Pastor, Reissner & Schweizer (2026) · 10-Year Finger Osteophyte Growth in High-Level Climbers",
       "journal": "European Journal of Sport Science",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12716957/",
       "takeaway": "10 年縱向 X 光分析證實：骨贅持續增長與關節間隙變窄（軟骨磨損）無統計相關；掌側近節指骨頸骨贅為攀岩特有，源於過度屈曲全扣（Full Crimp）反覆撞擊，基準程度解釋 79.3% 後續進展。"
     },
     {
-      "id": 108, "category": "science", "year": 2023,
+      "id": 108,
+      "category": "science",
+      "year": 2023,
       "title": "Bayer et al. (2023) · Finger Cartilage Composition in Recreational Climbers via 7-Tesla T2 Mapping MRI",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10565342/",
       "takeaway": "7-Tesla 高場強 MRI T2 Mapping 評估休閒進階攀岩者（平均攀齡 7.7 年）：指關節軟骨生化品質與非攀岩者無顯著差異（42.2 vs 41.4 ms），主要驅動因子為自然年齡效應（p=0.001）而非適度攀岩。"
     },
     {
-      "id": 109, "category": "training", "year": 2025,
+      "id": 109,
+      "category": "training",
+      "year": 2025,
       "title": "Tøien, Berg, Modena, Brobakken & Wang (2025) · Heavy Strength Training in Older Adults (MST Review)",
       "journal": "Journal of Cachexia, Sarcopenia and Muscle",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12003923/",
       "takeaway": "回顧年長族群最大肌力訓練（85–90% 1RM、3–5 下、最大意圖向心速度）：可逆轉 Type II 快縮肌纖維萎縮，每課提升 RFD 1–4.5% 與最大功率 0.5–1%，且低次數重負荷（4RM）血壓波動反而低於 15RM。"
     },
     {
-      "id": 110, "category": "nutrition", "year": 2015,
+      "id": 110,
+      "category": "nutrition",
+      "year": 2015,
       "title": "Moore et al. (2015) · Higher Per-Meal Protein Intake Needed for Myofibrillar Protein Synthesis in Older Adults",
       "journal": "The Journals of Gerontology: Series A",
       "url": "https://pubmed.ncbi.nlm.nih.gov/25056502/",
       "takeaway": "雙相線性迴歸實證年齡相關合成代謝阻抗：年長成人單餐須攝取 0.40 g/kg 優質蛋白（0.60 g/kg 去脂體重, p<0.01）才能最大化肌纖維蛋白合成，較年輕成人（0.24 g/kg）高出約 67%。"
     },
     {
-      "id": 111, "category": "maintenance", "year": 2013,
+      "id": 111,
+      "category": "maintenance",
+      "year": 2013,
       "title": "Coombes et al. (2013) · Corticosteroid Injection vs. Physiotherapy in Lateral Epicondylalgia (JAMA RCT)",
       "journal": "JAMA",
       "url": "https://pubmed.ncbi.nlm.nih.gov/23385272/",
       "takeaway": "165 名單側網球肘雙盲安慰劑對照 RCT：類固醇注射雖短期止痛，但 1 年完全恢復率顯著低於安慰劑（83% vs 96%, RR=0.86, p=0.01），1 年復發率更暴增至 4.5 倍（54% vs 12%, p<0.001）。"
     },
     {
-      "id": 112, "category": "science", "year": 2016,
+      "id": 112,
+      "category": "science",
+      "year": 2016,
       "title": "Cook, Rio, Purdam & Docking (2016) · Revisiting the Continuum Model of Tendon Pathology",
       "journal": "British Journal of Sports Medicine (BJSM)",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5118437/",
       "takeaway": "修訂肌腱病變連續體模型（反應期、修復失調期、退化期與退化合併急性反應）：闡明完全靜養無法重建膠原排列，復健應針對周邊健康纖維施予漸進負荷（Treat the Donut, Not the Hole）。"
     },
     {
-      "id": 113, "category": "maintenance", "year": 2022,
+      "id": 113,
+      "category": "maintenance",
+      "year": 2022,
       "title": "Couppé et al. (2022) · Heavy Slow Resistance (HSR) + Corticosteroid vs. Needling in Lateral Elbow Tendinopathy",
       "journal": "American Journal of Sports Medicine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/35867777/",
       "takeaway": "60 名慢性網球肘 3 臂雙盲 RCT：12 週居家重慢阻力（HSR，3–4 秒慢速往返）本身即顯著改善 DASH（Δ20）、疼痛與無痛握力；加打類固醇不僅無加成效果，52 週失能反而惡化 15 分。"
     },
     {
-      "id": 114, "category": "maintenance", "year": 2014,
+      "id": 114,
+      "category": "maintenance",
+      "year": 2014,
       "title": "Tyler et al. (2014) · Reverse Tyler Twist Eccentric Exercise for Refractory Golfer's Elbow (Medial Epicondylosis)",
       "journal": "International Journal of Sports Physical Therapy",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4060314/",
       "takeaway": "針對 20 名先前治療失敗之慢性高爾夫球肘患者，於常規復健加入 FlexBar 反向離心屈腕（Reverse Tyler Twist，5 秒慢放 3×15）：平均 6.1 週使 DASH 由 34.7 降至 7.9（p<0.001）。"
     },
     {
-      "id": 115, "category": "maintenance", "year": 2021,
+      "id": 115,
+      "category": "maintenance",
+      "year": 2021,
       "title": "Karanasios et al. (2021) · Exercise Interventions in Lateral Elbow Tendinopathy (Meta-Analysis of 30 RCTs)",
       "journal": "British Journal of Sports Medicine (BJSM)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/33148599/",
       "takeaway": "統合 30 篇 RCT（2,123 名患者）證實：主動漸進運動治療在疼痛、無痛握力（PFGS）與失能改善上優於被動療法，且除極短期止痛外，於所有追蹤時間點皆勝過局部類固醇注射。"
     },
     {
-      "id": 116, "category": "training", "year": 2007,
+      "id": 116,
+      "category": "training",
+      "year": 2007,
       "title": "Bosquet, Montpetit, Arvisais & Mujika (2007) · Effects of Tapering on Performance (Meta-Analysis)",
       "journal": "Medicine & Science in Sports & Exercise",
       "url": "https://pubmed.ncbi.nlm.nih.gov/17762369/",
       "takeaway": "統合 27 篇競技減量研究確立黃金公式：賽前 2 週（ES=0.59）採指數型削減訓練量 41–60%（ES=0.72），同時維持 100% 訓練強度（ES=0.33）與頻率（ES=0.35），能最大化釋放 2–3% 競技峰值。"
     },
     {
-      "id": 117, "category": "recovery", "year": 2024,
+      "id": 117,
+      "category": "recovery",
+      "year": 2024,
       "title": "Krupková, Tufano & Baláš (2024) · Optimizing Active Recovery Strategies for Finger Flexor Fatigue",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11669519/",
       "takeaway": "攀岩指屈肌力竭交叉試驗（22 分鐘間歇）：採 60–65% HRmax 下肢步行主動恢復，第 3 趟總力衝量僅降 −18.4%，顯著優於輕鬆攀爬（−29.5%）與低強度懸吊（−27.2%, p≤0.013）。"
     },
     {
-      "id": 118, "category": "climbing", "year": 2016,
+      "id": 118,
+      "category": "climbing",
+      "year": 2016,
       "title": "Baláš, Michailov, Giles, Kodejška, Panáčková & Fryer (2016) · Active Recovery of Finger Flexors & NIRS Re-Oxygenation",
       "journal": "European Journal of Sport Science",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27491378/",
       "takeaway": "近紅外光譜（NIRS）實測 60% MVC 間歇指力力竭測試：將手臂垂放於體側輕柔抖手相較於手留高點休息，可使間歇持續時間 +22%、總力時積分 +28%、指屈肌復氧速率加快 +32%。"
     },
     {
-      "id": 119, "category": "climbing", "year": 2023,
+      "id": 119,
+      "category": "climbing",
+      "year": 2023,
       "title": "Mckellar, Coates, Cohen & Burr (2023) · Time Management Strategies in World Cup Bouldering Finals",
       "journal": "Journal of Human Kinetics",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10170546/",
       "takeaway": "分析 IFSC 世界盃決賽 56 條抱石路線（240 秒賽制）：平衡板累積攀爬時間顯著長於仰角力量題（92±36 s vs 65±26 s），兩者平均約 3.7–3.8 次嘗試，超過第 6 次嘗試後的完攀率幾乎歸零。"
     },
     {
-      "id": 120, "category": "recovery", "year": 2024,
+      "id": 120,
+      "category": "recovery",
+      "year": 2024,
       "title": "Gáspari et al. (2024) · Recovery Markers in Elite Climbers After National Boulder Championship",
       "journal": "Frontiers in Sports and Active Living",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10885134/",
       "takeaway": "首度實測菁英抱石選手真實錦標賽後 60 小時恢復曲線：前臂腫脹於 12 小時消退、最大握力與疼痛於 24 小時復原，但疲憊感須 48 小時、主觀競技備戰度更須長達 60 小時才完全恢復。"
+    },
+    {
+      "id": 121,
+      "category": "maintenance",
+      "year": 2026,
+      "title": "Schöffl et al. (2026) · Training composition and finger injuries in sport climbing: a 6-year multicenter registry analysis of 488 climbers",
+      "journal": "Frontiers in sports and active living",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43080250/",
+      "takeaway": "PubMed 收錄之同儕審查「傷害防護與復健實證」（發表於 Frontiers in sports and active living，2026），聚焦探討：Training composition and finger injuries in sport climbing: a 6-year multicenter registry analysis of 488 climbers。點擊連結可直接查閱 PubMed 原文摘要與實驗數據。"
+    },
+    {
+      "id": 122,
+      "category": "climbing",
+      "year": 2026,
+      "title": "Kaar et al. (2026) · Therapeutic Climbing in Pediatric Practice: Therapist Perspectives on Mechanisms, Delivery, and Contextual Factors - A Qualitative Study",
+      "journal": "Occupational therapy in health care",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42848022/",
+      "takeaway": "PubMed 收錄之同儕審查「攀岩專項表現研究」（發表於 Occupational therapy in health care，2026 Oct 8），聚焦探討：Therapeutic Climbing in Pediatric Practice: Therapist Perspectives on Mechanisms, Delivery, and Contextual Factors - A Qualitative Study。點擊連結可直接查閱 PubMed 原文摘要與實驗數據。"
     }
   ]
 }

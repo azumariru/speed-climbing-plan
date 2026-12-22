@@ -21,7 +21,8 @@ const requiredFiles = [
   'recovery.json',
   'climbing.json',
   'papers.json',
-  'guides.json'
+  'guides.json',
+  'daily-feed.json'
 ];
 
 let errors = 0;

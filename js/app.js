@@ -114,15 +114,23 @@
   /* ------------------------------------------------------------------------
      3. Parallel Load of Modular data/*.json Modules
      ------------------------------------------------------------------------ */
-  async function loadJson(path) {
+  function setText(id, val) {
+    const el = document.getElementById(id);
+    if (el && val !== undefined && val !== null) el.textContent = val;
+  }
+
+  async function loadJson(path, optional = false) {
     const res = await fetch(path);
-    if (!res.ok) throw new Error(`無法載入 ${path} (HTTP ${res.status})`);
+    if (!res.ok) {
+      if (optional) return null;
+      throw new Error(`無法載入 ${path} (HTTP ${res.status})`);
+    }
     return res.json();
   }
 
   let DATA = {};
   try {
-    const [manifest, science, training, maintenance, nutrition, recovery, climbing, papers, guides] =
+    const [manifest, science, training, maintenance, nutrition, recovery, climbing, papers, guides, dailyFeed] =
       await Promise.all([
         loadJson('data/manifest.json'),
         loadJson('data/science.json'),
@@ -132,9 +140,10 @@
         loadJson('data/recovery.json'),
         loadJson('data/climbing.json'),
         loadJson('data/papers.json'),
-        loadJson('data/guides.json')
+        loadJson('data/guides.json'),
+        loadJson('data/daily-feed.json', true)
       ]);
-    DATA = { manifest, science, training, maintenance, nutrition, recovery, climbing, papers, guides };
+    DATA = { manifest, science, training, maintenance, nutrition, recovery, climbing, papers, guides, dailyFeed };
   } catch (err) {
     const errBox = document.getElementById('load-error');
     if (errBox) {
@@ -145,28 +154,53 @@
   }
 
   // Update footer version & nav badges
-  const navPaperCount = document.getElementById('nav-paper-count');
-  if (navPaperCount) navPaperCount.textContent = String(DATA.papers.papers.length);
-  const footerMeta = document.getElementById('footer-meta');
-  if (footerMeta) {
-    footerMeta.textContent = `v${DATA.manifest.version} · 更新於 ${DATA.manifest.lastUpdated} · 本機運算不收集個資`;
-  }
+  setText('nav-paper-count', String(DATA.papers.papers.length));
+  setText('footer-meta', `v${DATA.manifest.version} · 更新於 ${DATA.manifest.lastUpdated} · 本機運算不收集個資`);
 
   /* ------------------------------------------------------------------------
-     4. Overview: Quick Scenario Launcher & 6-Pillar Atlas
+     4. Home: Latest Newly Written Topics + Random Topics (Live Shuffle) + New Papers
      ------------------------------------------------------------------------ */
-  const scenariosEl = document.getElementById('quick-scenarios-grid');
-  if (scenariosEl && Array.isArray(DATA.manifest.quickScenarios)) {
-    scenariosEl.innerHTML = DATA.manifest.quickScenarios.map(s => `
-      <article class="card card-interactive stack-sm" data-jump="${s.route}" tabindex="0" role="button" aria-label="${s.title}" style="display:flex;flex-direction:column;">
-        <span class="tag tag-${s.tone}" style="align-self:flex-start;">${s.tag}</span>
-        <h3 class="card-title">${s.title}</h3>
-        <p class="card-body">${s.desc}</p>
-        <div style="padding-top:0.5rem;margin-top:auto;font-size:0.8rem;font-weight:700;color:var(--accent-primary);">立即前往 →</div>
-      </article>
-    `).join('');
+  const allGuides = DATA.guides.guides || [];
+  const feed = DATA.dailyFeed || {
+    updatedDate: DATA.manifest.lastUpdated,
+    scheduleNote: '每日台灣時間 07:00 自動更新',
+    paperTotal: DATA.papers.papers.length,
+    guideTotal: allGuides.length,
+    latestTopics: allGuides.slice(-4).reverse().map(g => ({
+      id: g.id, category: g.category, tone: g.tone, title: g.title,
+      paperCount: g.paperCount || 0, route: g.primaryRoute || 'training/muscles',
+      tagline: (g.highlights || []).slice(0, 3).join(' · ')
+    })),
+    randomTopics: allGuides.slice(0, 4).map(g => ({
+      id: g.id, category: g.category, tone: g.tone, title: g.title,
+      paperCount: g.paperCount || 0, route: g.primaryRoute || 'training/muscles',
+      tagline: (g.highlights || []).slice(0, 3).join(' · ')
+    })),
+    newestPapers: DATA.papers.papers.slice(-3).reverse()
+  };
 
-    scenariosEl.addEventListener('keydown', e => {
+  setText(
+    'daily-meta',
+    `更新 ${feed.updatedDate} · ${feed.scheduleNote} · ${allGuides.length} 篇專題 · ${DATA.papers.papers.length} 篇論文`
+  );
+
+  function renderTopicCard(item) {
+    return `
+      <article class="card card-interactive topic-card" data-jump="${item.route}" tabindex="0" role="button">
+        <div class="topic-card-top">
+          <span class="tag tag-${item.tone || 'primary'}">${item.category}</span>
+          ${item.paperCount > 0 ? `<span class="mono card-meta">${item.paperCount} 篇文獻</span>` : ''}
+        </div>
+        <h3 class="card-title">${item.title}</h3>
+        ${item.tagline ? `<div class="card-meta">${item.tagline}</div>` : ''}
+      </article>
+    `;
+  }
+
+  const latestGrid = document.getElementById('home-latest-grid');
+  if (latestGrid) {
+    latestGrid.innerHTML = (feed.latestTopics || []).map(renderTopicCard).join('');
+    latestGrid.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         const card = e.target.closest('[data-jump]');
         if (card) { e.preventDefault(); navigateTo(card.dataset.jump); }
@@ -174,36 +208,74 @@
     });
   }
 
-  const atlasEl = document.getElementById('pillar-atlas');
-  if (atlasEl) {
-    atlasEl.innerHTML = DATA.manifest.pillars.map(p => `
-      <article class="card card-interactive stack-sm" data-jump="${p.id}" tabindex="0" role="button" aria-label="前往${p.title}" style="display:flex;flex-direction:column;">
-        <div class="eyebrow">${p.eyebrow}</div>
-        <h3 class="card-title">${p.title}</h3>
-        <p class="card-body">${p.desc}</p>
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.45rem;padding-top:0.6rem;border-top:1px solid var(--border-subtle);margin-top:auto;">
-          <span class="mono" style="font-size:0.72rem;color:var(--ink-muted);">${p.metrics}</span>
-          <span style="font-size:0.8rem;font-weight:700;color:var(--accent-primary);white-space:nowrap;">${p.action} →</span>
-        </div>
-      </article>
-    `).join('');
+  const randomGrid = document.getElementById('home-random-grid');
+  let currentRandomIds = new Set((feed.randomTopics || []).map(t => t.id));
 
-    atlasEl.addEventListener('keydown', e => {
+  function renderRandomTopics(items) {
+    if (!randomGrid) return;
+    currentRandomIds = new Set(items.map(t => t.id));
+    randomGrid.innerHTML = items.map(renderTopicCard).join('');
+  }
+  renderRandomTopics(feed.randomTopics || []);
+
+  if (randomGrid) {
+    randomGrid.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') {
         const card = e.target.closest('[data-jump]');
         if (card) { e.preventDefault(); navigateTo(card.dataset.jump); }
       }
     });
+  }
+
+  function pickRandomGuides(count = 4) {
+    const latestSet = new Set((feed.latestTopics || []).map(t => t.id));
+    let pool = allGuides.filter(g => !currentRandomIds.has(g.id) && !latestSet.has(g.id));
+    if (pool.length < count) pool = allGuides.filter(g => !latestSet.has(g.id));
+    if (pool.length < count) pool = [...allGuides];
+    const arr = [...pool];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr.slice(0, count).map(g => ({
+      id: g.id, category: g.category, tone: g.tone, title: g.title,
+      paperCount: g.paperCount || 0, route: g.primaryRoute || 'training/muscles',
+      tagline: (g.highlights || []).slice(0, 3).join(' · ')
+    }));
+  }
+
+  document.getElementById('shuffle-topics-btn')?.addEventListener('click', () => {
+    renderRandomTopics(pickRandomGuides(4));
+  });
+
+  document.getElementById('lucky-read-btn')?.addEventListener('click', () => {
+    if (allGuides.length === 0) return;
+    const picked = allGuides[Math.floor(Math.random() * allGuides.length)];
+    navigateTo(picked.primaryRoute || 'training/muscles');
+  });
+
+  const homePapersEl = document.getElementById('home-papers-list');
+  if (homePapersEl) {
+    const recent = (feed.newestPapers && feed.newestPapers.length > 0)
+      ? feed.newestPapers
+      : DATA.papers.papers.slice(-3).reverse();
+    homePapersEl.innerHTML = recent.map(p => `
+      <a class="home-paper-row" href="${p.url}" target="_blank" rel="noopener noreferrer">
+        <span class="mono" style="color:var(--accent-primary);font-weight:700;flex-shrink:0;">#${p.id}</span>
+        <span style="flex:1;min-width:0;font-weight:600;color:var(--ink-primary);">${p.title}</span>
+        <span class="mono card-meta" style="flex-shrink:0;">${p.journal} ↗</span>
+      </a>
+    `).join('');
   }
 
   /* ------------------------------------------------------------------------
      5. Science Section Rendering & F-V-P Calculator
      ------------------------------------------------------------------------ */
   const sci = DATA.science;
-  document.getElementById('science-eyebrow').textContent = sci.eyebrow;
-  document.getElementById('h-science').textContent = sci.title;
-  document.getElementById('science-lead').textContent = sci.lead;
-  document.getElementById('energy-citation').textContent = sci.energySystems.citation;
+  setText('science-eyebrow', sci.eyebrow);
+  setText('h-science', '運動科學');
+  setText('science-lead', sci.lead);
+  setText('energy-citation', sci.energySystems.citation);
 
   document.getElementById('energy-visual').innerHTML = `
     <div style="display:flex;height:18px;border-radius:9px;overflow:hidden;border:1px solid var(--border-subtle);">
@@ -282,9 +354,9 @@
      6. Training Section: Periodization, Logging, 5 Templates, Universal 8W, Diagnostics
      ------------------------------------------------------------------------ */
   const trn = DATA.training;
-  document.getElementById('training-eyebrow').textContent = trn.eyebrow;
-  document.getElementById('h-training').textContent = trn.title;
-  document.getElementById('training-lead').textContent = trn.lead;
+  setText('training-eyebrow', trn.eyebrow);
+  setText('h-training', '體能訓練');
+  setText('training-lead', trn.lead);
 
   document.getElementById('periodization-grid').innerHTML = trn.periodizationCards.map(c => `
     <article class="card stack-sm">
@@ -295,9 +367,9 @@
   `).join('');
 
   // Logging Methodology (SpeedLog / FitLog concepts)
-  document.getElementById('log-tag').textContent = trn.loggingMethodology.tag;
-  document.getElementById('log-title').textContent = trn.loggingMethodology.title;
-  document.getElementById('log-lead').textContent = trn.loggingMethodology.lead;
+  setText('log-tag', trn.loggingMethodology.tag);
+  setText('log-title', trn.loggingMethodology.title);
+  setText('log-lead', trn.loggingMethodology.lead);
   document.getElementById('log-types-body').innerHTML = trn.loggingMethodology.trackingTypes.map(t => `
     <tr>
       <td data-label="紀錄追蹤型態">${t.type}</td>
@@ -537,9 +609,9 @@
      7. Maintenance Section: Warm-up, Prehab Body Map, Safe Swaps, Timer
      ------------------------------------------------------------------------ */
   const mnt = DATA.maintenance;
-  document.getElementById('maint-eyebrow').textContent = mnt.eyebrow;
-  document.getElementById('h-maint').textContent = mnt.title;
-  document.getElementById('maint-lead').textContent = mnt.lead;
+  setText('maint-eyebrow', mnt.eyebrow);
+  setText('h-maint', '保養與防護');
+  setText('maint-lead', mnt.lead);
 
   document.getElementById('warmup-cooldown-grid').innerHTML = mnt.warmupCooldown.map(c => `
     <article class="card stack-sm">
@@ -669,9 +741,9 @@
      8. Nutrition Section: Calculator & Supplement Tier Matrix
      ------------------------------------------------------------------------ */
   const nut = DATA.nutrition;
-  document.getElementById('nutri-eyebrow').textContent = nut.eyebrow;
-  document.getElementById('h-nutri').textContent = nut.title;
-  document.getElementById('nutri-lead').textContent = nut.lead;
+  setText('nutri-eyebrow', nut.eyebrow);
+  setText('h-nutri', '營養補劑');
+  setText('nutri-lead', nut.lead);
   document.getElementById('reds-warning').innerHTML = nut.redsWarning;
 
   const nutriGoalSel = document.getElementById('nutri-goal');
@@ -761,9 +833,9 @@
      9. Recovery Section: Sleep, Modalities, Breathing Pacer
      ------------------------------------------------------------------------ */
   const rec = DATA.recovery;
-  document.getElementById('rec-eyebrow').textContent = rec.eyebrow;
-  document.getElementById('h-rec').textContent = rec.title;
-  document.getElementById('rec-lead').textContent = rec.lead;
+  setText('rec-eyebrow', rec.eyebrow);
+  setText('h-rec', '身體恢復');
+  setText('rec-lead', rec.lead);
 
   document.getElementById('sleep-points-list').innerHTML = rec.sleepPoints.map(p => `<li>${p}</li>`).join('');
   document.getElementById('recovery-modalities-body').innerHTML = rec.modalities.map(m => `
@@ -836,9 +908,9 @@
      10. Climbing Section: Disciplines, Grips, Tactics, Universal Grade Norms
      ------------------------------------------------------------------------ */
   const clm = DATA.climbing;
-  document.getElementById('climb-eyebrow').textContent = clm.eyebrow;
-  document.getElementById('h-climb').textContent = clm.title;
-  document.getElementById('climb-lead').textContent = clm.lead;
+  setText('climb-eyebrow', clm.eyebrow);
+  setText('h-climb', '攀岩知識');
+  setText('climb-lead', clm.lead);
 
   document.getElementById('disciplines-body').innerHTML = clm.disciplines.map(d => `
     <tr>
@@ -1096,19 +1168,13 @@
     container.innerHTML = `
       <article class="inline-guide-shell">
         <div class="inline-guide-header">
-          <div class="stack-sm" style="min-width:0;flex:1;">
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
-              <span class="tag tag-${guide.tone}">${guide.category}</span>
-              ${guide.paperCount > 0 ? `<span class="mono card-meta">${guide.paperCount} 篇同儕審查文獻</span>` : '<span class="mono card-meta">實務評估與鬆動指南</span>'}
-            </div>
-            <h3 class="card-title" style="font-size:1.12rem;">${guide.title}</h3>
-            <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
-              ${(guide.highlights || []).map(h => `<span class="tag">${h}</span>`).join('')}
-            </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;">
+            <span class="tag tag-${guide.tone}">${guide.category}</span>
+            ${guide.paperCount > 0 ? `<span class="mono card-meta">${guide.paperCount} 篇文獻</span>` : '<span class="mono card-meta">實務指南</span>'}
           </div>
-          <a href="${guide.path}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary no-print" style="flex-shrink:0;">原始 MD ↗</a>
+          <a href="${guide.path}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-ghost no-print">原始 MD ↗</a>
         </div>
-        <div class="inline-guide-body md-prose"><p>正在載入實證專題全文…</p></div>
+        <div class="inline-guide-body md-prose"><p>載入中…</p></div>
       </article>
     `;
 
@@ -1137,10 +1203,7 @@
       const { html, toc } = renderMarkdownToHtml(mdText, tocScope);
       const tocHtml = toc.length > 0 ? `
         <div class="guide-toc-bar no-print">
-          <div class="guide-toc-title">快速章節目錄（點擊直接跳轉）</div>
-          <div class="guide-toc-list">
-            ${toc.map(item => `<button type="button" class="guide-toc-btn" data-toc-target="${item.id}">${item.label}</button>`).join('')}
-          </div>
+          ${toc.map(item => `<button type="button" class="guide-toc-btn" data-toc-target="${item.id}">${item.label}</button>`).join('')}
         </div>
       ` : '';
 
@@ -1279,9 +1342,9 @@
      11. Research Library (Dynamic from data/papers.json)
      ------------------------------------------------------------------------ */
   const pap = DATA.papers;
-  document.getElementById('papers-eyebrow').textContent = pap.eyebrow;
-  document.getElementById('h-papers').textContent = `${pap.title}（${pap.papers.length} 篇）`;
-  document.getElementById('papers-lead').textContent = pap.lead;
+  setText('papers-eyebrow', pap.eyebrow);
+  setText('h-papers', `同儕審查論文庫（${pap.papers.length} 篇）`);
+  setText('papers-lead', pap.lead);
 
   let activePaperCat = 'all';
   const paperFilter = document.getElementById('paper-filter');
