@@ -1,52 +1,54 @@
 /* ==========================================================================
    ClimbScience Lab — Mobile-First Editorial Sports Science Design System
-   Palette: Alpine Limestone & Chalk (Light) / Night Crag Slate (Dark)
+   Skin A: Nordic Paper & Ink (Light) / Nordic Fog & Ink (Dark)
    ========================================================================== */
 
 :root {
   /* Surfaces */
-  --bg-canvas: #f5f3ee;
+  --bg-canvas: #fbfbfa;
   --bg-surface: #ffffff;
-  --bg-subtle: #edeae2;
-  --bg-elevated: #faf9f6;
+  --bg-subtle: #f3f4f6;
+  --bg-elevated: #f7f8fa;
 
   /* Ink */
-  --ink-primary: #141923;
-  --ink-secondary: #434c5c;
-  --ink-muted: #697386;
+  --ink-primary: #111317;
+  --ink-secondary: #3f4756;
+  --ink-muted: #64748b;
 
   /* Borders & Hairlines */
-  --border-subtle: rgba(20, 25, 35, 0.09);
-  --border-strong: rgba(20, 25, 35, 0.18);
+  --border-subtle: rgba(17, 19, 23, 0.09);
+  --border-strong: rgba(17, 19, 23, 0.18);
 
-  /* Brand & Semantic Accents (Warm Terracotta + Alpine Teal) */
-  --accent-primary: #c2411c;
-  --accent-primary-hover: #a63414;
-  --accent-primary-soft: rgba(194, 65, 28, 0.10);
-  --accent-secondary: #0f6b6b;
-  --accent-secondary-soft: rgba(15, 107, 107, 0.10);
+  /* Brand & Semantic Accents (Nordic Cobalt Ink + Fjord Teal) */
+  --accent-primary: #1d4ed8;
+  --accent-primary-hover: #1e40af;
+  --accent-primary-ink: #ffffff;
+  --accent-primary-pill-bg: rgba(255, 255, 255, 0.22);
+  --accent-primary-soft: rgba(29, 78, 216, 0.09);
+  --accent-secondary: #0f766e;
+  --accent-secondary-soft: rgba(15, 118, 110, 0.09);
 
-  --status-success: #16794b;
-  --status-success-soft: rgba(22, 121, 75, 0.10);
+  --status-success: #15803d;
+  --status-success-soft: rgba(21, 128, 61, 0.09);
   --status-warning: #b45309;
-  --status-warning-soft: rgba(180, 83, 9, 0.11);
-  --status-danger: #be2626;
-  --status-danger-soft: rgba(190, 38, 38, 0.10);
+  --status-warning-soft: rgba(180, 83, 9, 0.10);
+  --status-danger: #dc2626;
+  --status-danger-soft: rgba(220, 38, 38, 0.09);
 
   /* Data Visualization Palette */
-  --viz-1: #c2411c;
-  --viz-2: #0f6b6b;
-  --viz-3: #2a5caa;
+  --viz-1: #1d4ed8;
+  --viz-2: #0f766e;
+  --viz-3: #4f46e5;
   --viz-4: #b45309;
-  --viz-5: #4f6d3a;
+  --viz-5: #15803d;
 
   /* Shadows & Radii */
-  --shadow-xs: 0 1px 2px rgba(20, 25, 35, 0.04);
-  --shadow-sm: 0 2px 8px rgba(20, 25, 35, 0.05), 0 1px 2px rgba(20, 25, 35, 0.04);
-  --shadow-md: 0 8px 24px rgba(20, 25, 35, 0.08), 0 2px 6px rgba(20, 25, 35, 0.04);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 8px 22px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-pill: 999px;
 
   /* Typography */
@@ -61,40 +63,42 @@
 }
 
 html.dark {
-  --bg-canvas: #0f1318;
-  --bg-surface: #171d24;
-  --bg-subtle: #1f2731;
-  --bg-elevated: #1c232c;
+  --bg-canvas: #0d0e11;
+  --bg-surface: #15171c;
+  --bg-subtle: #1d2028;
+  --bg-elevated: #191c23;
 
-  --ink-primary: #efede8;
-  --ink-secondary: #bcc3cf;
-  --ink-muted: #8a94a6;
+  --ink-primary: #f1f3f5;
+  --ink-secondary: #c1c8d4;
+  --ink-muted: #8b95a7;
 
-  --border-subtle: rgba(239, 237, 232, 0.09);
-  --border-strong: rgba(239, 237, 232, 0.18);
+  --border-subtle: rgba(241, 243, 245, 0.09);
+  --border-strong: rgba(241, 243, 245, 0.18);
 
-  --accent-primary: #e86842;
-  --accent-primary-hover: #f27c58;
-  --accent-primary-soft: rgba(232, 104, 66, 0.15);
-  --accent-secondary: #2db4b0;
-  --accent-secondary-soft: rgba(45, 180, 176, 0.14);
+  --accent-primary: #60a5fa;
+  --accent-primary-hover: #93c5fd;
+  --accent-primary-ink: #0b1120;
+  --accent-primary-pill-bg: rgba(11, 17, 32, 0.18);
+  --accent-primary-soft: rgba(96, 165, 250, 0.15);
+  --accent-secondary: #2dd4bf;
+  --accent-secondary-soft: rgba(45, 212, 191, 0.14);
 
-  --status-success: #34c27c;
-  --status-success-soft: rgba(52, 194, 124, 0.14);
-  --status-warning: #f0a43c;
-  --status-warning-soft: rgba(240, 164, 60, 0.15);
-  --status-danger: #f06565;
-  --status-danger-soft: rgba(240, 101, 101, 0.14);
+  --status-success: #4ade80;
+  --status-success-soft: rgba(74, 222, 128, 0.14);
+  --status-warning: #fbbf24;
+  --status-warning-soft: rgba(251, 191, 36, 0.14);
+  --status-danger: #f87171;
+  --status-danger-soft: rgba(248, 113, 113, 0.14);
 
-  --viz-1: #e86842;
-  --viz-2: #2db4b0;
-  --viz-3: #5b9cf0;
-  --viz-4: #f0a43c;
-  --viz-5: #7cb65a;
+  --viz-1: #60a5fa;
+  --viz-2: #2dd4bf;
+  --viz-3: #818cf8;
+  --viz-4: #fbbf24;
+  --viz-5: #4ade80;
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.42);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
 /* ==========================================================================
@@ -194,7 +198,7 @@ button, input, select {
   height: 36px;
   border-radius: 10px;
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--accent-primary-ink);
   display: grid;
   place-items: center;
   font-family: var(--font-display);
@@ -336,7 +340,7 @@ button, input, select {
 
 .nav-tab[aria-selected="true"] {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--accent-primary-ink);
   box-shadow: var(--shadow-xs);
 }
 
@@ -349,8 +353,8 @@ button, input, select {
 }
 
 .nav-tab[aria-selected="true"] .nav-count {
-  background: rgba(0, 0, 0, 0.24);
-  color: #ffffff;
+  background: var(--accent-primary-pill-bg);
+  color: var(--accent-primary-ink);
   font-weight: 700;
 }
 
@@ -450,7 +454,7 @@ button, input, select {
 
 .btn-primary {
   background: var(--accent-primary);
-  color: #ffffff;
+  color: var(--accent-primary-ink);
 }
 
 .btn-primary:hover {
@@ -740,7 +744,7 @@ button, input, select {
 .seg-btn[aria-pressed="true"] {
   background: var(--accent-primary);
   border-color: var(--accent-primary);
-  color: #ffffff;
+  color: var(--accent-primary-ink);
 }
 
 .seg-btn-teal[aria-pressed="true"] {
