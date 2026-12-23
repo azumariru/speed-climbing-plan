@@ -1,7 +1,7 @@
 {
-  "updatedDate": "2026-12-23",
+  "updatedDate": "2026-12-24",
   "scheduleNote": "每日台灣時間 07:00 自動更新",
-  "paperTotal": 124,
+  "paperTotal": 126,
   "guideTotal": 18,
   "newlyAddedToday": 2,
   "latestTopics": [
@@ -44,43 +44,59 @@
   ],
   "randomTopics": [
     {
-      "id": "neck_thoracic_breathing",
-      "category": "頸胸椎與呼吸力學",
-      "tone": "teal",
-      "title": "確保者頸椎（Belayer's Neck）、胸椎活動度與呼吸力學實證指南（12 週）",
-      "paperCount": 29,
-      "route": "maintenance/rehab/neck_thoracic",
-      "tagline": "稜鏡眼鏡與紅旗分流 · 攀岩背肩胸連動 · 動態呼氣＋29 篇實證"
-    },
-    {
-      "id": "psychology_cognition",
-      "category": "心理抗壓與視覺讀線",
+      "id": "hip_glute",
+      "category": "髖發力與臀肌引擎",
       "tone": "success",
-      "title": "攀岩墜落恐懼、焦慮調控與視覺讀線認知科學指南（8–12 週）",
-      "paperCount": 22,
-      "route": "climbing/tactics/psychology_cognition",
-      "tagline": "5 階段墜落訓練 · 眼動讀線四大策略 · 22 篇論文實證"
+      "title": "髖發力、臀肌引擎與攀岩下肢力量指南（12 週課表）",
+      "paperCount": 17,
+      "route": "training/muscles/hip_glute",
+      "tagline": "Heel Hook 護膝腿 · 臀推 MRI 實證 · 17 篇論文實證"
     },
     {
-      "id": "calf_plyo",
-      "category": "小腿彈性與增強式跳躍",
-      "tone": "warning",
-      "title": "小腿彈性、阿基里斯腱剛性與增強式訓練實證指南（12 週）",
-      "paperCount": 20,
-      "route": "training/muscles/calf_plyo",
-      "tagline": "站姿 vs 坐姿 MRI · HSR 肌腱剛性 · 20 篇論文實證"
-    },
-    {
-      "id": "pulley_rehab_campus",
-      "category": "滑車復健與校園板進階",
-      "tone": "danger",
-      "title": "手指滑車（A2／A4）撕裂實證分級復健、重返岩牆 SOP 與校園板安全指南（12 週）",
+      "id": "competition_peaking_tapering",
+      "category": "賽前減量・賽間恢復與紅點衝刺",
+      "tone": "primary",
+      "title": "攀岩賽前巔峰減量（Tapering）、單日多輪賽間恢復與戶外紅點衝刺指南（4 週＋賽日 SOP）",
       "paperCount": 30,
-      "route": "maintenance/rehab/pulley",
-      "tagline": "超音波 TB 閾值／PPS · Phase 1–5 與 LSI 門檻 · 校園板安全進階"
+      "route": "training/peaking/competition_peaking_tapering",
+      "tagline": "指數減量與 5 日養皮 · 輪間復氧與 15°C 紅線 · 隔離區 PAPE＋30 篇實證"
+    },
+    {
+      "id": "upper_body",
+      "category": "上肢極限肌力與指力",
+      "tone": "primary",
+      "title": "攀岩上肢極限肌力實證指南（16 週週期・恢復與營養）",
+      "paperCount": 42,
+      "route": "training/muscles/upper_body",
+      "tagline": "MAW→MED 指力序列 · 單吊環滑輪 OAP · 42 篇論文實證"
+    },
+    {
+      "id": "ankle_hip_mob",
+      "category": "踝髖鬆動與衛教",
+      "tone": "teal",
+      "title": "腳踝與髖關節活動度改善：放鬆、彈力帶鬆動與衛教指南",
+      "paperCount": 0,
+      "route": "maintenance/mobility/ankle_hip_mob",
+      "tagline": "關節相鄰假說 · 寬彈力帶關節鬆動 · 筋膜槍禁區守則"
     }
   ],
   "newestPapers": [
+    {
+      "id": 126,
+      "year": 2026,
+      "category": "climbing",
+      "title": "Caro-Betancur et al. (2026) · Forearm muscle and nerve morphology differs by sex and predicts climbing style in recreational climbers",
+      "journal": "Scientific reports",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42481590/"
+    },
+    {
+      "id": 125,
+      "year": 2026,
+      "category": "nutrition",
+      "title": "Joubert et al. (2026) · Nutrition prescription for climbing athletes on rock or artificial surfaces: are we guessing?",
+      "journal": "Frontiers in sports and active living",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42602506/"
+    },
     {
       "id": 124,
       "year": 2026,
@@ -88,22 +104,6 @@
       "title": "Woods et al. (2026) · Watch Out Below! A Comparison of Hiking and Rock Climbing Falls at a Level I Trauma Center",
       "journal": "Prehospital emergency care",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43210802/"
-    },
-    {
-      "id": 123,
-      "year": 2027,
-      "category": "nutrition",
-      "title": "Wentz et al. (2027) · Rock Climbing and Nutrition: How Diet and Anthropometric Factors Influence Performance",
-      "journal": "Journal of strength and conditioning research",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43019555/"
-    },
-    {
-      "id": 122,
-      "year": 2026,
-      "category": "climbing",
-      "title": "Kaar et al. (2026) · Therapeutic Climbing in Pediatric Practice: Therapist Perspectives on Mechanisms, Delivery, and Contextual Factors - A Qualitative Study",
-      "journal": "Occupational therapy in health care",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42848022/"
     }
   ]
 }
