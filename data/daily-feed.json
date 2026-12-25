@@ -1,7 +1,7 @@
 {
-  "updatedDate": "2026-12-25",
+  "updatedDate": "2026-12-26",
   "scheduleNote": "每日台灣時間 07:00 自動更新",
-  "paperTotal": 128,
+  "paperTotal": 130,
   "guideTotal": 18,
   "newlyAddedToday": 2,
   "latestTopics": [
@@ -44,6 +44,24 @@
   ],
   "randomTopics": [
     {
+      "id": "upper_body",
+      "category": "上肢極限肌力與指力",
+      "tone": "primary",
+      "title": "攀岩上肢極限肌力實證指南（16 週週期・恢復與營養）",
+      "paperCount": 42,
+      "route": "training/muscles/upper_body",
+      "tagline": "MAW→MED 指力序列 · 單吊環滑輪 OAP · 42 篇論文實證"
+    },
+    {
+      "id": "hip_glute",
+      "category": "髖發力與臀肌引擎",
+      "tone": "success",
+      "title": "髖發力、臀肌引擎與攀岩下肢力量指南（12 週課表）",
+      "paperCount": 17,
+      "route": "training/muscles/hip_glute",
+      "tagline": "Heel Hook 護膝腿 · 臀推 MRI 實證 · 17 篇論文實證"
+    },
+    {
       "id": "female_youth_health",
       "category": "女性與青少年專項健康",
       "tone": "teal",
@@ -53,34 +71,32 @@
       "tagline": "破除週期迷思 · 鐵蛋白與 REDs · 青少年生長板紅旗"
     },
     {
-      "id": "neck_thoracic_breathing",
-      "category": "頸胸椎與呼吸力學",
-      "tone": "teal",
-      "title": "確保者頸椎（Belayer's Neck）、胸椎活動度與呼吸力學實證指南（12 週）",
-      "paperCount": 29,
-      "route": "maintenance/rehab/neck_thoracic",
-      "tagline": "稜鏡眼鏡與紅旗分流 · 攀岩背肩胸連動 · 動態呼氣＋29 篇實證"
-    },
-    {
-      "id": "knee_meniscus",
-      "category": "膝蓋半月板與 Heel Hook",
-      "tone": "danger",
-      "title": "攀岩膝蓋半月板、Heel Hook／Drop Knee 防護與重返岩牆指南（12 週）",
-      "paperCount": 19,
-      "route": "maintenance/rehab/knee_meniscus",
-      "tagline": "Heel Hook／Drop Knee · 2025 重返岩牆標準 · 19 篇論文實證"
-    },
-    {
-      "id": "fingerboard_rfd_cf",
-      "category": "指力週期、RFD 與臨界力",
-      "tone": "primary",
-      "title": "指力板週期化、RFD 快速發力與臨界力（CF）訓練實證全攻略（12 週課表）",
-      "paperCount": 32,
-      "route": "training/muscles/fingerboard_rfd_cf",
-      "tagline": "五大指力模式實證 · 4 分鐘 CF 與 W' 自測 · 抱石/先鋒 12 週課表"
+      "id": "wrist_tfcc",
+      "category": "手腕 TFCC 與前臂神經",
+      "tone": "warning",
+      "title": "手腕 TFCC、尺側腕痛與前臂神經滑動實證指南（12 週護腕課表）",
+      "paperCount": 14,
+      "route": "maintenance/rehab/wrist_tfcc",
+      "tagline": "TFCC 撐壓實證 · ECU／DTM 復健 · 14 篇論文實證"
     }
   ],
   "newestPapers": [
+    {
+      "id": 130,
+      "year": 2026,
+      "category": "climbing",
+      "title": "Farley et al. (2026) · Misclassifying climber adaptation: dorsal PIP synovial thickening in asymptomatic rock climbers meets ultrasound criteria for synovitis",
+      "journal": "BMJ open sport & exercise medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42968941/"
+    },
+    {
+      "id": 129,
+      "year": 2026,
+      "category": "climbing",
+      "title": "Feeny et al. (2026) · Static and Dynamic Balance of Competitive Sport Climbers Compared to Controls",
+      "journal": "International journal of sports physiology and performance",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42601054/"
+    },
     {
       "id": 128,
       "year": 2026,
@@ -88,22 +104,6 @@
       "title": "Munk et al. (2026) · History-dependent force production during functional multi-digit finger flexion: evidence from a climbing-relevant half-crimp task",
       "journal": "Sports biomechanics",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43061909/"
-    },
-    {
-      "id": 127,
-      "year": 2026,
-      "category": "climbing",
-      "title": "Marcen-Cinca et al. (2026) · An Instrumented Field Approach to Explore Dynamic Postural Control in Sport Climbers: Comparisons Across Performance Levels and Before and After Climbing",
-      "journal": "Journal of functional morphology and kinesiology",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43238663/"
-    },
-    {
-      "id": 126,
-      "year": 2026,
-      "category": "climbing",
-      "title": "Caro-Betancur et al. (2026) · Forearm muscle and nerve morphology differs by sex and predicts climbing style in recreational climbers",
-      "journal": "Scientific reports",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42481590/"
     }
   ]
 }
