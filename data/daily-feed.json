@@ -1,10 +1,19 @@
 {
-  "updatedDate": "2026-12-27",
+  "updatedDate": "2026-12-28",
   "scheduleNote": "每日台灣時間 07:00 自動更新",
-  "paperTotal": 132,
+  "paperTotal": 134,
   "guideTotal": 18,
   "newlyAddedToday": 2,
   "latestTopics": [
+    {
+      "id": "elbow_tendinopathy",
+      "category": "手肘肌腱病變與重返鎖臂",
+      "tone": "danger",
+      "title": "攀岩者手肘肌腱病變（高爾夫球肘、網球肘與肱肌攀岩肘）實證鑑別、HSR 復健與安全重返鎖臂指南（12 週）",
+      "paperCount": 30,
+      "route": "maintenance/rehab/elbow",
+      "tagline": "三大肘痛鑑別＋紅旗 · 破除類固醇反噬迷思 · HSR/吊環鎖臂 12 週"
+    },
     {
       "id": "masters_longevity",
       "category": "熟齡與長青攀岩管理",
@@ -31,27 +40,9 @@
       "paperCount": 32,
       "route": "training/muscles/fingerboard_rfd_cf",
       "tagline": "五大指力模式實證 · 4 分鐘 CF 與 W' 自測 · 抱石/先鋒 12 週課表"
-    },
-    {
-      "id": "neck_thoracic_breathing",
-      "category": "頸胸椎與呼吸力學",
-      "tone": "teal",
-      "title": "確保者頸椎（Belayer's Neck）、胸椎活動度與呼吸力學實證指南（12 週）",
-      "paperCount": 29,
-      "route": "maintenance/rehab/neck_thoracic",
-      "tagline": "稜鏡眼鏡與紅旗分流 · 攀岩背肩胸連動 · 動態呼氣＋29 篇實證"
     }
   ],
   "randomTopics": [
-    {
-      "id": "shoulder_scapula",
-      "category": "肩膀與肩胛穩定",
-      "tone": "teal",
-      "title": "肩膀、肩胛穩定與過頭力量實證指南（12 週護肩課表）",
-      "paperCount": 18,
-      "route": "training/muscles/shoulder_scapula",
-      "tagline": "GH:ST 節律偏移 · OSTRC 降傷 28% · 18 篇論文實證"
-    },
     {
       "id": "hip_glute",
       "category": "髖發力與臀肌引擎",
@@ -62,25 +53,50 @@
       "tagline": "Heel Hook 護膝腿 · 臀推 MRI 實證 · 17 篇論文實證"
     },
     {
-      "id": "calf_plyo",
-      "category": "小腿彈性與增強式跳躍",
-      "tone": "warning",
-      "title": "小腿彈性、阿基里斯腱剛性與增強式訓練實證指南（12 週）",
-      "paperCount": 20,
-      "route": "training/muscles/calf_plyo",
-      "tagline": "站姿 vs 坐姿 MRI · HSR 肌腱剛性 · 20 篇論文實證"
+      "id": "shoulder_scapula",
+      "category": "肩膀與肩胛穩定",
+      "tone": "teal",
+      "title": "肩膀、肩胛穩定與過頭力量實證指南（12 週護肩課表）",
+      "paperCount": 18,
+      "route": "training/muscles/shoulder_scapula",
+      "tagline": "GH:ST 節律偏移 · OSTRC 降傷 28% · 18 篇論文實證"
     },
     {
-      "id": "pulley_rehab_campus",
-      "category": "滑車復健與校園板進階",
-      "tone": "danger",
-      "title": "手指滑車（A2／A4）撕裂實證分級復健、重返岩牆 SOP 與校園板安全指南（12 週）",
+      "id": "core_tension",
+      "category": "全身張力與核心穩定",
+      "tone": "primary",
+      "title": "攀岩全身張力（Body Tension）與多平面核心實證指南",
+      "paperCount": 8,
+      "route": "training/muscles/core_tension",
+      "tagline": "動態+等長雙軌 · 超音波排行實證 · 12 週抗動作課表"
+    },
+    {
+      "id": "competition_peaking_tapering",
+      "category": "賽前減量・賽間恢復與紅點衝刺",
+      "tone": "primary",
+      "title": "攀岩賽前巔峰減量（Tapering）、單日多輪賽間恢復與戶外紅點衝刺指南（4 週＋賽日 SOP）",
       "paperCount": 30,
-      "route": "maintenance/rehab/pulley",
-      "tagline": "超音波 TB 閾值／PPS · Phase 1–5 與 LSI 門檻 · 校園板安全進階"
+      "route": "training/peaking/competition_peaking_tapering",
+      "tagline": "指數減量與 5 日養皮 · 輪間復氧與 15°C 紅線 · 隔離區 PAPE＋30 篇實證"
     }
   ],
   "newestPapers": [
+    {
+      "id": 134,
+      "year": 2026,
+      "category": "maintenance",
+      "title": "Promer et al. (2026) · Imaging of injuries in rock climbers",
+      "journal": "Skeletal radiology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42032306/"
+    },
+    {
+      "id": 133,
+      "year": 2026,
+      "category": "training",
+      "title": "da et al. (2026) · Forearm blood flow and vascular conductance improve after 18 weeks of bouldering training in novice climbers",
+      "journal": "Frontiers in sports and active living",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42306128/"
+    },
     {
       "id": 132,
       "year": 2026,
@@ -88,22 +104,6 @@
       "title": "Lu et al. (2026) · Associations between time-series features of training-load monitoring indicators and relative composite performance in elite speed climbers: a GEE and quantile regression study",
       "journal": "Frontiers in physiology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42798862/"
-    },
-    {
-      "id": 131,
-      "year": 2026,
-      "category": "recovery",
-      "title": "Štěpánová et al. (2026) · Arm position, but not laterality or climbing ability, modulates forearm oxygen recovery dynamics in rock climbers",
-      "journal": "BMC sports science, medicine & rehabilitation",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43155813/"
-    },
-    {
-      "id": 130,
-      "year": 2026,
-      "category": "climbing",
-      "title": "Farley et al. (2026) · Misclassifying climber adaptation: dorsal PIP synovial thickening in asymptomatic rock climbers meets ultrasound criteria for synovitis",
-      "journal": "BMJ open sport & exercise medicine",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42968941/"
     }
   ]
 }
