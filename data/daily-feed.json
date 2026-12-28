@@ -1,10 +1,19 @@
 {
-  "updatedDate": "2026-12-28",
+  "updatedDate": "2026-12-29",
   "scheduleNote": "每日台灣時間 07:00 自動更新",
-  "paperTotal": 134,
+  "paperTotal": 136,
   "guideTotal": 18,
   "newlyAddedToday": 2,
   "latestTopics": [
+    {
+      "id": "competition_peaking_tapering",
+      "category": "賽前減量・賽間恢復與紅點衝刺",
+      "tone": "primary",
+      "title": "攀岩賽前巔峰減量（Tapering）、單日多輪賽間恢復與戶外紅點衝刺指南（4 週＋賽日 SOP）",
+      "paperCount": 30,
+      "route": "training/peaking/competition_peaking_tapering",
+      "tagline": "指數減量與 5 日養皮 · 輪間復氧與 15°C 紅線 · 隔離區 PAPE＋30 篇實證"
+    },
     {
       "id": "elbow_tendinopathy",
       "category": "手肘肌腱病變與重返鎖臂",
@@ -31,27 +40,9 @@
       "paperCount": 24,
       "route": "maintenance/rehab/foot_hallux",
       "tagline": "過度縮碼與軟硬鞋權衡 · Rathleff 足底高負荷 · 24 篇論文＋12 週課表"
-    },
-    {
-      "id": "fingerboard_rfd_cf",
-      "category": "指力週期、RFD 與臨界力",
-      "tone": "primary",
-      "title": "指力板週期化、RFD 快速發力與臨界力（CF）訓練實證全攻略（12 週課表）",
-      "paperCount": 32,
-      "route": "training/muscles/fingerboard_rfd_cf",
-      "tagline": "五大指力模式實證 · 4 分鐘 CF 與 W' 自測 · 抱石/先鋒 12 週課表"
     }
   ],
   "randomTopics": [
-    {
-      "id": "hip_glute",
-      "category": "髖發力與臀肌引擎",
-      "tone": "success",
-      "title": "髖發力、臀肌引擎與攀岩下肢力量指南（12 週課表）",
-      "paperCount": 17,
-      "route": "training/muscles/hip_glute",
-      "tagline": "Heel Hook 護膝腿 · 臀推 MRI 實證 · 17 篇論文實證"
-    },
     {
       "id": "shoulder_scapula",
       "category": "肩膀與肩胛穩定",
@@ -71,16 +62,41 @@
       "tagline": "動態+等長雙軌 · 超音波排行實證 · 12 週抗動作課表"
     },
     {
-      "id": "competition_peaking_tapering",
-      "category": "賽前減量・賽間恢復與紅點衝刺",
+      "id": "female_youth_health",
+      "category": "女性與青少年專項健康",
+      "tone": "teal",
+      "title": "女性攀岩者生理週期・鐵與骨健康 ＋ 青少年生長板安全負荷指南",
+      "paperCount": 14,
+      "route": "climbing/populations/female_youth_health",
+      "tagline": "破除週期迷思 · 鐵蛋白與 REDs · 青少年生長板紅旗"
+    },
+    {
+      "id": "fingerboard_rfd_cf",
+      "category": "指力週期、RFD 與臨界力",
       "tone": "primary",
-      "title": "攀岩賽前巔峰減量（Tapering）、單日多輪賽間恢復與戶外紅點衝刺指南（4 週＋賽日 SOP）",
-      "paperCount": 30,
-      "route": "training/peaking/competition_peaking_tapering",
-      "tagline": "指數減量與 5 日養皮 · 輪間復氧與 15°C 紅線 · 隔離區 PAPE＋30 篇實證"
+      "title": "指力板週期化、RFD 快速發力與臨界力（CF）訓練實證全攻略（12 週課表）",
+      "paperCount": 32,
+      "route": "training/muscles/fingerboard_rfd_cf",
+      "tagline": "五大指力模式實證 · 4 分鐘 CF 與 W' 自測 · 抱石/先鋒 12 週課表"
     }
   ],
   "newestPapers": [
+    {
+      "id": 136,
+      "year": 2026,
+      "category": "maintenance",
+      "title": "Mohn et al. (2026) · Quantification of Incomplete A2 Pulley Ruptures and the Question of Coexistent A3 Pulley Ruptures in Sport Climbers",
+      "journal": "Wilderness & environmental medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42752252/"
+    },
+    {
+      "id": 135,
+      "year": 2026,
+      "category": "climbing",
+      "title": "Luttenberger et al. (2026) · Bouldering-Psychotherapy for treating depression in adolescents (BooSt): study protocol for a randomized controlled trial",
+      "journal": "BMC pediatrics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42958108/"
+    },
     {
       "id": 134,
       "year": 2026,
@@ -88,22 +104,6 @@
       "title": "Promer et al. (2026) · Imaging of injuries in rock climbers",
       "journal": "Skeletal radiology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42032306/"
-    },
-    {
-      "id": 133,
-      "year": 2026,
-      "category": "training",
-      "title": "da et al. (2026) · Forearm blood flow and vascular conductance improve after 18 weeks of bouldering training in novice climbers",
-      "journal": "Frontiers in sports and active living",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42306128/"
-    },
-    {
-      "id": 132,
-      "year": 2026,
-      "category": "training",
-      "title": "Lu et al. (2026) · Associations between time-series features of training-load monitoring indicators and relative composite performance in elite speed climbers: a GEE and quantile regression study",
-      "journal": "Frontiers in physiology",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42798862/"
     }
   ]
 }
