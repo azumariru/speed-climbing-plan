@@ -2,9 +2,9 @@
   "updatedDate": "2026-12-29",
   "updatedSlot": "19:00",
   "scheduleNote": "每 12 小時自動更新（07:00 / 19:00）",
-  "paperTotal": 136,
+  "paperTotal": 138,
   "guideTotal": 19,
-  "newlyAddedThisRun": 0,
+  "newlyAddedThisRun": 2,
   "latestTopics": [
     {
       "id": "portable_hangboard_cable",
@@ -83,28 +83,28 @@
   ],
   "newestPapers": [
     {
+      "id": 138,
+      "year": 2026,
+      "category": "science",
+      "title": "Dech et al. (2026) · Biomechanical Principles and Techniques-A Systematization for Sport Climbing",
+      "journal": "Journal of functional morphology and kinesiology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41900510/"
+    },
+    {
+      "id": 137,
+      "year": 2026,
+      "category": "recovery",
+      "title": "Wilczyński et al. (2026) · Acute motor-cognitive responses to a bouldering fatigue protocol in indoor recreational climbers",
+      "journal": "Frontiers in physiology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41867247/"
+    },
+    {
       "id": 136,
       "year": 2026,
       "category": "maintenance",
       "title": "Mohn et al. (2026) · Quantification of Incomplete A2 Pulley Ruptures and the Question of Coexistent A3 Pulley Ruptures in Sport Climbers",
       "journal": "Wilderness & environmental medicine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42752252/"
-    },
-    {
-      "id": 135,
-      "year": 2026,
-      "category": "climbing",
-      "title": "Luttenberger et al. (2026) · Bouldering-Psychotherapy for treating depression in adolescents (BooSt): study protocol for a randomized controlled trial",
-      "journal": "BMC pediatrics",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42958108/"
-    },
-    {
-      "id": 134,
-      "year": 2026,
-      "category": "maintenance",
-      "title": "Promer et al. (2026) · Imaging of injuries in rock climbers",
-      "journal": "Skeletal radiology",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42032306/"
     }
   ]
 }
