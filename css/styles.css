@@ -1196,16 +1196,16 @@ button, input, select {
 }
 
 .inline-guide-body {
-  padding: 1.05rem 1.2rem 1.65rem;
+  padding: 1.25rem 1.4rem 1.9rem;
 }
 
 @media (max-width: 640px) {
   .inline-guide-header,
   .guide-toc-bar {
-    padding: 0.65rem 0.85rem;
+    padding: 0.65rem 0.9rem;
   }
   .inline-guide-body {
-    padding: 0.9rem 0.85rem 1.4rem;
+    padding: 1rem 0.95rem 1.5rem;
   }
   .subnav-btn,
   .guide-toc-btn {
@@ -1214,22 +1214,35 @@ button, input, select {
   }
 }
 
-.md-prose h1 { font-size: clamp(1.22rem, 2.3vw, 1.52rem); margin: 0 0 0.7rem; line-height: 1.32; }
-.md-prose h2 { font-size: 1.12rem; margin: 1.35rem 0 0.5rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border-subtle); scroll-margin-top: 128px; }
-.md-prose h3 { font-size: 1rem; margin: 1rem 0 0.35rem; color: var(--accent-primary); scroll-margin-top: 128px; }
-.md-prose h4 { font-size: 0.92rem; margin: 0.8rem 0 0.25rem; }
-.md-prose p { margin: 0.45rem 0; color: var(--ink-secondary); line-height: 1.68; font-size: 0.89rem; }
-.md-prose ul, .md-prose ol { margin: 0.4rem 0 0.7rem; padding-left: 1.05rem; color: var(--ink-secondary); font-size: 0.88rem; line-height: 1.66; }
-.md-prose li + li { margin-top: 0.26rem; }
+.md-prose > p,
+.md-prose > ul,
+.md-prose > ol,
+.md-prose > blockquote {
+  max-width: 72ch;
+}
+.md-prose h1 { font-size: clamp(1.28rem, 2.4vw, 1.58rem); margin: 0 0 0.8rem; line-height: 1.35; letter-spacing: -0.015em; }
+.md-prose h2 { font-size: 1.14rem; margin: 1.65rem 0 0.6rem; padding-bottom: 0.32rem; border-bottom: 1px solid var(--border-subtle); scroll-margin-top: 128px; }
+.md-prose h3 { font-size: 1.01rem; margin: 1.15rem 0 0.4rem; color: var(--accent-primary); scroll-margin-top: 128px; }
+.md-prose h4 { font-size: 0.94rem; margin: 0.9rem 0 0.3rem; }
+.md-prose p { margin: 0.55rem 0; color: var(--ink-secondary); line-height: 1.78; font-size: 0.94rem; }
+.md-prose ul, .md-prose ol { margin: 0.5rem 0 0.85rem; padding-left: 1.15rem; color: var(--ink-secondary); font-size: 0.92rem; line-height: 1.74; }
+.md-prose li + li { margin-top: 0.34rem; }
 .md-prose strong { color: var(--ink-primary); }
-.md-prose hr { border: none; border-top: 1px solid var(--border-subtle); margin: 1.1rem 0; }
-.md-prose code { font-family: var(--font-mono); font-size: 0.82em; padding: 0.1rem 0.3rem; border-radius: 4px; background: var(--bg-subtle); overflow-wrap: anywhere; word-break: break-word; }
-.md-prose blockquote { margin: 0.7rem 0; padding: 0.65rem 0.85rem; border-left: 3px solid var(--accent-secondary); background: var(--bg-elevated); border-radius: 0 6px 6px 0; }
-.md-prose .md-table-wrap { overflow-x: auto; margin: 0.75rem 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
-.md-prose table { width: 100%; border-collapse: collapse; font-size: 0.81rem; min-width: 480px; }
-.md-prose th, .md-prose td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+.md-prose hr { border: none; border-top: 1px solid var(--border-subtle); margin: 1.35rem 0; }
+.md-prose code { font-family: var(--font-mono); font-size: 0.83em; padding: 0.1rem 0.32rem; border-radius: 4px; background: var(--bg-subtle); overflow-wrap: anywhere; word-break: break-word; }
+.md-prose blockquote { margin: 0.85rem 0; padding: 0.75rem 0.95rem; border-left: 3px solid var(--accent-secondary); background: var(--bg-elevated); border-radius: 0 6px 6px 0; }
+.md-prose .md-table-wrap { overflow-x: auto; margin: 0.9rem 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+.md-prose table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 480px; }
+.md-prose th, .md-prose td { padding: 0.56rem 0.68rem; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; line-height: 1.58; }
 .md-prose th { background: var(--bg-elevated); color: var(--ink-primary); font-weight: 700; }
-.md-prose .md-diagram-note { padding: 0.65rem 0.8rem; border-radius: var(--radius-sm); background: var(--bg-subtle); font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-secondary); white-space: pre-wrap; overflow-x: auto; margin: 0.65rem 0; }
+.md-prose .md-diagram-note { padding: 0.7rem 0.85rem; border-radius: var(--radius-sm); background: var(--bg-subtle); font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-secondary); white-space: pre-wrap; overflow-x: auto; margin: 0.75rem 0; }
+.guide-back-top {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: flex-end;
+}
 
 /* ==========================================================================
    Footer & Print

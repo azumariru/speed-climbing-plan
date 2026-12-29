@@ -1211,12 +1211,15 @@
       const bodyEl = container.querySelector('.inline-guide-body');
       if (shell && bodyEl) {
         if (tocHtml) bodyEl.insertAdjacentHTML('beforebegin', tocHtml);
-        bodyEl.innerHTML = html;
+        bodyEl.innerHTML = `${html}<div class="guide-back-top no-print"><button type="button" class="btn btn-sm btn-ghost" data-back-top>↑ 回到文章頂部</button></div>`;
         shell.querySelectorAll('.guide-toc-btn[data-toc-target]').forEach(btn => {
           btn.addEventListener('click', () => {
             const target = document.getElementById(btn.dataset.tocTarget);
             if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
           });
+        });
+        shell.querySelector('[data-back-top]')?.addEventListener('click', () => {
+          shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       }
     } catch (err) {

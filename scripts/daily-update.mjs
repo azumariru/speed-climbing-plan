@@ -1,15 +1,13 @@
 #!/usr/bin/env node
 /**
- * ClimbScience Lab — Daily 07:00 (Asia/Taipei) Knowledge & Homepage Feed Updater
+ * ClimbScience Lab — 12-Hour Automated Knowledge & Homepage Feed Updater
+ * Runs at 07:00 & 19:00 Asia/Taipei via .github/workflows/daily-update.yml
  *
- * 1. Fetches newly published peer-reviewed climbing & sports-science studies
- *    from NCBI PubMed E-utilities (free official API, zero fabricated citations)
- *    and appends up to 2 verified unique papers to data/papers.json.
- * 2. Rotates daily homepage featured/random topics & newest papers into
- *    data/daily-feed.json and refreshes data/manifest.json lastUpdated.
- *
- * Run manually: node scripts/daily-update.mjs
- * Automated via: .github/workflows/daily-update.yml (07:00 UTC+8 daily)
+ * 1. Fetches up to 2 newly published peer-reviewed climbing studies from
+ *    NCBI PubMed E-utilities with proper multi-word surname parsing and
+ *    plain-spoken, non-robotic Traditional Chinese summaries.
+ * 2. Rotates homepage latest & random topics every 12h slot (AM/PM Taipei)
+ *    into data/daily-feed.json and refreshes data/manifest.json lastUpdated.
  */
 
 import fs from 'node:fs';
@@ -20,16 +18,24 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const dataDir = path.join(rootDir, 'data');
 
-const MAX_NEW_PAPERS_PER_DAY = 2;
+const MAX_NEW_PAPERS_PER_RUN = 2;
 
-function getTaipeiDateStr(now = new Date()) {
-  const fmt = new Intl.DateTimeFormat('en-CA', {
+function getTaipeiSlot(now = new Date()) {
+  const dateFmt = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Taipei',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit'
   });
-  return fmt.format(now); // YYYY-MM-DD
+  const hourFmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Taipei',
+    hour: '2-digit',
+    hour12: false
+  });
+  const dateStr = dateFmt.format(now);
+  const hour = Number(hourFmt.format(now));
+  const half = hour < 13 ? 'AM' : 'PM';
+  return { dateStr, half, slotKey: `${dateStr}-${half}` };
 }
 
 function hashSeed(str) {
@@ -52,43 +58,51 @@ function seededShuffle(arr, seedStr) {
   return copy;
 }
 
+function extractSurname(rawAuthorName) {
+  if (!rawAuthorName) return 'Research Group';
+  const parts = rawAuthorName.trim().split(/\s+/);
+  // PubMed format is usually "Surname Initials" (e.g. "da Silva JMR", "Schöffl V")
+  if (parts.length > 1 && /^[A-Z]{1,4}$/.test(parts[parts.length - 1])) {
+    return parts.slice(0, -1).join(' ');
+  }
+  return parts[0];
+}
+
 function classifyPaper(title) {
   const t = title.toLowerCase();
-  if (/pulley|injur|rehab|pain|tendin|elbow|wrist|tfcc|shoulder|knee|menisc|foot|hallux|neck|spine/.test(t)) return 'maintenance';
+  if (/pulley|injur|rehab|pain|tendin|elbow|wrist|tfcc|shoulder|knee|menisc|foot|hallux|neck|spine|synov/.test(t)) return 'maintenance';
   if (/nutrit|diet|protein|creatine|caffeine|iron|red-s|energy availability|hydrat|supplement/.test(t)) return 'nutrition';
-  if (/sleep|recover|cold water|sauna|fatigue|hrv|heart rate variability/.test(t)) return 'recovery';
+  if (/sleep|recover|cold water|sauna|fatigue|hrv|heart rate variability|oxygen recovery/.test(t)) return 'recovery';
   if (/speed climbing|15.?m/.test(t)) return 'speed';
   if (/hangboard|training|campus|periodiz|strength|power|rfd|plyometric|taper/.test(t)) return 'training';
   if (/biomechan|friction|chalk|nirs|oxygen|force|electromyograph|emg|critical force/.test(t)) return 'science';
   return 'climbing';
 }
 
-function buildVerifiedTakeaway(item, category) {
-  const catNames = {
-    maintenance: '傷害防護與復健實證',
-    nutrition: '運動營養與補給實證',
-    recovery: '恢復與疲勞調控實證',
-    speed: '速度攀登專項研究',
-    training: '體能與肌力訓練實證',
-    science: '運動科學與生物力學實證',
-    climbing: '攀岩專項表現研究'
-  };
-  const label = catNames[category] || '攀岩運動科學研究';
-  const pubDate = item.pubdate || item.epubdate || '';
-  const source = item.fulljournalname || item.source || 'PubMed Indexed Journal';
-  return `PubMed 收錄之同儕審查「${label}」（發表於 ${source}${pubDate ? `，${pubDate}` : ''}），聚焦探討：${item.title.replace(/\.$/, '')}。點擊連結可直接查閱 PubMed 原文摘要與實驗數據。`;
+function buildPlainTakeaway(item, category) {
+  const topicLead = {
+    maintenance: '防傷與復健研究',
+    nutrition: '飲食與營養研究',
+    recovery: '恢復與疲勞研究',
+    speed: '速度攀登研究',
+    training: '體能訓練研究',
+    science: '動作與力學研究',
+    climbing: '攀岩表現研究'
+  }[category] || '攀岩研究';
+  const source = item.source || item.fulljournalname || 'PubMed';
+  const cleanTitle = item.title.replace(/\.$/, '');
+  return `${source} 最新${topicLead}，主題為「${cleanTitle}」，可點連結看 PubMed 原文摘要與實驗數據。`;
 }
 
-async function fetchNewPubMedPapers(existingPapers, todayStr) {
+async function fetchNewPubMedPapers(existingPapers, slotKey) {
   const queries = [
-    '("rock climbing"[Title/Abstract] OR "sport climbing"[Title/Abstract]) AND (2023:2026[dp])',
-    '("bouldering"[Title/Abstract] OR "lead climbing"[Title/Abstract]) AND (training[Title/Abstract] OR injury[Title/Abstract] OR finger[Title/Abstract]) AND (2023:2026[dp])',
-    '("climbers"[Title]) AND (strength[Title/Abstract] OR endurance[Title/Abstract] OR recovery[Title/Abstract] OR mobility[Title/Abstract]) AND (2023:2026[dp])'
+    '("rock climbing"[Title/Abstract] OR "sport climbing"[Title/Abstract]) AND (2024:2027[dp])',
+    '("bouldering"[Title/Abstract] OR "lead climbing"[Title/Abstract]) AND (training[Title/Abstract] OR injury[Title/Abstract] OR finger[Title/Abstract]) AND (2024:2027[dp])',
+    '("climbers"[Title]) AND (strength[Title/Abstract] OR endurance[Title/Abstract] OR recovery[Title/Abstract] OR mobility[Title/Abstract]) AND (2024:2027[dp])'
   ];
 
-  // Pick a query rotated by day so daily updates explore varied climbing topics
-  const dayIdx = hashSeed(todayStr) % queries.length;
-  const term = queries[dayIdx];
+  const qIdx = hashSeed(slotKey) % queries.length;
+  const term = queries[qIdx];
 
   const existingPmids = new Set();
   const existingTitles = new Set();
@@ -102,7 +116,7 @@ async function fetchNewPubMedPapers(existingPapers, todayStr) {
     `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&sort=pub+date&retmax=20&term=${encodeURIComponent(term)}`;
 
   const sRes = await fetch(searchUrl, {
-    headers: { 'User-Agent': 'ClimbScienceLabBot/1.0 (https://github.com/azumariru/speed-climbing-plan)' },
+    headers: { 'User-Agent': 'ClimbScienceLabBot/1.1 (https://github.com/azumariru/speed-climbing-plan)' },
     signal: AbortSignal.timeout(12000)
   });
   if (!sRes.ok) throw new Error(`PubMed esearch HTTP ${sRes.status}`);
@@ -114,7 +128,7 @@ async function fetchNewPubMedPapers(existingPapers, todayStr) {
   const sumUrl =
     `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=${candidateIds.join(',')}`;
   const dRes = await fetch(sumUrl, {
-    headers: { 'User-Agent': 'ClimbScienceLabBot/1.0 (https://github.com/azumariru/speed-climbing-plan)' },
+    headers: { 'User-Agent': 'ClimbScienceLabBot/1.1 (https://github.com/azumariru/speed-climbing-plan)' },
     signal: AbortSignal.timeout(12000)
   });
   if (!dRes.ok) throw new Error(`PubMed esummary HTTP ${dRes.status}`);
@@ -125,20 +139,19 @@ async function fetchNewPubMedPapers(existingPapers, todayStr) {
   let nextId = existingPapers.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0) + 1;
 
   for (const pmid of candidateIds) {
-    if (added.length >= MAX_NEW_PAPERS_PER_DAY) break;
+    if (added.length >= MAX_NEW_PAPERS_PER_RUN) break;
     const item = result[pmid];
     if (!item || !item.title) continue;
 
-    // Filter out non-climbing false positives (e.g. plant climbing, stairs climbing)
     const rawTitle = item.title.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     if (!/(climb|boulder|hangboard|pulley|crimp|rock|chalk)/i.test(rawTitle)) continue;
     if (/stair|plant|vine|ivy|mouse|rat|drosophila|yeast|robot/i.test(rawTitle)) continue;
 
     const yearMatch = String(item.pubdate || item.epubdate || '').match(/(20\d{2})/);
-    const year = yearMatch ? Number(yearMatch[1]) : Number(todayStr.slice(0, 4));
-    const firstAuthor = (item.authors && item.authors[0]?.name) ? item.authors[0].name.split(' ')[0] : 'Research Group';
+    const year = yearMatch ? Number(yearMatch[1]) : Number(slotKey.slice(0, 4));
+    const surname = extractSurname(item.authors?.[0]?.name);
     const shortTitle = rawTitle.replace(/\.$/, '');
-    const formattedTitle = `${firstAuthor} et al. (${year}) · ${shortTitle}`;
+    const formattedTitle = `${surname} et al. (${year}) · ${shortTitle}`;
 
     if (existingTitles.has(formattedTitle.toLowerCase())) continue;
 
@@ -152,7 +165,7 @@ async function fetchNewPubMedPapers(existingPapers, todayStr) {
       title: formattedTitle,
       journal,
       url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`,
-      takeaway: buildVerifiedTakeaway({ ...item, title: shortTitle }, category)
+      takeaway: buildPlainTakeaway({ ...item, title: shortTitle }, category)
     });
     existingTitles.add(formattedTitle.toLowerCase());
   }
@@ -161,8 +174,8 @@ async function fetchNewPubMedPapers(existingPapers, todayStr) {
 }
 
 async function main() {
-  const todayStr = getTaipeiDateStr();
-  console.log(`🕒 ClimbScience Lab Daily Update — Asia/Taipei Date: ${todayStr}`);
+  const { dateStr, half, slotKey } = getTaipeiSlot();
+  console.log(`🕒 ClimbScience Lab 12h Update — Asia/Taipei: ${dateStr} (${half})`);
 
   const manifestPath = path.join(dataDir, 'manifest.json');
   const papersPath = path.join(dataDir, 'papers.json');
@@ -173,58 +186,52 @@ async function main() {
   const papersData = JSON.parse(fs.readFileSync(papersPath, 'utf8'));
   const guidesData = JSON.parse(fs.readFileSync(guidesPath, 'utf8'));
 
-  // 1. Try fetching fresh peer-reviewed climbing papers from PubMed
+  // 1. Fetch fresh climbing papers from PubMed
   let newPapers = [];
   if (process.env.SKIP_PUBMED !== '1') {
     try {
-      newPapers = await fetchNewPubMedPapers(papersData.papers, todayStr);
+      newPapers = await fetchNewPubMedPapers(papersData.papers, slotKey);
       if (newPapers.length > 0) {
         papersData.papers.push(...newPapers);
         fs.writeFileSync(papersPath, JSON.stringify(papersData, null, 2) + '\n');
         console.log(`📚 Added ${newPapers.length} new verified PubMed paper(s):`);
         for (const p of newPapers) console.log(`   - [#${p.id}] ${p.title} (${p.url})`);
       } else {
-        console.log('📚 PubMed checked: no additional unindexed papers needed today.');
+        console.log('📚 PubMed checked: no new unindexed papers in this 12h slot.');
       }
     } catch (err) {
-      console.warn(`⚠️  PubMed fetch skipped (${err.message}); continuing homepage feed refresh.`);
+      console.warn(`⚠️  PubMed fetch skipped (${err.message}); continuing feed refresh.`);
     }
   }
 
   // 2. Refresh manifest lastUpdated
-  manifest.lastUpdated = todayStr;
+  manifest.lastUpdated = dateStr;
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 
-  // 3. Build concise daily homepage feed: Latest Newly Written Topics + Date-Seeded Random Picks + Newest Papers
+  // 3. Build 12h homepage feed: Latest newly written guides + 12h-rotated random topics + newest papers
   const guides = guidesData.guides || [];
-
-  // Prioritize the newest written monographs (explicit recency order, auto-appending any future guides added at the end)
   const newestPriorityIds = [
+    'portable_hangboard_cable',
     'competition_peaking_tapering',
     'elbow_tendinopathy',
     'masters_longevity',
     'foot_shoe_biomechanics',
-    'fingerboard_rfd_cf',
-    'neck_thoracic_breathing',
-    'pulley_rehab_campus',
-    'outdoor_skin_friction'
+    'fingerboard_rfd_cf'
   ];
   const guideMap = new Map(guides.map(g => [g.id, g]));
   const latestPool = [
     ...newestPriorityIds.map(id => guideMap.get(id)).filter(Boolean),
     ...guides.slice().reverse().filter(g => !newestPriorityIds.includes(g.id) && g.paperCount > 0)
   ];
-  // Show top 4 newest monographs cleanly (with gentle daily rotation within newest 6)
-  const topLatestWindow = latestPool.slice(0, 6);
-  const startOffset = hashSeed(`latest-${todayStr}`) % Math.max(1, topLatestWindow.length - 3);
-  const latestGuides = [
-    ...topLatestWindow.slice(startOffset, startOffset + 4),
-    ...topLatestWindow.slice(0, Math.max(0, 4 - (topLatestWindow.length - startOffset)))
-  ].slice(0, 4);
+
+  // Always keep the very newest guide (#1) pinned first, gently rotating slots #2-#4 across recent guides every 12h
+  const pinnedFirst = latestPool[0];
+  const rotatingRecent = seededShuffle(latestPool.slice(1, 6), `latest-${slotKey}`).slice(0, 3);
+  const latestGuides = [pinnedFirst, ...rotatingRecent].filter(Boolean);
 
   const latestIds = new Set(latestGuides.map(g => g.id));
   const randomPool = guides.filter(g => !latestIds.has(g.id));
-  const dailyRandomGuides = seededShuffle(randomPool, `random-${todayStr}`).slice(0, 4);
+  const randomGuides = seededShuffle(randomPool, `random-${slotKey}`).slice(0, 4);
 
   const compactGuide = g => ({
     id: g.id,
@@ -249,18 +256,19 @@ async function main() {
     }));
 
   const feed = {
-    updatedDate: todayStr,
-    scheduleNote: '每日台灣時間 07:00 自動更新',
+    updatedDate: dateStr,
+    updatedSlot: half === 'AM' ? '07:00' : '19:00',
+    scheduleNote: '每 12 小時自動更新（07:00 / 19:00）',
     paperTotal: papersData.papers.length,
     guideTotal: guides.length,
-    newlyAddedToday: newPapers.length,
+    newlyAddedThisRun: newPapers.length,
     latestTopics: latestGuides.map(compactGuide),
-    randomTopics: dailyRandomGuides.map(compactGuide),
+    randomTopics: randomGuides.map(compactGuide),
     newestPapers
   };
 
   fs.writeFileSync(feedPath, JSON.stringify(feed, null, 2) + '\n');
-  console.log(`✅ Updated data/daily-feed.json (${feed.latestTopics.length} latest, ${feed.randomTopics.length} random picks, ${feed.paperTotal} total papers)`);
+  console.log(`✅ Updated data/daily-feed.json (${feed.updatedDate} ${feed.updatedSlot}, ${feed.guideTotal} guides, ${feed.paperTotal} papers)`);
 }
 
 main();

@@ -1,102 +1,102 @@
 {
-  "siteTitle": "攀岩運動科學與體能管理知識庫 · ClimbScience Lab",
+  "siteTitle": "ClimbScience Lab · 攀岩體能與運動科學筆記",
   "shortTitle": "ClimbScience Lab",
-  "subtitle": "攀岩運動科學 · 體能管理 · 全岩友實證指南",
-  "version": "3.2.0",
+  "subtitle": "白話整理攀岩訓練、保養與論文",
+  "version": "3.3.0",
   "lastUpdated": "2026-12-29",
-  "audience": "抱石、先鋒難度、戶外野攀與速度攀登全領域岩友",
+  "audience": "抱石、先鋒、戶外與速度攀岩者",
   "quickScenarios": [
     {
-      "tag": "訓練前 · 指力",
+      "tag": "健身房指力",
       "tone": "primary",
-      "title": "今天想練指力與微邊",
-      "desc": "直接看 Max Hangs、MED、Ballistic RFD、7:3 Repeaters 與臨界力 CF 練法與課表。",
-      "route": "training/muscles/fingerboard_rfd_cf"
+      "title": "用隨身指力板配 Cable 練指力",
+      "desc": "免吊槓，用滑輪機精準抓重量做最大指力、RFD 與 7:3 間歇。",
+      "route": "training/muscles/portable_hangboard_cable"
     },
     {
-      "tag": "訓練前 · 上肢",
+      "tag": "上肢力量",
       "tone": "primary",
-      "title": "今天想練引體與鎖臂",
-      "desc": "負重引體、單吊環滑輪 OAP、暴力上槓與前水平 16 週實證進階指南。",
+      "title": "練負重引體與單手引體",
+      "desc": "負重引體、單吊環滑輪 OAP、暴力上槓與 16 週排法。",
       "route": "training/muscles/upper_body"
     },
     {
-      "tag": "活動度卡關",
+      "tag": "活動度卡住",
       "tone": "teal",
-      "title": "深蹲／踩高點活動度不足",
-      "desc": "一鍵進入踝＋髖鬆動 SOP（貼牆背屈、寬彈力帶距骨後滑、90/90 開髖與啟動）。",
+      "title": "深蹲或踩高點卡住怎麼解",
+      "desc": "腳踝背屈、髖關節囊鬆動、90/90 自測與每日 10 分鐘菜單。",
       "route": "maintenance/mobility/ankle_hip_mob"
     },
     {
-      "tag": "傷痛與復健",
+      "tag": "傷痛復健",
       "tone": "danger",
-      "title": "手指／手肘／膝蓋／肩腕不適",
-      "desc": "依 10 大部位篩檢紅黃燈警訊，下方無縫展開實證復健 SOP 與重返岩牆門檻。",
+      "title": "手指、手肘、膝蓋或肩腕不適",
+      "desc": "先看紅黃燈警訊，往下接著看分級加重與重返岩牆標準。",
       "route": "maintenance/rehab/pulley"
     },
     {
-      "tag": "課表規劃",
+      "tag": "課表安排",
       "tone": "success",
-      "title": "排本週課表或備賽減量",
-      "desc": "切換 6 大目標週課表、通用 8 週範例，或查看賽前 14 天指數減量攻略。",
+      "title": "排這週課表或賽前減量",
+      "desc": "6 種目標週課表、通用 8 週範例，以及賽前 14 天減量排法。",
       "route": "training/plans"
     },
     {
-      "tag": "營養試算",
+      "tag": "營養計算",
       "tone": "warning",
-      "title": "算今日蛋白、碳水與補劑劑量",
-      "desc": "輸入體重與今日訓練強度，立即算出熱量、肌酸、咖啡因與膠原蛋白劑量。",
+      "title": "算今天的蛋白、碳水跟補劑量",
+      "desc": "填體重跟訓練強度，直接看蛋白質、肌酸、咖啡因與膠原蛋白劑量。",
       "route": "nutrition/calc"
     }
   ],
   "pillars": [
     {
-      "id": "science",
-      "eyebrow": "01 · SPORTS SCIENCE",
-      "title": "運動科學核心原理",
-      "desc": "分頁檢視：能量代謝與肌腱力學、F-V-P 力速功率計算器、以及論文統計指標速查。",
-      "metrics": "3 子分頁 · F-V-P 計算",
-      "action": "進入運動科學"
-    },
-    {
       "id": "training",
-      "eyebrow": "02 · PROGRAMMING",
-      "title": "體能訓練與課表安排",
-      "desc": "分頁索引：6 大肌群與動作練法（指力／引體／肩／髖臀／小腿／核心）、備賽減量、課表週期、自測與疲勞監控。",
-      "metrics": "4 子分頁 · 7 篇實戰長文",
-      "action": "找今日練法"
+      "eyebrow": "訓練",
+      "title": "體能訓練",
+      "desc": "依肌群動作挑練法（含隨身指力板＋Cable）、賽前減量、週課表與自測監控。",
+      "metrics": "4 子分頁 · 8 篇指南",
+      "action": "找今天練法"
     },
     {
       "id": "maintenance",
-      "eyebrow": "03 · MAINTENANCE & PREHAB",
-      "title": "身體保養、活動度與防護",
-      "desc": "分頁索引：依動作／單一部位提升活動度（含每日打卡計時）、10 大部位傷痛復健長文、熱身放鬆工具、安全重訓替換。",
-      "metrics": "4 子分頁 · 10 大部位復健",
-      "action": "解活動度 / 查傷痛"
-    },
-    {
-      "id": "nutrition",
-      "eyebrow": "04 · NUTRITION & SUPPLEMENTS",
-      "title": "運動營養與補劑實證",
-      "desc": "分頁檢視：RED-S 防護與個人體重營養試算器、AIS/ISSN Tier A/B/C 11 項實證補劑矩陣。",
-      "metrics": "2 子分頁 · 11 項補劑",
-      "action": "開啟營養指南"
-    },
-    {
-      "id": "recovery",
-      "eyebrow": "05 · RECOVERY SCIENCE",
-      "title": "身體恢復與睡眠科學",
-      "desc": "分頁檢視：恢復效益金字塔與 BJSM 睡眠共識、冰浴 vs 桑拿決策矩陣、副交感呼吸節拍器。",
-      "metrics": "3 子分頁 · 呼吸節拍器",
-      "action": "探索恢復科學"
+      "eyebrow": "保養",
+      "title": "保養與防護",
+      "desc": "依卡關動作解活動度、10 個常見受傷部位復健指南、熱身與安全動作替換。",
+      "metrics": "4 子分頁 · 10 個部位",
+      "action": "查活動度 / 傷痛"
     },
     {
       "id": "climbing",
-      "eyebrow": "06 · CLIMBING DISCIPLINES",
-      "title": "攀岩技術、戶外與專項知識",
-      "desc": "分頁索引：三項生理與抓握力學、心理墜落與視覺讀線、戶外指皮摩擦與岩鞋、女性／青少年與熟齡專項健康。",
-      "metrics": "4 子分頁 · 5 篇專項長文",
-      "action": "深入攀岩專項"
+      "eyebrow": "專項",
+      "title": "攀岩知識",
+      "desc": "抱石／先鋒／速度差異、抓握受力、心理讀線、指皮鎂粉、岩鞋與不同族群健康。",
+      "metrics": "4 子分頁 · 5 篇指南",
+      "action": "看攀岩專項"
+    },
+    {
+      "id": "science",
+      "eyebrow": "原理",
+      "title": "運動科學",
+      "desc": "能量系統與肌腱力學、F-V-P 爆發力計算器、常用論文統計速查。",
+      "metrics": "3 子分頁 · F-V-P 計算",
+      "action": "看原理與計算"
+    },
+    {
+      "id": "nutrition",
+      "eyebrow": "飲食",
+      "title": "營養補劑",
+      "desc": "熱量不足警示、依體重算蛋白碳水與補劑劑量、11 種補劑實證分級。",
+      "metrics": "2 子分頁 · 11 種補劑",
+      "action": "算劑量 / 查補劑"
+    },
+    {
+      "id": "recovery",
+      "eyebrow": "恢復",
+      "title": "身體恢復",
+      "desc": "睡眠優先順序、冰浴 vs 桑拿什麼時候用、練後 2 分鐘降心率呼吸節拍器。",
+      "metrics": "3 子分頁 · 呼吸節拍器",
+      "action": "看恢復方式"
     }
   ]
 }

@@ -1,0 +1,67 @@
+{
+  "auditedAt": "2026-12-29 15:29 UTC+8",
+  "styleGuide": "docs/WRITING_STYLE_GUIDE.md",
+  "uiNaturalnessScore": 100,
+  "uiClicheHits": [],
+  "layoutChecks": [
+    {
+      "check": "mobile-viewport-meta",
+      "pass": true
+    },
+    {
+      "check": "all-html-tables-responsive",
+      "pass": true,
+      "count": 6
+    },
+    {
+      "check": "all-guides-have-h1",
+      "pass": true,
+      "totalGuides": 19
+    }
+  ],
+  "docsTotal": 19,
+  "docsWithZeroCliches": 11,
+  "totalDocClicheHits": 13,
+  "brokenRawLatexHits": 6,
+  "nextGuidesToHumanize": [
+    {
+      "id": "fingerboard_rfd_cf",
+      "path": "docs/finger_board_rfd_critical_force_guide.md",
+      "cliches": [
+        "至關重要(1)",
+        "實證全攻略(1)",
+        "黃金標準(1)"
+      ]
+    },
+    {
+      "id": "pulley_rehab_campus",
+      "path": "docs/pulley_rehab_return_to_climbing_guide.md",
+      "cliches": [
+        "雙面刃(1)",
+        "黃金標準(2)"
+      ]
+    },
+    {
+      "id": "foot_shoe_biomechanics",
+      "path": "docs/climbing_shoe_foot_biomechanics_guide.md",
+      "cliches": [
+        "值得注意的是(1)",
+        "雙面刃(1)"
+      ]
+    },
+    {
+      "id": "upper_body",
+      "path": "docs/climbing_upper_body_strength_guide.md",
+      "cliches": [
+        "黃金標準(1)"
+      ]
+    },
+    {
+      "id": "shoulder_scapula",
+      "path": "docs/shoulder_scapula_overhead_guide.md",
+      "cliches": [
+        "值得注意的是(1)"
+      ]
+    }
+  ]
+}

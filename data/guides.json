@@ -1,262 +1,275 @@
 {
   "sectionId": "guides",
-  "eyebrow": "DEEP-DIVE MONOGRAPHS · 實證專題研究長文",
-  "title": "攀岩肌力、動作與保養深度專題指南",
-  "lead": "本站彙整由運動科學研究流程產出之長篇實證專題，完整涵蓋生物力學圖表、自我基準評估（Test-Retest）、8–16 週週期化課表與原始論文清單，點選即可在站內直接閱讀。",
+  "eyebrow": "實戰指南",
+  "title": "攀岩訓練、活動度與保養指南",
+  "lead": "每篇都附自測標準、課表與原始論文連結，點選就能直接閱讀。",
   "groups": [
-    { "id": "all", "label": "全部專題" },
-    { "id": "strength", "label": "肌力・發力與動作" },
-    { "id": "rehab", "label": "傷痛防護・復健與活動度" },
-    { "id": "special", "label": "心理・戶外與專項族群" }
+    { "id": "all", "label": "全部" },
+    { "id": "strength", "label": "肌力與動作" },
+    { "id": "rehab", "label": "防護、復健與活動度" },
+    { "id": "special", "label": "心理、戶外與族群" }
   ],
   "placements": {
     "training_muscles": [
-      { "id": "fingerboard_rfd_cf", "label": "指力與微邊 (RFD/CF)" },
+      { "id": "portable_hangboard_cable", "label": "隨身指力板＋Cable" },
+      { "id": "fingerboard_rfd_cf", "label": "指力板與臨界力" },
       { "id": "upper_body", "label": "引體與上肢極限" },
       { "id": "shoulder_scapula", "label": "肩膀與過頭穩定" },
       { "id": "hip_glute", "label": "髖臀與下肢發力" },
       { "id": "calf_plyo", "label": "小腿彈性與跳躍" },
-      { "id": "core_tension", "label": "全身核心張力" }
+      { "id": "core_tension", "label": "核心與全身張力" }
     ],
     "training_peaking": [
-      { "id": "competition_peaking_tapering", "label": "賽前減量・賽間恢復與紅點衝刺" }
+      { "id": "competition_peaking_tapering", "label": "賽前減量與賽間恢復" }
     ],
     "maintenance_mobility": [
       { "id": "ankle_hip_mob", "label": "深蹲／踩高點（踝＋髖）" },
-      { "id": "calf_plyo", "label": "腳踝背屈與小腿彈性" },
-      { "id": "hip_glute", "label": "髖關節與臀腿開展" },
-      { "id": "neck_thoracic_breathing", "label": "胸椎活動度與確保頸" },
+      { "id": "calf_plyo", "label": "腳踝背屈與小腿" },
+      { "id": "hip_glute", "label": "髖關節開展" },
+      { "id": "neck_thoracic_breathing", "label": "胸椎與確保頸" },
       { "id": "shoulder_scapula", "label": "肩膀與過頭舉臂" },
-      { "id": "foot_shoe_biomechanics", "label": "足部大拇趾與足弓" }
+      { "id": "foot_shoe_biomechanics", "label": "足部與大拇趾" }
     ],
     "climbing_tactics": [
-      { "id": "psychology_cognition", "label": "墜落恐懼與視覺讀線" }
+      { "id": "psychology_cognition", "label": "墜落恐懼與讀線" }
     ],
     "climbing_outdoor": [
-      { "id": "outdoor_skin_friction", "label": "指皮摩擦・鎂粉與多繩距耐力" },
-      { "id": "foot_shoe_biomechanics", "label": "攀岩鞋生物力學與選鞋防護" }
+      { "id": "outdoor_skin_friction", "label": "指皮摩擦、鎂粉與多繩距" },
+      { "id": "foot_shoe_biomechanics", "label": "攀岩鞋與足部防護" }
     ],
     "climbing_populations": [
-      { "id": "female_youth_health", "label": "女性生理週期與青少年生長板" },
-      { "id": "masters_longevity", "label": "熟齡與長青攀岩管理 (35–60+)" }
+      { "id": "female_youth_health", "label": "女性與青少年攀岩健康" },
+      { "id": "masters_longevity", "label": "35–60+ 歲長青攀岩保養" }
     ]
   },
   "guides": [
     {
+      "id": "portable_hangboard_cable",
+      "group": "strength",
+      "primaryRoute": "training/muscles/portable_hangboard_cable",
+      "category": "隨身指力板＋Cable",
+      "tone": "primary",
+      "title": "隨身指力板配 Cable 怎麼練？免吊槓實戰指南",
+      "path": "docs/portable_hangboard_cable_guide.md",
+      "paperCount": 6,
+      "summary": "在健身房用隨身小板接滑輪機練 No-Hang 指力：機台架設、4 個姿勢細節、8 分鐘暖指，以及最大指力／RFD／7:3 耐力四套課表。",
+      "highlights": ["低位滑輪站姿拉", "四種課表直接照做", "加重與停練紅線"]
+    },
+    {
       "id": "upper_body",
       "group": "strength",
       "primaryRoute": "training/muscles/upper_body",
-      "category": "上肢極限肌力與指力",
+      "category": "上肢與引體",
       "tone": "primary",
-      "title": "攀岩上肢極限肌力實證指南（16 週週期・恢復與營養）",
+      "title": "負重引體、單手引體與上肢力量 16 週課表",
       "path": "docs/climbing_upper_body_strength_guide.md",
       "paperCount": 42,
-      "summary": "深度拆解負重引體、單手引體（OAP）、暴力上槓、前水平、5mm 微邊與單指引體六大指標；涵蓋 Baar 6 小時肌腱不反應期、蚓狀肌防撕裂、MAW→MED 序列與 16 週課表。",
-      "highlights": ["MAW→MED 指力序列", "單吊環滑輪 OAP", "42 篇論文實證"]
+      "summary": "整理負重引體、單吊環滑輪 OAP、暴力上槓、前水平與微邊指力的進階方法，含 6 小時肌腱恢復間隔與 16 週排法。",
+      "highlights": ["負重引體與 OAP", "MAW→MED 指力順序", "16 週完整課表"]
     },
     {
       "id": "shoulder_scapula",
       "group": "strength",
       "primaryRoute": "training/muscles/shoulder_scapula",
-      "category": "肩膀與肩胛穩定",
+      "category": "肩膀與肩胛",
       "tone": "teal",
-      "title": "肩膀、肩胛穩定與過頭力量實證指南（12 週護肩課表）",
+      "title": "肩膀穩定、過頭舉臂與 12 週護肩練法",
       "path": "docs/shoulder_scapula_overhead_guide.md",
       "paperCount": 18,
-      "summary": "解析攀岩者 GH:ST 肩肱節律偏移（3.7:1）、ER:IR 失衡（0.79）、無症狀菁英 3-T MRI 迷思、Wall Angel 等 5 項自評，以及整合 OSTRC 與 BMJ 離心復健的 12 週課表。",
-      "highlights": ["GH:ST 節律偏移", "OSTRC 降傷 28%", "18 篇論文實證"]
+      "summary": "說明攀岩常見的肩胛內旋過強與過頭卡關怎麼自測（含 Wall Angel 等 5 項動作），附上 12 週外旋與離心護肩課表。",
+      "highlights": ["5 項肩膀自測", "外旋與肩胛上轉", "12 週護肩課表"]
     },
     {
       "id": "hip_glute",
       "group": "strength",
       "primaryRoute": "training/muscles/hip_glute",
-      "category": "髖發力與臀肌引擎",
+      "category": "髖發力與臀腿",
       "tone": "success",
-      "title": "髖發力、臀肌引擎與攀岩下肢力量指南（12 週課表）",
+      "title": "髖發力、臀肌與高腳踩點下肢訓練（12 週）",
       "path": "docs/hip_glute_power_guide.md",
       "paperCount": 17,
-      "summary": "整合臀推 vs 深蹲 MRI 肌肥大實證、攀岩四大急性膝傷機制（Heel Hook 40.3% / Drop Knee 16.9%）、膕繩肌雙軌防傷（Nordic -51%）、後斜向護腰鏈與 12 週下肢 RFD 課表。",
-      "highlights": ["Heel Hook 護膝腿", "臀推 MRI 實證", "17 篇論文實證"]
+      "summary": "比較臀推與深蹲對臀肌的訓練差異、整理高腳勾跟（Heel Hook）腿後防傷練法（Nordic 傷率少一半）與 12 週下肢發力課表。",
+      "highlights": ["Heel Hook 腿後保護", "臀推 vs 深蹲差異", "12 週下肢發力"]
     },
     {
       "id": "calf_plyo",
       "group": "strength",
       "primaryRoute": "training/muscles/calf_plyo",
-      "category": "小腿彈性與增強式跳躍",
+      "category": "小腿與跳躍",
       "tone": "warning",
-      "title": "小腿彈性、阿基里斯腱剛性與增強式訓練實證指南（12 週）",
+      "title": "小腿彈性、阿基里斯腱與抱石落地防護（12 週）",
       "path": "docs/calf_ankle_plyometrics_guide.md",
       "paperCount": 20,
-      "summary": "區分腓腸肌（直膝）vs 比目魚肌（屈膝吸震）、阿基里斯腱 HSR 重負荷剛性重塑、抱石墜落 67% 下肢／40% 踝傷防護、快慢 SSC 與 <250 次／週觸地安全上限。",
-      "highlights": ["站姿 vs 坐姿 MRI", "HSR 肌腱剛性", "20 篇論文實證"]
+      "summary": "分開練直膝腓腸肌跟屈膝比目魚肌，用慢速重負荷強化跟腱剛性，加上每週 250 次以內的跳躍安全量與落地吸震練法。",
+      "highlights": ["直膝 vs 屈膝提踵", "跟腱重負荷強化", "抱石落地護踝"]
     },
     {
       "id": "core_tension",
       "group": "strength",
       "primaryRoute": "training/muscles/core_tension",
-      "category": "全身張力與核心穩定",
+      "category": "核心與張力",
       "tone": "primary",
-      "title": "攀岩全身張力（Body Tension）與多平面核心實證指南",
+      "title": "仰角不脫腳：攀岩全身張力與核心訓練（12 週）",
       "path": "docs/core_body_tension_guide.md",
       "paperCount": 8,
-      "summary": "對照攀岩 10 週動態 vs 等長核心 RCT、2024 超音波深層核心排行（鳥狗式／側棒式居冠）、McGill 護腰穩定與 12 週仰角不脫腳進階課表。",
-      "highlights": ["動態+等長雙軌", "超音波排行實證", "12 週抗動作課表"]
+      "summary": "為什麼仰角老是脫腳？對照動態與等長核心訓練研究，用鳥狗式、側棒式與抗伸展動作把力量從手傳到腳尖。",
+      "highlights": ["動態＋等長並行", "護腰抗旋轉動作", "12 週仰角核心"]
     },
     {
       "id": "fingerboard_rfd_cf",
       "group": "strength",
       "primaryRoute": "training/muscles/fingerboard_rfd_cf",
-      "category": "指力週期、RFD 與臨界力",
+      "category": "指力板與臨界力",
       "tone": "primary",
-      "title": "指力板週期化、RFD 快速發力與臨界力（CF）訓練實證全攻略（12 週課表）",
+      "title": "指力板怎麼排？最大指力、RFD 與臨界力 12 週練法",
       "path": "docs/finger_board_rfd_critical_force_guide.md",
       "paperCount": 32,
-      "summary": "系統比較 Max Hangs、MED 微邊、Ballistic RFD、7:3 Repeaters 與低強度肌腱微刺激五大模式，整合 NIRS 前臂氧合、4 分鐘臨界力（CF / CF_min / W'）自測判讀、No-Hang vs 雙手懸吊力學、掉幅 >10% 停課準則與抱石／先鋒／全能 12 週週期課表。",
-      "highlights": ["五大指力模式實證", "4 分鐘 CF 與 W' 自測", "抱石/先鋒 12 週課表"]
+      "summary": "比對 Max Hangs、微邊、爆發拉、7:3 間歇與低強度保養五種練法，教你做 4 分鐘臨界力自測，看懂自己缺最大力還是耐力。",
+      "highlights": ["五種指力板比對", "4 分鐘臨界力自測", "掉幅 >10% 停課規則"]
     },
     {
       "id": "pulley_rehab_campus",
       "group": "rehab",
       "primaryRoute": "maintenance/rehab/pulley",
-      "category": "滑車復健與校園板進階",
+      "category": "滑車復健與校園板",
       "tone": "danger",
-      "title": "手指滑車（A2／A4）撕裂實證分級復健、重返岩牆 SOP 與校園板安全指南（12 週）",
+      "title": "手指滑車（A2/A4）受傷分級復健與重返岩牆 SOP",
       "path": "docs/pulley_rehab_return_to_climbing_guide.md",
       "paperCount": 30,
-      "summary": "解析全捏點 36 倍 A2 負荷與離心衝擊機轉、Schöffl Grade 1–4 分級與動態超音波 TB 距離閾值、PPS 保護環（4.4→2.3 mm）vs H-Taping 實證、Phase 1–5 復健課表（LSI ≥90–95% 門檻）與校園板 RFD 安全進階規範。",
-      "highlights": ["超音波 TB 閾值／PPS", "Phase 1–5 與 LSI 門檻", "校園板安全進階"]
+      "summary": "看懂滑車 1–4 級分級、超音波距離門檻、熱塑指環跟 H-Taping 怎麼選，按五階段漸進加回負荷與校園板安全門檻。",
+      "highlights": ["1–4 級分級與指環", "五階段無痛加重", "重返校園板門檻"]
     },
     {
       "id": "neck_thoracic_breathing",
       "group": "rehab",
       "primaryRoute": "maintenance/rehab/neck_thoracic",
-      "category": "頸胸椎與呼吸力學",
+      "category": "頸胸椎與呼吸",
       "tone": "teal",
-      "title": "確保者頸椎（Belayer's Neck）、胸椎活動度與呼吸力學實證指南（12 週）",
+      "title": "確保者脖子痛、胸椎卡住與攀岩呼吸調整（12 週）",
       "path": "docs/neck_thoracic_belayer_posture_guide.md",
       "paperCount": 29,
-      "summary": "解析長時間仰頭確保致傷力學、稜鏡確保眼鏡實證與安全切換 SOP、IFOMPT／Wainner 頸椎紅旗分流、「攀岩背」胸椎後凸對過頭舉臂（-23.6°）與通氣效率之衝擊、橫膈呼吸 vs Valsalva 指力實證（+10%），附 5 項自測基準、確保 2 分鐘微保養與 12 週整合課表。",
-      "highlights": ["稜鏡眼鏡與紅旗分流", "攀岩背肩胸連動", "動態呼氣＋29 篇實證"]
+      "summary": "長時間仰頭確保脖子痠怎麼辦？整理確保眼鏡用法、胸椎後凸自測、確保空檔 2 分鐘保養，以及發力吐氣比憋氣更有力的實測。",
+      "highlights": ["確保眼鏡與紅旗警訊", "胸椎解鎖 5 項自測", "發力吐氣多 10% 指力"]
     },
     {
       "id": "knee_meniscus",
       "group": "rehab",
       "primaryRoute": "maintenance/rehab/knee_meniscus",
-      "category": "膝蓋半月板與 Heel Hook",
+      "category": "膝蓋與半月板",
       "tone": "danger",
-      "title": "攀岩膝蓋半月板、Heel Hook／Drop Knee 防護與重返岩牆指南（12 週）",
+      "title": "Heel Hook、Drop Knee 傷膝防護與半月板重返指南",
       "path": "docs/knee_meniscus_heel_hook_guide.md",
       "paperCount": 19,
-      "summary": "解析攀岩四大膝傷機制、髖內旋不足誘發膝扭轉（ACL 風險增 4–5 倍）、2025 歐美半月板復健共識與 DREAM RCT、攀岩六階段重返岩牆門檻（LSI ≥90%）與 12 週護膝課表。",
-      "highlights": ["Heel Hook／Drop Knee", "2025 重返岩牆標準", "19 篇論文實證"]
+      "summary": "髖內旋不夠硬踩 Drop Knee 最容易扭到半月板。整理攀岩四大傷膝動作、保守肌力復健與左右腿對稱 ≥90% 的重返標準。",
+      "highlights": ["四大傷膝動作對策", "開髖減少膝蓋扭力", "LSI ≥90% 重返標準"]
     },
     {
       "id": "wrist_tfcc",
       "group": "rehab",
       "primaryRoute": "maintenance/rehab/wrist_tfcc",
-      "category": "手腕 TFCC 與前臂神經",
+      "category": "手腕 TFCC",
       "tone": "warning",
-      "title": "手腕 TFCC、尺側腕痛與前臂神經滑動實證指南（12 週護腕課表）",
+      "title": "壓斜點手腕外側痛：TFCC 護腕與前臂神經滑動（12 週）",
       "path": "docs/wrist_tfcc_forearm_guide.md",
       "paperCount": 14,
-      "summary": "解析斜點（Sloper）／撐壓（Mantle）腕部負荷、尺窩壓痛（Fovea Sign）與撐壓自評、WristWidget 護腕撐壓提升實證（48%→59%）、四階段感覺動作復健（WSRP）與正中／尺神經滑動 SOP。",
-      "highlights": ["TFCC 撐壓實證", "ECU／DTM 復健", "14 篇論文實證"]
+      "summary": "撐壓（Mantle）或壓斜點小指側痛怎麼自檢？整理雙帶護腕撐壓數據、旋前方肌與腕穩定四階段練法，及前臂手麻滑動操。",
+      "highlights": ["撐壓痛快速自檢", "雙帶護腕撐壓提升", "前臂神經滑動操"]
     },
     {
       "id": "elbow_tendinopathy",
       "group": "rehab",
       "primaryRoute": "maintenance/rehab/elbow",
-      "category": "手肘肌腱病變與重返鎖臂",
+      "category": "手肘肌腱復健",
       "tone": "danger",
-      "title": "攀岩者手肘肌腱病變（高爾夫球肘、網球肘與肱肌攀岩肘）實證鑑別、HSR 復健與安全重返鎖臂指南（12 週）",
+      "title": "高爾夫球肘、網球肘與攀岩肘怎麼分？12 週重返鎖臂",
       "path": "docs/elbow_tendinopathy_climbers_elbow_guide.md",
       "paperCount": 30,
-      "summary": "解析攀岩三大手肘肌腱病變（內側高爾夫球肘、外側網球肘、前側肱肌攀岩肘）與尺神經／UCL／頸神經根紅旗鑑別，以 Lancet/JAMA/AJSM 破除類固醇注射反噬與完全停爬迷思，建立 PFGS 無痛握力等五大 Test-Retest 基準及 12 週等長→HSR/FlexBar→吊環漸進鎖臂重返課表（LSI ≥90%）。",
-      "highlights": ["三大肘痛鑑別＋紅旗", "破除類固醇反噬迷思", "HSR/吊環鎖臂 12 週"]
+      "summary": "分辨內側、外側跟前側手肘痛，說明為什麼打類固醇反而容易復發，改用慢速重阻力、FlexBar 離心與旋轉吊環安全練回鎖臂。",
+      "highlights": ["三種肘痛快速分辨", "不建議只打類固醇", "FlexBar＋吊環復健"]
     },
     {
       "id": "foot_shoe_biomechanics",
       "group": "rehab",
       "primaryRoute": "maintenance/rehab/foot_hallux",
-      "category": "岩鞋力學與足部防護",
+      "category": "岩鞋與足部防護",
       "tone": "warning",
-      "title": "攀岩鞋生物力學、足部內在肌與拇趾外翻／足底筋膜防護指南（12 週課表）",
+      "title": "岩鞋縮碼痛、拇趾外翻與足底筋膜保養（12 週）",
       "path": "docs/climbing_shoe_foot_biomechanics_guide.md",
       "paperCount": 24,
-      "summary": "拆解攀岩鞋過度縮碼悖論（痛不敢踩腳反拉高耗氧 R=-0.72）、70–86% 慢性足傷譜系（拇趾受限 52%、外翻 40%、爪狀趾 59%、跟骨後滑囊炎 19.4%）、軟硬鞋與彎楦權衡、McKeon 足部核心與 Rathleff 捲毛巾高負荷復健（3 個月 FFI 多降 29 分），附 5 項自評基準、雙鞋輪替／分趾器減壓 SOP 與 12 週強化課表。",
-      "highlights": ["過度縮碼與軟硬鞋權衡", "Rathleff 足底高負荷", "24 篇論文＋12 週課表"]
+      "summary": "鞋買太小痛到不敢踩腳反而更費力。教你雙鞋輪替、脫鞋配分趾器、縮足運動與捲毛巾高負荷提踵（3 個月止痛贏過拉筋）。",
+      "highlights": ["雙鞋輪替與分趾器", "捲毛巾提踵護足底", "足部內在肌強化"]
     },
     {
       "id": "ankle_hip_mob",
       "group": "rehab",
       "primaryRoute": "maintenance/mobility/ankle_hip_mob",
-      "category": "踝髖鬆動與衛教",
+      "category": "深蹲與踝髖活動度",
       "tone": "teal",
-      "title": "腳踝與髖關節活動度改善：放鬆、彈力帶鬆動與衛教指南",
+      "title": "深蹲與踩高點卡住？腳踝與髖關節鬆動實作指南",
       "path": "ankle_hip_mobility_guide.md",
       "paperCount": 0,
-      "summary": "依據關節相鄰假說拆解踝髖卡關如何害腰椎代償；提供貼牆背屈、仰躺抱膝、90/90 自評表，以及寬彈力帶距骨後滑、髖關節囊鬆動與動作啟動整合 SOP。",
-      "highlights": ["關節相鄰假說", "寬彈力帶關節鬆動", "筋膜槍禁區守則"]
+      "summary": "腳踝背屈或髖關節卡住會讓下背代償。附貼牆背屈、90/90 自測，與寬彈力帶距骨後滑、髖關節囊鬆動跟動作啟動步驟。",
+      "highlights": ["貼牆背屈與 90/90 自測", "寬彈力帶關節鬆動", "筋膜槍安全禁區"]
     },
     {
       "id": "competition_peaking_tapering",
       "group": "special",
       "primaryRoute": "training/peaking/competition_peaking_tapering",
-      "category": "賽前減量・賽間恢復與紅點衝刺",
+      "category": "賽前減量與賽間恢復",
       "tone": "primary",
-      "title": "攀岩賽前巔峰減量（Tapering）、單日多輪賽間恢復與戶外紅點衝刺指南（4 週＋賽日 SOP）",
+      "title": "賽前 2 週怎麼減量？單日多輪與戶外紅點衝刺 SOP",
       "path": "docs/competition_peaking_tapering_recovery_guide.md",
       "paperCount": 30,
-      "summary": "整合 Bosquet 指數型減量（量 −41% 至 −60%・強度 100%）、等長 RFD 停練陷阱與 5 日養皮協議；實證對比輪間下肢快走 vs 輕鬆爬行、垂臂抖手 NIRS 復氧（+32%）、15°C 涼水 vs 8–10°C 冰水靈巧度紅線、對比療法與 4-on/5-on 抱石第 6 次止損線，附隔離區二次熱身＋PAPE、咖啡因／碳水漱口／2–4 小時快補糖原、4 週減量課表及逐小時賽日 SOP。",
-      "highlights": ["指數減量與 5 日養皮", "輪間復氧與 15°C 紅線", "隔離區 PAPE＋30 篇實證"]
+      "summary": "賽前兩週把訓練量砍半但保留強度，搭配 5 天養皮、輪間下肢快走、垂臂抖手回血、隔離區暖身與賽日補給時間表。",
+      "highlights": ["減量 40–60% 留強度", "輪間下肢快走＋抖手", "賽日逐小時補給表"]
     },
     {
       "id": "outdoor_skin_friction",
       "group": "special",
       "primaryRoute": "climbing/outdoor/outdoor_skin_friction",
-      "category": "戶外指皮摩擦與多繩距",
+      "category": "指皮摩擦與野攀",
       "tone": "primary",
-      "title": "戶外野攀指皮皮膚學、鎂粉摩擦力與多繩距／高海拔耐力指南（8–12 週）",
+      "title": "戶外指皮保養、鎂粉摩擦力與多繩距補給（8–12 週）",
       "path": "docs/outdoor_skin_friction_endurance_guide.md",
       "paperCount": 25,
-      "summary": "解析指腹角質層水合度「倒 U 型摩擦視窗」、花崗岩／砂岩／石灰岩與粉狀／液態鎂粉實測悖論、氯化鋁 vs 烏洛托品抗汗劑安全間隔、破皮裂口濕潤癒合 SOP、全日 4–12 小時多繩距微補給、低氧前臂氧合與 WMS 2024 高山症指引及 8–12 週養皮耐力課表。",
-      "highlights": ["指皮水合倒U摩擦", "鎂粉與抗汗劑實證", "多繩距補給與低氧"]
+      "summary": "手太乾或太濕都會滑：整理粉狀／液態鎂粉跟抗汗劑怎麼用、破皮裂口濕潤癒合處置，以及 4–12 小時多繩距與高海拔補給。",
+      "highlights": ["乾濕手與鎂粉實測", "破皮別風乾要濕潤癒合", "多繩距與高海拔補給"]
     },
     {
       "id": "psychology_cognition",
       "group": "special",
       "primaryRoute": "climbing/tactics/psychology_cognition",
-      "category": "心理抗壓與視覺讀線",
+      "category": "心理與讀線",
       "tone": "success",
-      "title": "攀岩墜落恐懼、焦慮調控與視覺讀線認知科學指南（8–12 週）",
+      "title": "克服先鋒墜落恐懼與 90 秒有效讀線方法（8–12 週）",
       "path": "docs/climbing_psychology_route_reading_guide.md",
       "paperCount": 22,
-      "summary": "拆解先鋒焦慮如何誘發過度抓握（Over-gripping）與眼動窄化、四大讀線策略與具身動覺預演、5 階段漸進墜落暴露 SOP、外部專注力統合分析與循環生理嘆息呼吸降頻。",
-      "highlights": ["5 階段墜落訓練", "眼動讀線四大策略", "22 篇論文實證"]
+      "summary": "緊張會讓人不自覺死抓岩點提早爆泵。教你 90 秒區塊讀線、五階段漸進墜落練習、專注點轉移與牆上快速降心率呼吸法。",
+      "highlights": ["五階段墜落脫敏", "90 秒區塊讀線", "牆上雙吸長吐降頻"]
     },
     {
       "id": "female_youth_health",
       "group": "special",
       "primaryRoute": "climbing/populations/female_youth_health",
-      "category": "女性與青少年專項健康",
+      "category": "女性與青少年健康",
       "tone": "teal",
-      "title": "女性攀岩者生理週期・鐵與骨健康 ＋ 青少年生長板安全負荷指南",
+      "title": "女性生理週期、鐵質骨本與青少年生長板保護指南",
       "path": "docs/female_youth_climber_health_guide.md",
       "paperCount": 14,
-      "summary": "以 McNulty (2020) 破除日曆式月經課表迷思、揭露正常 BMI 仍藏無月經與缺鐵風險；並整合 Schöffl (2025) 青少年指骨生長板傷（45.3%）紅旗與 UIAA 分齡校園板安全邊界。",
-      "highlights": ["破除週期迷思", "鐵蛋白與 REDs", "青少年生長板紅旗"]
+      "summary": "月經週期課表不必死照日曆、正常 BMI 仍可能缺鐵或無月經；另整理未滿 18 歲指骨生長板受傷紅旗與校園板年齡限制。",
+      "highlights": ["依症狀調整生理期課表", "女性缺鐵與熱量警訊", "青少年指骨生長板紅旗"]
     },
     {
       "id": "masters_longevity",
       "group": "special",
       "primaryRoute": "climbing/populations/masters_longevity",
-      "category": "熟齡與長青攀岩管理",
+      "category": "熟齡長青攀岩",
       "tone": "success",
-      "title": "熟齡與長青攀岩者（35–60+ 歲）肌力維持、手指骨關節炎與肌腱恢復實證指南（12 週）",
+      "title": "35–60+ 歲怎麼一直爬下去？肌力維持、護指與恢復（12 週）",
       "path": "docs/masters_climber_longevity_guide.md",
       "paperCount": 26,
-      "summary": "解析熟齡爆發力衰退（2–4%/年）與 MST 重抗阻逆轉、10 年手指 OA 縱向 X 光與 7-T MRI 實證（破除骨贅恐慌）、EULAR 護指與溫熱肌腱滑動操、抗合成代謝阻抗營養（0.4 g/kg/餐・肌酸・D3+鈣・Omega-3）、五大自測基準及 3:1 減量週 12 週課表。",
-      "highlights": ["10 年手指 OA 實證", "0.4 g/kg 抗合成阻抗", "3:1 減量 12 週課表"]
+      "summary": "10 年追蹤與 7T MRI 顯示適度攀岩不會直接磨光軟骨。整理重抗阻保爆發力、每餐 0.4 g/kg 蛋白與 3:1 減量週排法。",
+      "highlights": ["10 年手指關節追蹤", "每餐 0.4 g/kg 蛋白質", "3:1 減量週長青課表"]
     }
   ]
 }
