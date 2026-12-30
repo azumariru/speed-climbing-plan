@@ -1,8 +1,8 @@
 {
   "updatedDate": "2026-12-30",
-  "updatedSlot": "07:00",
+  "updatedSlot": "19:00",
   "scheduleNote": "每 12 小時自動更新（07:00 / 19:00）",
-  "paperTotal": 140,
+  "paperTotal": 142,
   "guideTotal": 19,
   "newlyAddedThisRun": 2,
   "latestTopics": [
@@ -16,22 +16,13 @@
       "tagline": "低位滑輪站姿拉 · 四種課表直接照做 · 加重與停練紅線"
     },
     {
-      "id": "foot_shoe_biomechanics",
-      "category": "岩鞋與足部防護",
-      "tone": "warning",
-      "title": "岩鞋縮碼痛、拇趾外翻與足底筋膜保養（12 週）",
-      "paperCount": 24,
-      "route": "maintenance/rehab/foot_hallux",
-      "tagline": "雙鞋輪替與分趾器 · 捲毛巾提踵護足底 · 足部內在肌強化"
-    },
-    {
-      "id": "fingerboard_rfd_cf",
-      "category": "指力板與臨界力",
+      "id": "competition_peaking_tapering",
+      "category": "賽前減量與賽間恢復",
       "tone": "primary",
-      "title": "指力板怎麼排？最大指力、RFD 與臨界力 12 週練法",
-      "paperCount": 32,
-      "route": "training/muscles/fingerboard_rfd_cf",
-      "tagline": "五種指力板比對 · 4 分鐘臨界力自測 · 掉幅 >10% 停課規則"
+      "title": "賽前 2 週怎麼減量？單日多輪與戶外紅點衝刺 SOP",
+      "paperCount": 30,
+      "route": "training/peaking/competition_peaking_tapering",
+      "tagline": "減量 40–60% 留強度 · 輪間下肢快走＋抖手 · 賽日逐小時補給表"
     },
     {
       "id": "elbow_tendinopathy",
@@ -41,35 +32,35 @@
       "paperCount": 30,
       "route": "maintenance/rehab/elbow",
       "tagline": "三種肘痛快速分辨 · 不建議只打類固醇 · FlexBar＋吊環復健"
+    },
+    {
+      "id": "fingerboard_rfd_cf",
+      "category": "指力板與臨界力",
+      "tone": "primary",
+      "title": "指力板怎麼排？最大指力、RFD 與臨界力 12 週練法",
+      "paperCount": 32,
+      "route": "training/muscles/fingerboard_rfd_cf",
+      "tagline": "五種指力板比對 · 4 分鐘臨界力自測 · 掉幅 >10% 停課規則"
     }
   ],
   "randomTopics": [
     {
-      "id": "shoulder_scapula",
-      "category": "肩膀與肩胛",
+      "id": "ankle_hip_mob",
+      "category": "深蹲與踝髖活動度",
       "tone": "teal",
-      "title": "肩膀穩定、過頭舉臂與 12 週護肩練法",
-      "paperCount": 18,
-      "route": "training/muscles/shoulder_scapula",
-      "tagline": "5 項肩膀自測 · 外旋與肩胛上轉 · 12 週護肩課表"
+      "title": "深蹲與踩高點卡住？腳踝與髖關節鬆動實作指南",
+      "paperCount": 0,
+      "route": "maintenance/mobility/ankle_hip_mob",
+      "tagline": "貼牆背屈與 90/90 自測 · 寬彈力帶關節鬆動 · 筋膜槍安全禁區"
     },
     {
-      "id": "calf_plyo",
-      "category": "小腿與跳躍",
+      "id": "wrist_tfcc",
+      "category": "手腕 TFCC",
       "tone": "warning",
-      "title": "小腿彈性、阿基里斯腱與抱石落地防護（12 週）",
-      "paperCount": 20,
-      "route": "training/muscles/calf_plyo",
-      "tagline": "直膝 vs 屈膝提踵 · 跟腱重負荷強化 · 抱石落地護踝"
-    },
-    {
-      "id": "core_tension",
-      "category": "核心與張力",
-      "tone": "primary",
-      "title": "仰角不脫腳：攀岩全身張力與核心訓練（12 週）",
-      "paperCount": 8,
-      "route": "training/muscles/core_tension",
-      "tagline": "動態＋等長並行 · 護腰抗旋轉動作 · 12 週仰角核心"
+      "title": "壓斜點手腕外側痛：TFCC 護腕與前臂神經滑動（12 週）",
+      "paperCount": 14,
+      "route": "maintenance/rehab/wrist_tfcc",
+      "tagline": "撐壓痛快速自檢 · 雙帶護腕撐壓提升 · 前臂神經滑動操"
     },
     {
       "id": "knee_meniscus",
@@ -79,9 +70,34 @@
       "paperCount": 19,
       "route": "maintenance/rehab/knee_meniscus",
       "tagline": "四大傷膝動作對策 · 開髖減少膝蓋扭力 · LSI ≥90% 重返標準"
+    },
+    {
+      "id": "core_tension",
+      "category": "核心與張力",
+      "tone": "primary",
+      "title": "仰角不脫腳：攀岩全身張力與核心訓練（12 週）",
+      "paperCount": 8,
+      "route": "training/muscles/core_tension",
+      "tagline": "動態＋等長並行 · 護腰抗旋轉動作 · 12 週仰角核心"
     }
   ],
   "newestPapers": [
+    {
+      "id": 142,
+      "year": 2026,
+      "category": "climbing",
+      "title": "Vilela et al. (2026) · Bilateral Deficit Using a Climbing-Specific Fingerboard Test and Its Association with Sport Climbers' Performance",
+      "journal": "Sports (Basel, Switzerland)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42506819/"
+    },
+    {
+      "id": 141,
+      "year": 2026,
+      "category": "maintenance",
+      "title": "Ronfort et al. (2026) · Direct repair of A2 pulley ruptures in high-level rock climbers: clinical and ultrasound outcomes at a mean 7.5 years",
+      "journal": "Hand surgery & rehabilitation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43254310/"
+    },
     {
       "id": 140,
       "year": 2026,
@@ -89,22 +105,6 @@
       "title": "Liang et al. (2026) · Molecular characterization in elite rock climbers: insights from multi-omics analysis",
       "journal": "BMC genomics",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42469611/"
-    },
-    {
-      "id": 139,
-      "year": 2026,
-      "category": "training",
-      "title": "Perrin et al. (2026) · Low-Load Blood-Flow Restricted Resistance Training Improves Finger Flexor Muscle Function in Experienced Climbers: A Randomized Controlled Trial",
-      "journal": "Medicine and science in sports and exercise",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41882800/"
-    },
-    {
-      "id": 138,
-      "year": 2026,
-      "category": "science",
-      "title": "Dech et al. (2026) · Biomechanical Principles and Techniques-A Systematization for Sport Climbing",
-      "journal": "Journal of functional morphology and kinesiology",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41900510/"
     }
   ]
 }
