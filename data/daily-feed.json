@@ -2,9 +2,9 @@
   "updatedDate": "2026-12-31",
   "updatedSlot": "07:00",
   "scheduleNote": "每 12 小時自動更新（07:00 / 19:00）",
-  "paperTotal": 149,
+  "paperTotal": 151,
   "guideTotal": 22,
-  "newlyAddedThisRun": 0,
+  "newlyAddedThisRun": 2,
   "latestTopics": [
     {
       "id": "barbell_squat",
@@ -83,28 +83,28 @@
   ],
   "newestPapers": [
     {
+      "id": 151,
+      "year": 2026,
+      "category": "training",
+      "title": "Andersen et al. (2026) · Comparison of low load blood flow restriction and high load resistance training of the finger flexors in advanced level climbers: a pilot study",
+      "journal": "Frontiers in physiology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42111351/"
+    },
+    {
+      "id": 150,
+      "year": 2026,
+      "category": "recovery",
+      "title": "Hagner-Derengowska et al. (2026) · Effects of Repeated Contrast Therapy on Forearm Microcirculatory and Neuromechanical Recovery After Climbing-Specific Fatigue in Amateur Climbers: A Randomized Controlled Trial",
+      "journal": "Journal of clinical medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42452432/"
+    },
+    {
       "id": 149,
       "year": 2018,
       "category": "recovery",
       "title": "Van Hooren & Peake (2018) · Do We Need a Cool-Down After Exercise? A Narrative Review of the Psychophysiological Effects",
       "journal": "Sports Medicine",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5999142/"
-    },
-    {
-      "id": 148,
-      "year": 2025,
-      "category": "training",
-      "title": "Ribeiro et al. (2025) · Impact of Re-Warm-Up During Resistance Training: Analysis of Mechanical and Physiological Variables",
-      "journal": "Sports (Basel)",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12115624/"
-    },
-    {
-      "id": 147,
-      "year": 2011,
-      "category": "training",
-      "title": "Swinton et al. (2011) · A Biomechanical Analysis of Straight and Hexagonal Barbell Deadlifts Using Submaximal Loads",
-      "journal": "Journal of Strength and Conditioning Research",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/"
     }
   ]
 }
