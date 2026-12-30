@@ -49,11 +49,14 @@ speed-climbing-plan/
 │   ├── nutrition.json        # [Agent: 營養補劑] RED-S 警示、熱量蛋白試算預設、AIS/ISSN Tier A/B/C 補劑矩陣
 │   ├── recovery.json         # [Agent: 身體恢復] 睡眠共識、冰浴 vs 桑拿 vs Zone 2 決策矩陣
 │   ├── climbing.json         # [Agent: 攀岩專項] 三項生理光譜、抓握力學、戰術與臨界力、各級體能常模、速度亮點
-│   ├── guides.json           # [Coordinator 彙整] 19 篇深度專題索引＋各子分頁歸屬配置 (placements & primaryRoute)
+│   ├── guides.json           # [Coordinator 彙整] 22 篇專題索引＋各子分頁歸屬配置 (training_lifts 單項動作 vs training_muscles 肌群補強)
 │   ├── guides/*.json         # [Auto-generated] 由 scripts/validate-data.mjs 自動同步，按篇懶載入（每篇 8–69 KB）
-│   └── papers.json           # [Shared / Coordinator 彙整] 同儕審查論文總表（遞增整數 id，目前 136+ 篇）
-├── docs/                     # ⭐ 深度專題長文區（每位研究 Agent 認領一個專題 .md，仿照既有格式）
+│   └── papers.json           # [Shared / Coordinator 彙整] 同儕審查論文總表（遞增整數 id，目前 149+ 篇）
+├── docs/                     # ⭐ 單項動作與深度專題長文區（每位研究 Agent 認領一個專題 .md，仿照既有格式）
 │   ├── WRITING_STYLE_GUIDE.md # 白話文與去 AI 味寫作規範（必讀）
+│   ├── barbell_squat_progression_guide.md
+│   ├── weighted_pullup_progression_guide.md
+│   ├── deadlift_progression_guide.md
 │   ├── portable_hangboard_cable_guide.md
 │   ├── climbing_upper_body_strength_guide.md
 │   ├── shoulder_scapula_overhead_guide.md

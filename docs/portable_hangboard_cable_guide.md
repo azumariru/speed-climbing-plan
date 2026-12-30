@@ -85,6 +85,16 @@
 
 ---
 
+## 六、練完 3 分鐘：手指與前臂收操
+
+拉完高強度指力板，屈指肌腱與前臂屈肌會維持緊縮，花 3 分鐘做完這 3 個動作幫肌腱滑順回血：
+
+1. **手指肌腱滑動操（左右各 5 趟）**：不負重，慢慢做「直掌 → 鉤狀指 → 平拳 → 全握拳 → 完全張開」，讓指深與指淺屈肌腱在滑車內順暢滑過、帶走局部腫脹感。
+2. **橡皮筋／擴指環撐開（15 下 × 2 組）**：五指套上擴指橡皮筋往外撐開停 1 秒，平衡手指屈伸肌力比例、穩定腕關節（Devise 2023）[[7]](#ref-7)。
+3. **前臂屈肌溫和伸展（每手 30 秒）**：手臂伸直掌心朝前，另一手輕輕把四指往回帶到微緊（4–5 分緊度即可，不要扳到指根滑車刺痛）。
+
+---
+
 ## 參考文獻
 
 1. <a id="ref-1"></a>Schöffl I, Oppelt K, Jüngert J, Schweizer A, Bayer T, Neuhuber W, Schöffl V. (2009). The influence of concentric and eccentric loading on the finger pulley system. *Journal of Biomechanics*, 42(13), 2124–2128. [PubMed](https://pubmed.ncbi.nlm.nih.gov/19646704/)
@@ -93,3 +103,4 @@
 4. <a id="ref-4"></a>Devise M, Lechaptois C, Berton E, Vigouroux L. (2022). Effects of different hangboard training intensities on finger grip strength, stamina, and endurance. *Frontiers in Sports and Active Living*, 4, 862782. [PMC9039162](https://pmc.ncbi.nlm.nih.gov/articles/PMC9039162/)
 5. <a id="ref-5"></a>Shaw G, Lee-Barthel A, Ross ML, Wang B, Baar K. (2017). Vitamin C-enriched gelatin supplementation before intermittent activity augments collagen synthesis. *American Journal of Clinical Nutrition*, 105(1), 136–143. [PMC5183725](https://pmc.ncbi.nlm.nih.gov/articles/PMC5183725/)
 6. <a id="ref-6"></a>Labott BK, Held S, Wiedenmann T, Rappelt L, Wicker P, Donath L. (2022). Validity and reliability of a commercial force sensor for the measurement of upper body strength in sport climbing. *Frontiers in Sports and Active Living*, 4, 838358. [PMC9353027](https://pmc.ncbi.nlm.nih.gov/articles/PMC9353027/)
+7. <a id="ref-7"></a>Devise M, Vigouroux L, Lechaptois C. (2023). Finger flexion to extension ratio in healthy climbers: proposal for an evaluation and rebalancing method. *Frontiers in Sports and Active Living*, 5, 1252919. [PMC10701375](https://pmc.ncbi.nlm.nih.gov/articles/PMC10701375/)

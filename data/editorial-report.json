@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-30 19:28 UTC+8",
+  "auditedAt": "2026-12-31 02:52 UTC+8",
   "styleGuide": "docs/WRITING_STYLE_GUIDE.md",
   "uiNaturalnessScore": 100,
   "uiClicheHits": [],
@@ -16,11 +16,11 @@
     {
       "check": "all-guides-have-h1",
       "pass": true,
-      "totalGuides": 19
+      "totalGuides": 22
     }
   ],
-  "docsTotal": 19,
-  "docsWithZeroCliches": 11,
+  "docsTotal": 22,
+  "docsWithZeroCliches": 14,
   "totalDocClicheHits": 13,
   "brokenRawLatexHits": 6,
   "nextGuidesToHumanize": [

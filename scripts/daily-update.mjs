@@ -81,17 +81,17 @@ function classifyPaper(title) {
 
 function buildPlainTakeaway(item, category) {
   const topicLead = {
-    maintenance: '防傷與復健研究',
-    nutrition: '飲食與營養研究',
-    recovery: '恢復與疲勞研究',
-    speed: '速度攀登研究',
-    training: '體能訓練研究',
-    science: '動作與力學研究',
-    climbing: '攀岩表現研究'
-  }[category] || '攀岩研究';
+    maintenance: '傷痛防護與復健',
+    nutrition: '飲食與營養補充',
+    recovery: '疲勞與恢復',
+    speed: '速度攀登',
+    training: '體能與指力訓練',
+    science: '動作力學與生理',
+    climbing: '攀岩表現'
+  }[category] || '攀岩相關';
   const source = item.source || item.fulljournalname || 'PubMed';
   const cleanTitle = item.title.replace(/\.$/, '');
-  return `${source} 最新${topicLead}，主題為「${cleanTitle}」，可點連結看 PubMed 原文摘要與實驗數據。`;
+  return `發表於 ${source} 的${topicLead}新論文：「${cleanTitle}」，點連結可看 PubMed 實驗摘要與完整數據。`;
 }
 
 async function fetchNewPubMedPapers(existingPapers, slotKey) {
@@ -211,12 +211,13 @@ async function main() {
   // 3. Build 12h homepage feed: Latest newly written guides + 12h-rotated random topics + newest papers
   const guides = guidesData.guides || [];
   const newestPriorityIds = [
+    'barbell_squat',
+    'weighted_pullup',
+    'deadlift_hinge',
     'portable_hangboard_cable',
     'competition_peaking_tapering',
     'elbow_tendinopathy',
-    'masters_longevity',
-    'foot_shoe_biomechanics',
-    'fingerboard_rfd_cf'
+    'masters_longevity'
   ];
   const guideMap = new Map(guides.map(g => [g.id, g]));
   const latestPool = [
@@ -224,10 +225,10 @@ async function main() {
     ...guides.slice().reverse().filter(g => !newestPriorityIds.includes(g.id) && g.paperCount > 0)
   ];
 
-  // Always keep the very newest guide (#1) pinned first, gently rotating slots #2-#4 across recent guides every 12h
-  const pinnedFirst = latestPool[0];
-  const rotatingRecent = seededShuffle(latestPool.slice(1, 6), `latest-${slotKey}`).slice(0, 3);
-  const latestGuides = [pinnedFirst, ...rotatingRecent].filter(Boolean);
+  // Keep the 3 newest guides pinned at the top, and rotate slot #4 across recent guides every 12h
+  const pinnedNewest = latestPool.slice(0, 3);
+  const rotatingFourth = seededShuffle(latestPool.slice(3, 7), `latest-${slotKey}`).slice(0, 1);
+  const latestGuides = [...pinnedNewest, ...rotatingFourth].filter(Boolean);
 
   const latestIds = new Set(latestGuides.map(g => g.id));
   const randomPool = guides.filter(g => !latestIds.has(g.id));
@@ -239,7 +240,7 @@ async function main() {
     tone: g.tone,
     title: g.title,
     paperCount: g.paperCount || 0,
-    route: g.primaryRoute || 'training/muscles',
+    route: g.primaryRoute || 'training/lifts',
     tagline: (g.highlights || []).slice(0, 3).join(' · ')
   });
 

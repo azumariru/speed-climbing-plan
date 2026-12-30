@@ -10,14 +10,19 @@
     { "id": "special", "label": "心理、戶外與族群" }
   ],
   "placements": {
-    "training_muscles": [
+    "training_lifts": [
+      { "id": "barbell_squat", "label": "深蹲" },
+      { "id": "weighted_pullup", "label": "負重引體" },
+      { "id": "deadlift_hinge", "label": "硬舉（六角槓／RDL）" },
       { "id": "portable_hangboard_cable", "label": "隨身指力板＋Cable" },
-      { "id": "fingerboard_rfd_cf", "label": "指力板與臨界力" },
-      { "id": "upper_body", "label": "引體與上肢極限" },
+      { "id": "fingerboard_rfd_cf", "label": "傳統指力板" }
+    ],
+    "training_muscles": [
       { "id": "shoulder_scapula", "label": "肩膀與過頭穩定" },
-      { "id": "hip_glute", "label": "髖臀與下肢發力" },
+      { "id": "hip_glute", "label": "髖臀與高腳踩點" },
       { "id": "calf_plyo", "label": "小腿彈性與跳躍" },
-      { "id": "core_tension", "label": "核心與全身張力" }
+      { "id": "core_tension", "label": "核心與全身張力" },
+      { "id": "upper_body", "label": "單手引體與進階上肢" }
     ],
     "training_peaking": [
       { "id": "competition_peaking_tapering", "label": "賽前減量與賽間恢復" }
@@ -44,28 +49,64 @@
   },
   "guides": [
     {
+      "id": "barbell_squat",
+      "group": "strength",
+      "primaryRoute": "training/lifts/barbell_squat",
+      "category": "深蹲單項",
+      "tone": "primary",
+      "title": "攀岩者的深蹲單項指南：活動度、暖身、3→5 下加重法與收操",
+      "path": "docs/barbell_squat_progression_guide.md",
+      "paperCount": 7,
+      "summary": "只講深蹲一項：開蹲前 4 分鐘踝髖活動度解鎖、不浪費力氣的 4 階暖身組、3→5 下小槓片自動升級法、一重一快排法與 5 分鐘收操。",
+      "highlights": ["4 分鐘踝髖暖身", "3→5 下自動加 2.5kg", "5 分鐘腰腿收操"]
+    },
+    {
+      "id": "weighted_pullup",
+      "group": "strength",
+      "primaryRoute": "training/lifts/weighted_pullup",
+      "category": "負重引體單項",
+      "tone": "primary",
+      "title": "攀岩者的負重引體單項指南：活動度、暖身、小步加重法與收操",
+      "path": "docs/weighted_pullup_progression_guide.md",
+      "paperCount": 7,
+      "summary": "只講負重引體：搞懂「體重＋外掛」真實負荷、練前胸椎肩胛與手肘啟動、3→5 下小槓片推進與主組退負荷破卡關法，附上護肘收操。",
+      "highlights": ["胸椎肩胛手肘熱身", "+1.25～2.5kg 推進法", "闊背二頭減壓收操"]
+    },
+    {
+      "id": "deadlift_hinge",
+      "group": "strength",
+      "primaryRoute": "training/lifts/deadlift_hinge",
+      "category": "硬舉單項",
+      "tone": "success",
+      "title": "攀岩者的硬舉單項指南：六角槓與 RDL 選擇、活動度、加重法與收操",
+      "path": "docs/deadlift_progression_guide.md",
+      "paperCount": 6,
+      "summary": "只講硬舉：為什麼攀岩首選六角槓與 RDL、大重量用拉力帶護指皮、4 分鐘髖鉸鏈定位、一週 1 次低量 3→5 下加重法與下背減壓收操。",
+      "highlights": ["六角槓＋拉力帶護皮", "一週 1 次 3→5 下加重", "5 分鐘下背減壓收操"]
+    },
+    {
       "id": "portable_hangboard_cable",
       "group": "strength",
-      "primaryRoute": "training/muscles/portable_hangboard_cable",
+      "primaryRoute": "training/lifts/portable_hangboard_cable",
       "category": "隨身指力板＋Cable",
       "tone": "primary",
       "title": "隨身指力板配 Cable 怎麼練？免吊槓實戰指南",
       "path": "docs/portable_hangboard_cable_guide.md",
-      "paperCount": 6,
-      "summary": "在健身房用隨身小板接滑輪機練 No-Hang 指力：機台架設、4 個姿勢細節、8 分鐘暖指，以及最大指力／RFD／7:3 耐力四套課表。",
-      "highlights": ["低位滑輪站姿拉", "四種課表直接照做", "加重與停練紅線"]
+      "paperCount": 7,
+      "summary": "在健身房用隨身小板接滑輪機練 No-Hang 指力：機台架設、8 分鐘暖指、最大指力／RFD／7:3 耐力四套課表、加重紅線與 3 分鐘手指收操。",
+      "highlights": ["低位滑輪站姿拉", "四種課表直接照做", "暖指＋3 分鐘收操"]
     },
     {
       "id": "upper_body",
       "group": "strength",
       "primaryRoute": "training/muscles/upper_body",
-      "category": "上肢與引體",
+      "category": "單手引體與進階上肢",
       "tone": "primary",
-      "title": "負重引體、單手引體與上肢力量 16 週課表",
+      "title": "單手引體、暴力上槓與進階上肢力量 16 週課表",
       "path": "docs/climbing_upper_body_strength_guide.md",
       "paperCount": 42,
-      "summary": "整理負重引體、單吊環滑輪 OAP、暴力上槓、前水平與微邊指力的進階方法，含 6 小時肌腱恢復間隔與 16 週排法。",
-      "highlights": ["負重引體與 OAP", "MAW→MED 指力順序", "16 週完整課表"]
+      "summary": "整理單吊環滑輪 OAP、暴力上槓、前水平與進階上肢週期排法，含 6 小時肌腱恢復間隔與 16 週完整規劃。",
+      "highlights": ["單吊環滑輪 OAP", "暴力上槓與前水平", "16 週進階排法"]
     },
     {
       "id": "shoulder_scapula",
@@ -118,8 +159,8 @@
     {
       "id": "fingerboard_rfd_cf",
       "group": "strength",
-      "primaryRoute": "training/muscles/fingerboard_rfd_cf",
-      "category": "指力板與臨界力",
+      "primaryRoute": "training/lifts/fingerboard_rfd_cf",
+      "category": "傳統指力板",
       "tone": "primary",
       "title": "指力板怎麼排？最大指力、RFD 與臨界力 12 週練法",
       "path": "docs/finger_board_rfd_critical_force_guide.md",

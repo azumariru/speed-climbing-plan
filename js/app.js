@@ -1024,9 +1024,11 @@
     const toc = [];
     let i = 0;
     let inList = null;
+    let olNextStart = 1;
 
-    function closeList() {
+    function closeList(resetOl = true) {
       if (inList) { out.push(`</${inList}>`); inList = null; }
+      if (resetOl) olNextStart = 1;
     }
 
     while (i < lines.length) {
@@ -1119,20 +1121,30 @@
         continue;
       }
 
-      // Unordered list
-      const ulMatch = line.match(/^\s*[-*]\s+(.*)$/);
+      // Unordered list (preserve parent <ol> counter if indented sub-bullet)
+      const ulMatch = line.match(/^(\s*)[-*]\s+(.*)$/);
       if (ulMatch) {
-        if (inList !== 'ul') { closeList(); out.push('<ul>'); inList = 'ul'; }
-        out.push(`<li>${formatInlineMd(ulMatch[1])}</li>`);
+        const isIndented = ulMatch[1].length >= 2;
+        if (inList !== 'ul') {
+          closeList(!isIndented);
+          out.push(isIndented ? '<ul style="margin-top:0.2rem;padding-left:1.5rem;">' : '<ul>');
+          inList = 'ul';
+        }
+        out.push(`<li>${formatInlineMd(ulMatch[2])}</li>`);
         i++;
         continue;
       }
 
       // Ordered list
-      const olMatch = line.match(/^\s*\d+\.\s+(.*)$/);
+      const olMatch = line.match(/^\s*(\d+)\.\s+(.*)$/);
       if (olMatch) {
-        if (inList !== 'ol') { closeList(); out.push('<ol>'); inList = 'ol'; }
-        out.push(`<li>${formatInlineMd(olMatch[1])}</li>`);
+        if (inList !== 'ol') {
+          closeList(false);
+          out.push(olNextStart > 1 ? `<ol start="${olNextStart}">` : '<ol>');
+          inList = 'ol';
+        }
+        olNextStart++;
+        out.push(`<li>${formatInlineMd(olMatch[2])}</li>`);
         i++;
         continue;
       }
@@ -1263,9 +1275,22 @@
     return { selectItem };
   }
 
-  // Mount v3.0 Domain Guide Slots
+  // Mount Domain Guide Slots (Single Lifts separated from Muscle Groups)
   const placements = gData.placements || {};
-  mountGuideSelector('training-muscles-selector', 'training-muscles-reader', placements.training_muscles || [], 'training/muscles');
+  const liftItems = placements.training_lifts || [];
+  const liftIdSet = new Set(liftItems.map(it => it.id));
+  mountGuideSelector('training-lifts-selector', 'training-lifts-reader', liftItems, 'training/lifts');
+  const musclesSelector = mountGuideSelector('training-muscles-selector', 'training-muscles-reader', placements.training_muscles || [], 'training/muscles');
+  if (musclesSelector) {
+    const origMusclesHook = routeHooks['training/muscles'];
+    routeHooks['training/muscles'] = itemId => {
+      if (itemId && liftIdSet.has(itemId)) {
+        setSubtab('training', 'lifts', itemId, true);
+        return;
+      }
+      if (typeof origMusclesHook === 'function') origMusclesHook(itemId);
+    };
+  }
   mountGuideSelector('climbing-outdoor-selector', 'climbing-outdoor-reader', placements.climbing_outdoor || [], 'climbing/outdoor');
   mountGuideSelector('climbing-pop-selector', 'climbing-pop-reader', placements.climbing_populations || [], 'climbing/populations');
 

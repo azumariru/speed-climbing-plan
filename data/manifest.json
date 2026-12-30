@@ -2,23 +2,37 @@
   "siteTitle": "ClimbScience Lab · 攀岩體能與運動科學筆記",
   "shortTitle": "ClimbScience Lab",
   "subtitle": "白話整理攀岩訓練、保養與論文",
-  "version": "3.3.0",
-  "lastUpdated": "2026-12-30",
+  "version": "3.4.0",
+  "lastUpdated": "2026-12-31",
   "audience": "抱石、先鋒、戶外與速度攀岩者",
   "quickScenarios": [
+    {
+      "tag": "深蹲加重",
+      "tone": "primary",
+      "title": "深蹲怎麼穩定加重量（含活動度、暖身與收操）",
+      "desc": "練前 4 分鐘踝髖解鎖、4 階暖身組、3→5 下自動升級法與 5 分鐘腰腿收操。",
+      "route": "training/lifts/barbell_squat"
+    },
+    {
+      "tag": "引體加重",
+      "tone": "primary",
+      "title": "負重引體怎麼加重量（含肩肘熱身與收操）",
+      "desc": "體重＋外掛真實負荷算法、小槓片 3→5 下升級、主組退負荷破卡關與護肘收操。",
+      "route": "training/lifts/weighted_pullup"
+    },
+    {
+      "tag": "硬舉加重",
+      "tone": "success",
+      "title": "硬舉選六角槓或 RDL？一週 1 次加重與收操",
+      "desc": "拉力帶護指皮、4 分鐘髖鉸鏈定位、底部停頓 3→5 下加重與下背減壓收操。",
+      "route": "training/lifts/deadlift_hinge"
+    },
     {
       "tag": "健身房指力",
       "tone": "primary",
       "title": "用隨身指力板配 Cable 練指力",
-      "desc": "免吊槓，用滑輪機精準抓重量做最大指力、RFD 與 7:3 間歇。",
-      "route": "training/muscles/portable_hangboard_cable"
-    },
-    {
-      "tag": "上肢力量",
-      "tone": "primary",
-      "title": "練負重引體與單手引體",
-      "desc": "負重引體、單吊環滑輪 OAP、暴力上槓與 16 週排法。",
-      "route": "training/muscles/upper_body"
+      "desc": "免吊槓，用滑輪機精準抓重量做最大指力、RFD、7:3 間歇與 3 分鐘手指收操。",
+      "route": "training/lifts/portable_hangboard_cable"
     },
     {
       "tag": "活動度卡住",
@@ -54,8 +68,8 @@
       "id": "training",
       "eyebrow": "訓練",
       "title": "體能訓練",
-      "desc": "依肌群動作挑練法（含隨身指力板＋Cable）、賽前減量、週課表與自測監控。",
-      "metrics": "4 子分頁 · 8 篇指南",
+      "desc": "單項動作獨立練法（深蹲／負重引體／硬舉／指力板，皆含活動度、暖身與收操）、肌群補強與週課表。",
+      "metrics": "5 子分頁 · 11 篇指南",
       "action": "找今天練法"
     },
     {

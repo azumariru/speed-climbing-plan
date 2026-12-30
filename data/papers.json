@@ -1269,7 +1269,7 @@
       "title": "Wilczyński et al. (2026) · Acute motor-cognitive responses to a bouldering fatigue protocol in indoor recreational climbers",
       "journal": "Frontiers in physiology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41867247/",
-      "takeaway": "Front Physiol 最新恢復與疲勞研究，主題為「Acute motor-cognitive responses to a bouldering fatigue protocol in indoor recreational climbers」，可點連結看 PubMed 原文摘要與實驗數據。"
+      "takeaway": "28 名室內抱石者在 15° 仰角板爬到力竭後，指力懸吊耐力掉 34.2%、捏握力掉 5.8%、爆發拉引掉 4.8%，但視覺空間工作記憶反而短期提升 16.4%。"
     },
     {
       "id": 138,
@@ -1278,7 +1278,7 @@
       "title": "Dech et al. (2026) · Biomechanical Principles and Techniques-A Systematization for Sport Climbing",
       "journal": "Journal of functional morphology and kinesiology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41900510/",
-      "takeaway": "J Funct Morphol Kinesiol 最新動作與力學研究，主題為「Biomechanical Principles and Techniques-A Systematization for Sport Climbing」，可點連結看 PubMed 原文摘要與實驗數據。"
+      "takeaway": "把攀岩動作整理成五大生物力學原則（牆面接觸、維持穩定、重心轉移、下肢先發動、合適爬速），並區分正面與側身旋轉兩大類技術。"
     },
     {
       "id": 139,
@@ -1287,7 +1287,7 @@
       "title": "Perrin et al. (2026) · Low-Load Blood-Flow Restricted Resistance Training Improves Finger Flexor Muscle Function in Experienced Climbers: A Randomized Controlled Trial",
       "journal": "Medicine and science in sports and exercise",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41882800/",
-      "takeaway": "Med Sci Sports Exerc 最新體能訓練研究，主題為「Low-Load Blood-Flow Restricted Resistance Training Improves Finger Flexor Muscle Function in Experienced Climbers: A Randomized Controlled Trial」，可點連結看 PubMed 原文摘要與實驗數據。"
+      "takeaway": "36 名進階至菁英攀岩者 5 週隨機對照：40% 低負荷配血流限制（BFR）練到力竭，最大指力（+9%）與臨界力（+22%）進步幅度接近 75% 高負荷組，適合降低滑車機械壓力。"
     },
     {
       "id": 140,
@@ -1296,7 +1296,7 @@
       "title": "Liang et al. (2026) · Molecular characterization in elite rock climbers: insights from multi-omics analysis",
       "journal": "BMC genomics",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42469611/",
-      "takeaway": "BMC Genomics 最新攀岩表現研究，主題為「Molecular characterization in elite rock climbers: insights from multi-omics analysis」，可點連結看 PubMed 原文摘要與實驗數據。"
+      "takeaway": "對比 20 名菁英攀岩選手與一般人：選手具備更佳的血管內皮舒張功能、血紅素總量與前臂間歇耐力，並在糖解與脂肪酸代謝通路展現更高的能量彈性。"
     },
     {
       "id": 141,
@@ -1305,7 +1305,7 @@
       "title": "Ronfort et al. (2026) · Direct repair of A2 pulley ruptures in high-level rock climbers: clinical and ultrasound outcomes at a mean 7.5 years",
       "journal": "Hand surgery & rehabilitation",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43254310/",
-      "takeaway": "Hand Surg Rehabil 最新防傷與復健研究，主題為「Direct repair of A2 pulley ruptures in high-level rock climbers: clinical and ultrasound outcomes at a mean 7.5 years」，可點連結看 PubMed 原文摘要與實驗數據。"
+      "takeaway": "追蹤高階攀岩者 A2 滑車完全斷裂直接修補術後平均 7.5 年：握力恢復達健側 97%，動態超音波下無肌腱弓弦化殘留，活動度皆完整保留。"
     },
     {
       "id": 142,
@@ -1314,7 +1314,70 @@
       "title": "Vilela et al. (2026) · Bilateral Deficit Using a Climbing-Specific Fingerboard Test and Its Association with Sport Climbers' Performance",
       "journal": "Sports (Basel, Switzerland)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42506819/",
-      "takeaway": "Sports (Basel) 最新攀岩表現研究，主題為「Bilateral Deficit Using a Climbing-Specific Fingerboard Test and Its Association with Sport Climbers' Performance」，可點連結看 PubMed 原文摘要與實驗數據。"
+      "takeaway": "用指力板實測攀岩者雙手同拉與單手相加存在約 -2.5% 雙側力量缺失，且雙手相對體重指力與耐力表現高度連動（r = 0.92）。"
+    },
+    {
+      "id": 143,
+      "category": "training",
+      "year": 2020,
+      "title": "Pallarés et al. (2020) · Full Squat Produces Greater Neuromuscular and Functional Adaptations and Lower Pain Than Partial Squats",
+      "journal": "European Journal of Sport Science",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31092132/",
+      "takeaway": "10 週隨機對照比較全蹲、平行蹲與半蹲：全蹲與平行蹲在肌力與跳躍轉移全面勝出，而半蹲組因掛重過大成為唯一出現明顯關節疼痛與僵硬的一組。"
+    },
+    {
+      "id": 144,
+      "category": "training",
+      "year": 2017,
+      "title": "Pareja-Blanco et al. (2017) · Effects of Velocity Loss During Resistance Training on Athletic Performance, Strength Gains and Muscle Adaptations",
+      "journal": "Scandinavian Journal of Medicine & Science in Sports",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27038416/",
+      "takeaway": "深蹲每組在速度掉 20% 就停（約保留 2 下餘力、總次數少一半），8 週最大肌力與垂直跳進步優於掉速 40% 近力竭組，且不會長出多餘下肢肌肥大重量。"
+    },
+    {
+      "id": 145,
+      "category": "training",
+      "year": 2016,
+      "title": "Zourdos et al. (2016) · Novel Resistance Training-Specific Rating of Perceived Exertion Scale Measuring Repetitions in Reserve",
+      "journal": "Journal of Strength and Conditioning Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26049792/",
+      "takeaway": "驗證重訓保留次數（RIR）量表：RPE 8 對應還能做 2 下（RIR 2）、RPE 9 對應還能做 1 下，與槓鈴速度高度相關（r = -0.88），方便依當日疲勞調整重量。"
+    },
+    {
+      "id": 146,
+      "category": "training",
+      "year": 2020,
+      "title": "Sánchez-Moreno et al. (2020) · Effects of Velocity Loss During Body Mass Prone-Grip Pull-Up Training on Strength and Endurance Performance",
+      "journal": "Journal of Strength and Conditioning Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32213783/",
+      "takeaway": "8 週正手引體實測：每組在掉速 25% 即停組（不拉到力竭），最大負重 1RM 與拉引速度皆大幅提升；反觀拉到掉速 50% 近力竭組的最大肌力幾乎零成長。"
+    },
+    {
+      "id": 147,
+      "category": "training",
+      "year": 2011,
+      "title": "Swinton et al. (2011) · A Biomechanical Analysis of Straight and Hexagonal Barbell Deadlifts Using Submaximal Loads",
+      "journal": "Journal of Strength and Conditioning Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21659894/",
+      "takeaway": "六角槓（Trap Bar）硬舉讓重心回到身體中央，腰椎峰值力矩明顯低於傳統直槓，同時能拉起更高 1RM 並產出更高峰值力量、速度與爆發功率。"
+    },
+    {
+      "id": 148,
+      "category": "training",
+      "year": 2025,
+      "title": "Ribeiro et al. (2025) · Impact of Re-Warm-Up During Resistance Training: Analysis of Mechanical and Physiological Variables",
+      "journal": "Sports (Basel)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12115624/",
+      "takeaway": "正式重訓前安排漸進式低次數專項暖身組（如 ~32% 與 ~64% 1RM 快速推起），並在長休息後補短暖身，能明顯加快正式組的向心發力速度與功率輸出。"
+    },
+    {
+      "id": 149,
+      "category": "recovery",
+      "year": 2018,
+      "title": "Van Hooren & Peake (2018) · Do We Need a Cool-Down After Exercise? A Narrative Review of the Psychophysiological Effects",
+      "journal": "Sports Medicine",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5999142/",
+      "takeaway": "練後 5–10 分鐘低強度緩和活動與呼吸調節能加速血液酸鹼值與心率回穩，且不影響長期肌力適應；但剛練完不宜對疲勞肌群強拉到劇痛以免增加微損傷。"
     }
   ]
 }
