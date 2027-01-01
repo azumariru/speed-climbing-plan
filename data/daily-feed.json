@@ -1,6 +1,6 @@
 {
-  "updatedDate": "2027-01-01",
-  "updatedSlot": "19:00",
+  "updatedDate": "2027-01-02",
+  "updatedSlot": "07:00",
   "scheduleNote": "每 12 小時自動更新（07:00 / 19:00）",
   "paperTotal": 155,
   "guideTotal": 22,
@@ -34,42 +34,42 @@
       "tagline": "六角槓＋拉力帶護皮 · 一週 1 次 3→5 下加重 · 5 分鐘下背減壓收操"
     },
     {
-      "id": "elbow_tendinopathy",
-      "category": "手肘肌腱復健",
-      "tone": "danger",
-      "title": "高爾夫球肘、網球肘與攀岩肘怎麼分？12 週重返鎖臂",
-      "paperCount": 30,
-      "route": "maintenance/rehab/elbow",
-      "tagline": "三種肘痛快速分辨 · 不建議只打類固醇 · FlexBar＋吊環復健"
+      "id": "portable_hangboard_cable",
+      "category": "隨身指力板＋Cable",
+      "tone": "primary",
+      "title": "隨身指力板配 Cable 怎麼練？免吊槓實戰指南",
+      "paperCount": 7,
+      "route": "training/lifts/portable_hangboard_cable",
+      "tagline": "低位滑輪站姿拉 · 四種課表直接照做 · 暖指＋3 分鐘收操"
     }
   ],
   "randomTopics": [
     {
-      "id": "ankle_hip_mob",
-      "category": "深蹲與踝髖活動度",
-      "tone": "teal",
-      "title": "深蹲與踩高點卡住？腳踝與髖關節鬆動實作指南",
-      "paperCount": 0,
-      "route": "maintenance/mobility/ankle_hip_mob",
-      "tagline": "貼牆背屈與 90/90 自測 · 寬彈力帶關節鬆動 · 筋膜槍安全禁區"
-    },
-    {
-      "id": "calf_plyo",
-      "category": "小腿與跳躍",
-      "tone": "warning",
-      "title": "小腿彈性、阿基里斯腱與抱石落地防護（12 週）",
-      "paperCount": 20,
-      "route": "training/muscles/calf_plyo",
-      "tagline": "直膝 vs 屈膝提踵 · 跟腱重負荷強化 · 抱石落地護踝"
-    },
-    {
-      "id": "fingerboard_rfd_cf",
-      "category": "傳統指力板",
+      "id": "upper_body",
+      "category": "單手引體與進階上肢",
       "tone": "primary",
-      "title": "指力板怎麼排？最大指力、RFD 與臨界力 12 週練法",
-      "paperCount": 32,
-      "route": "training/lifts/fingerboard_rfd_cf",
-      "tagline": "五種指力板比對 · 4 分鐘臨界力自測 · 掉幅 >10% 停課規則"
+      "title": "單手引體、暴力上槓與進階上肢力量 16 週課表",
+      "paperCount": 42,
+      "route": "training/muscles/upper_body",
+      "tagline": "單吊環滑輪 OAP · 暴力上槓與前水平 · 16 週進階排法"
+    },
+    {
+      "id": "shoulder_scapula",
+      "category": "肩膀與肩胛",
+      "tone": "teal",
+      "title": "肩膀穩定、過頭舉臂與 12 週護肩練法",
+      "paperCount": 18,
+      "route": "training/muscles/shoulder_scapula",
+      "tagline": "5 項肩膀自測 · 外旋與肩胛上轉 · 12 週護肩課表"
+    },
+    {
+      "id": "knee_meniscus",
+      "category": "膝蓋與半月板",
+      "tone": "danger",
+      "title": "Heel Hook、Drop Knee 傷膝防護與半月板重返指南",
+      "paperCount": 19,
+      "route": "maintenance/rehab/knee_meniscus",
+      "tagline": "四大傷膝動作對策 · 開髖減少膝蓋扭力 · LSI ≥90% 重返標準"
     },
     {
       "id": "pulley_rehab_campus",
