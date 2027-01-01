@@ -1,10 +1,10 @@
 {
   "updatedDate": "2027-01-01",
-  "updatedSlot": "07:00",
+  "updatedSlot": "19:00",
   "scheduleNote": "每 12 小時自動更新（07:00 / 19:00）",
   "paperTotal": 155,
   "guideTotal": 22,
-  "newlyAddedThisRun": 2,
+  "newlyAddedThisRun": 0,
   "latestTopics": [
     {
       "id": "barbell_squat",
@@ -34,16 +34,25 @@
       "tagline": "六角槓＋拉力帶護皮 · 一週 1 次 3→5 下加重 · 5 分鐘下背減壓收操"
     },
     {
-      "id": "competition_peaking_tapering",
-      "category": "賽前減量與賽間恢復",
-      "tone": "primary",
-      "title": "賽前 2 週怎麼減量？單日多輪與戶外紅點衝刺 SOP",
+      "id": "elbow_tendinopathy",
+      "category": "手肘肌腱復健",
+      "tone": "danger",
+      "title": "高爾夫球肘、網球肘與攀岩肘怎麼分？12 週重返鎖臂",
       "paperCount": 30,
-      "route": "training/peaking/competition_peaking_tapering",
-      "tagline": "減量 40–60% 留強度 · 輪間下肢快走＋抖手 · 賽日逐小時補給表"
+      "route": "maintenance/rehab/elbow",
+      "tagline": "三種肘痛快速分辨 · 不建議只打類固醇 · FlexBar＋吊環復健"
     }
   ],
   "randomTopics": [
+    {
+      "id": "ankle_hip_mob",
+      "category": "深蹲與踝髖活動度",
+      "tone": "teal",
+      "title": "深蹲與踩高點卡住？腳踝與髖關節鬆動實作指南",
+      "paperCount": 0,
+      "route": "maintenance/mobility/ankle_hip_mob",
+      "tagline": "貼牆背屈與 90/90 自測 · 寬彈力帶關節鬆動 · 筋膜槍安全禁區"
+    },
     {
       "id": "calf_plyo",
       "category": "小腿與跳躍",
@@ -63,22 +72,13 @@
       "tagline": "五種指力板比對 · 4 分鐘臨界力自測 · 掉幅 >10% 停課規則"
     },
     {
-      "id": "core_tension",
-      "category": "核心與張力",
-      "tone": "primary",
-      "title": "仰角不脫腳：攀岩全身張力與核心訓練（12 週）",
-      "paperCount": 8,
-      "route": "training/muscles/core_tension",
-      "tagline": "動態＋等長並行 · 護腰抗旋轉動作 · 12 週仰角核心"
-    },
-    {
-      "id": "foot_shoe_biomechanics",
-      "category": "岩鞋與足部防護",
-      "tone": "warning",
-      "title": "岩鞋縮碼痛、拇趾外翻與足底筋膜保養（12 週）",
-      "paperCount": 24,
-      "route": "maintenance/rehab/foot_hallux",
-      "tagline": "雙鞋輪替與分趾器 · 捲毛巾提踵護足底 · 足部內在肌強化"
+      "id": "pulley_rehab_campus",
+      "category": "滑車復健與校園板",
+      "tone": "danger",
+      "title": "手指滑車（A2/A4）受傷分級復健與重返岩牆 SOP",
+      "paperCount": 30,
+      "route": "maintenance/rehab/pulley",
+      "tagline": "1–4 級分級與指環 · 五階段無痛加重 · 重返校園板門檻"
     }
   ],
   "newestPapers": [
