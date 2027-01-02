@@ -1,10 +1,10 @@
 {
   "updatedDate": "2027-01-02",
-  "updatedSlot": "07:00",
+  "updatedSlot": "19:00",
   "scheduleNote": "每 12 小時自動更新（07:00 / 19:00）",
-  "paperTotal": 155,
+  "paperTotal": 157,
   "guideTotal": 22,
-  "newlyAddedThisRun": 0,
+  "newlyAddedThisRun": 2,
   "latestTopics": [
     {
       "id": "barbell_squat",
@@ -34,13 +34,13 @@
       "tagline": "六角槓＋拉力帶護皮 · 一週 1 次 3→5 下加重 · 5 分鐘下背減壓收操"
     },
     {
-      "id": "portable_hangboard_cable",
-      "category": "隨身指力板＋Cable",
+      "id": "competition_peaking_tapering",
+      "category": "賽前減量與賽間恢復",
       "tone": "primary",
-      "title": "隨身指力板配 Cable 怎麼練？免吊槓實戰指南",
-      "paperCount": 7,
-      "route": "training/lifts/portable_hangboard_cable",
-      "tagline": "低位滑輪站姿拉 · 四種課表直接照做 · 暖指＋3 分鐘收操"
+      "title": "賽前 2 週怎麼減量？單日多輪與戶外紅點衝刺 SOP",
+      "paperCount": 30,
+      "route": "training/peaking/competition_peaking_tapering",
+      "tagline": "減量 40–60% 留強度 · 輪間下肢快走＋抖手 · 賽日逐小時補給表"
     }
   ],
   "randomTopics": [
@@ -54,34 +54,50 @@
       "tagline": "單吊環滑輪 OAP · 暴力上槓與前水平 · 16 週進階排法"
     },
     {
-      "id": "shoulder_scapula",
-      "category": "肩膀與肩胛",
-      "tone": "teal",
-      "title": "肩膀穩定、過頭舉臂與 12 週護肩練法",
-      "paperCount": 18,
-      "route": "training/muscles/shoulder_scapula",
-      "tagline": "5 項肩膀自測 · 外旋與肩胛上轉 · 12 週護肩課表"
+      "id": "calf_plyo",
+      "category": "小腿與跳躍",
+      "tone": "warning",
+      "title": "小腿彈性、阿基里斯腱與抱石落地防護（12 週）",
+      "paperCount": 20,
+      "route": "training/muscles/calf_plyo",
+      "tagline": "直膝 vs 屈膝提踵 · 跟腱重負荷強化 · 抱石落地護踝"
     },
     {
-      "id": "knee_meniscus",
-      "category": "膝蓋與半月板",
-      "tone": "danger",
-      "title": "Heel Hook、Drop Knee 傷膝防護與半月板重返指南",
-      "paperCount": 19,
-      "route": "maintenance/rehab/knee_meniscus",
-      "tagline": "四大傷膝動作對策 · 開髖減少膝蓋扭力 · LSI ≥90% 重返標準"
+      "id": "hip_glute",
+      "category": "髖發力與臀腿",
+      "tone": "success",
+      "title": "髖發力、臀肌與高腳踩點下肢訓練（12 週）",
+      "paperCount": 17,
+      "route": "training/muscles/hip_glute",
+      "tagline": "Heel Hook 腿後保護 · 臀推 vs 深蹲差異 · 12 週下肢發力"
     },
     {
-      "id": "pulley_rehab_campus",
-      "category": "滑車復健與校園板",
-      "tone": "danger",
-      "title": "手指滑車（A2/A4）受傷分級復健與重返岩牆 SOP",
-      "paperCount": 30,
-      "route": "maintenance/rehab/pulley",
-      "tagline": "1–4 級分級與指環 · 五階段無痛加重 · 重返校園板門檻"
+      "id": "foot_shoe_biomechanics",
+      "category": "岩鞋與足部防護",
+      "tone": "warning",
+      "title": "岩鞋縮碼痛、拇趾外翻與足底筋膜保養（12 週）",
+      "paperCount": 24,
+      "route": "maintenance/rehab/foot_hallux",
+      "tagline": "雙鞋輪替與分趾器 · 捲毛巾提踵護足底 · 足部內在肌強化"
     }
   ],
   "newestPapers": [
+    {
+      "id": 157,
+      "year": 2025,
+      "category": "training",
+      "title": "Daneshparvar et al. (2025) · The effect of acute beetroot juice consumption prior to climbing on lower-body isokinetic and isometric strength, aerobic power, and muscle soreness among mountain climbers",
+      "journal": "Journal of the International Society of Sports Nutrition",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40323707/"
+    },
+    {
+      "id": 156,
+      "year": 2026,
+      "category": "maintenance",
+      "title": "Balandier et al. (2026) · Direct suturing of flexor tendon pulley rupture in elite rock climbers",
+      "journal": "Hand surgery & rehabilitation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41314386/"
+    },
     {
       "id": 155,
       "year": 2026,
@@ -89,22 +105,6 @@
       "title": "Perrin et al. (2026) · Low-Load Blood Flow Restriction Training Enhances Brachial Blood Flow During Exercise but not Reactive Hyperemia in Experienced Climbers",
       "journal": "Scandinavian journal of medicine & science in sports",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41579021/"
-    },
-    {
-      "id": 154,
-      "year": 2026,
-      "category": "training",
-      "title": "Li et al. (2026) · The Relationship Between Lower-Limb Explosive Strength and Climbing Speed in Elite Speed Climbers: A Comprehensive Analysis Based on Muscle Morphology and Electromyography",
-      "journal": "International journal of sports physiology and performance",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41666905/"
-    },
-    {
-      "id": 153,
-      "year": 2026,
-      "category": "maintenance",
-      "title": "Vagy et al. (2026) · Musculoskeletal injuries in rock climbing: a scoping review",
-      "journal": "BMJ open sport & exercise medicine",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41710651/"
     }
   ]
 }
